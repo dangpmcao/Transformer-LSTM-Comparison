@@ -1,0 +1,4942 @@
+{
+  "view": "best_validation",
+  "excluded_qmark_paradigms": [
+    "adjunct_island",
+    "complex_NP_island",
+    "coordinate_structure_constraint_complex_left_branch",
+    "coordinate_structure_constraint_object_extraction",
+    "left_branch_island_echo_question",
+    "left_branch_island_simple_question",
+    "matrix_question_npi_licensor_present",
+    "wh_island"
+  ],
+  "definition": "accuracy_pp = 100*correct/pairs re-summed from per-paradigm counts; ties count as incorrect, as in the scorer. Seed aggregates: mean, sample SD, 95% t-interval (2 df).",
+  "kenlm_5gram": {
+    "primary": {
+      "overall": {
+        "correct": 36177,
+        "pairs": 67000,
+        "accuracy_pp": 53.995522388059705
+      },
+      "anaphor_agreement": {
+        "correct": 928,
+        "pairs": 2000,
+        "accuracy_pp": 46.4
+      },
+      "argument_structure": {
+        "correct": 5698,
+        "pairs": 9000,
+        "accuracy_pp": 63.31111111111111
+      },
+      "binding": {
+        "correct": 4331,
+        "pairs": 7000,
+        "accuracy_pp": 61.871428571428574
+      },
+      "control_raising": {
+        "correct": 3201,
+        "pairs": 5000,
+        "accuracy_pp": 64.02
+      },
+      "determiner_noun_agreement": {
+        "correct": 4684,
+        "pairs": 8000,
+        "accuracy_pp": 58.55
+      },
+      "ellipsis": {
+        "correct": 634,
+        "pairs": 2000,
+        "accuracy_pp": 31.7
+      },
+      "filler_gap_dependency": {
+        "correct": 4445,
+        "pairs": 7000,
+        "accuracy_pp": 63.5
+      },
+      "irregular_forms": {
+        "correct": 1205,
+        "pairs": 2000,
+        "accuracy_pp": 60.25
+      },
+      "island_effects": {
+        "correct": 3991,
+        "pairs": 8000,
+        "accuracy_pp": 49.8875
+      },
+      "npi_licensing": {
+        "correct": 2133,
+        "pairs": 7000,
+        "accuracy_pp": 30.47142857142857
+      },
+      "quantifiers": {
+        "correct": 1651,
+        "pairs": 4000,
+        "accuracy_pp": 41.275
+      },
+      "subject_verb_agreement": {
+        "correct": 3276,
+        "pairs": 6000,
+        "accuracy_pp": 54.6
+      }
+    },
+    "equal_length": {
+      "overall": {
+        "correct": 27147,
+        "pairs": 50019,
+        "accuracy_pp": 54.273376117075514
+      },
+      "anaphor_agreement": {
+        "correct": 928,
+        "pairs": 2000,
+        "accuracy_pp": 46.4
+      },
+      "argument_structure": {
+        "correct": 1984,
+        "pairs": 3278,
+        "accuracy_pp": 60.52471018913972
+      },
+      "binding": {
+        "correct": 3901,
+        "pairs": 5974,
+        "accuracy_pp": 65.2996317375293
+      },
+      "control_raising": {
+        "correct": 1457,
+        "pairs": 2347,
+        "accuracy_pp": 62.07925010651896
+      },
+      "determiner_noun_agreement": {
+        "correct": 3844,
+        "pairs": 6531,
+        "accuracy_pp": 58.85775532077783
+      },
+      "ellipsis": {
+        "correct": 486,
+        "pairs": 1403,
+        "accuracy_pp": 34.64005702066999
+      },
+      "filler_gap_dependency": {
+        "correct": 4445,
+        "pairs": 7000,
+        "accuracy_pp": 63.5
+      },
+      "irregular_forms": {
+        "correct": 890,
+        "pairs": 1492,
+        "accuracy_pp": 59.6514745308311
+      },
+      "island_effects": {
+        "correct": 3512,
+        "pairs": 7428,
+        "accuracy_pp": 47.280560043080236
+      },
+      "npi_licensing": {
+        "correct": 1734,
+        "pairs": 4476,
+        "accuracy_pp": 38.73994638069705
+      },
+      "quantifiers": {
+        "correct": 1538,
+        "pairs": 3744,
+        "accuracy_pp": 41.07905982905983
+      },
+      "subject_verb_agreement": {
+        "correct": 2428,
+        "pairs": 4346,
+        "accuracy_pp": 55.867464335020706
+      }
+    },
+    "no_qmark": {
+      "overall": {
+        "correct": 32589,
+        "pairs": 59000,
+        "accuracy_pp": 55.235593220338984
+      },
+      "anaphor_agreement": {
+        "correct": 928,
+        "pairs": 2000,
+        "accuracy_pp": 46.4
+      },
+      "argument_structure": {
+        "correct": 5698,
+        "pairs": 9000,
+        "accuracy_pp": 63.31111111111111
+      },
+      "binding": {
+        "correct": 4331,
+        "pairs": 7000,
+        "accuracy_pp": 61.871428571428574
+      },
+      "control_raising": {
+        "correct": 3201,
+        "pairs": 5000,
+        "accuracy_pp": 64.02
+      },
+      "determiner_noun_agreement": {
+        "correct": 4684,
+        "pairs": 8000,
+        "accuracy_pp": 58.55
+      },
+      "ellipsis": {
+        "correct": 634,
+        "pairs": 2000,
+        "accuracy_pp": 31.7
+      },
+      "filler_gap_dependency": {
+        "correct": 4445,
+        "pairs": 7000,
+        "accuracy_pp": 63.5
+      },
+      "irregular_forms": {
+        "correct": 1205,
+        "pairs": 2000,
+        "accuracy_pp": 60.25
+      },
+      "island_effects": {
+        "correct": 442,
+        "pairs": 1000,
+        "accuracy_pp": 44.2
+      },
+      "npi_licensing": {
+        "correct": 2094,
+        "pairs": 6000,
+        "accuracy_pp": 34.9
+      },
+      "quantifiers": {
+        "correct": 1651,
+        "pairs": 4000,
+        "accuracy_pp": 41.275
+      },
+      "subject_verb_agreement": {
+        "correct": 3276,
+        "pairs": 6000,
+        "accuracy_pp": 54.6
+      }
+    },
+    "equal_length_no_qmark": {
+      "overall": {
+        "correct": 24060,
+        "pairs": 43040,
+        "accuracy_pp": 55.90148698884759
+      },
+      "anaphor_agreement": {
+        "correct": 928,
+        "pairs": 2000,
+        "accuracy_pp": 46.4
+      },
+      "argument_structure": {
+        "correct": 1984,
+        "pairs": 3278,
+        "accuracy_pp": 60.52471018913972
+      },
+      "binding": {
+        "correct": 3901,
+        "pairs": 5974,
+        "accuracy_pp": 65.2996317375293
+      },
+      "control_raising": {
+        "correct": 1457,
+        "pairs": 2347,
+        "accuracy_pp": 62.07925010651896
+      },
+      "determiner_noun_agreement": {
+        "correct": 3844,
+        "pairs": 6531,
+        "accuracy_pp": 58.85775532077783
+      },
+      "ellipsis": {
+        "correct": 486,
+        "pairs": 1403,
+        "accuracy_pp": 34.64005702066999
+      },
+      "filler_gap_dependency": {
+        "correct": 4445,
+        "pairs": 7000,
+        "accuracy_pp": 63.5
+      },
+      "irregular_forms": {
+        "correct": 890,
+        "pairs": 1492,
+        "accuracy_pp": 59.6514745308311
+      },
+      "island_effects": {
+        "correct": 442,
+        "pairs": 1000,
+        "accuracy_pp": 44.2
+      },
+      "npi_licensing": {
+        "correct": 1717,
+        "pairs": 3925,
+        "accuracy_pp": 43.745222929936304
+      },
+      "quantifiers": {
+        "correct": 1538,
+        "pairs": 3744,
+        "accuracy_pp": 41.07905982905983
+      },
+      "subject_verb_agreement": {
+        "correct": 2428,
+        "pairs": 4346,
+        "accuracy_pp": 55.867464335020706
+      }
+    }
+  },
+  "lstm": {
+    "s": {
+      "runs": {
+        "13": {
+          "primary": {
+            "overall": {
+              "correct": 41363,
+              "pairs": 67000,
+              "accuracy_pp": 61.73582089552239
+            },
+            "anaphor_agreement": {
+              "correct": 1083,
+              "pairs": 2000,
+              "accuracy_pp": 54.15
+            },
+            "argument_structure": {
+              "correct": 5987,
+              "pairs": 9000,
+              "accuracy_pp": 66.52222222222223
+            },
+            "binding": {
+              "correct": 4954,
+              "pairs": 7000,
+              "accuracy_pp": 70.77142857142857
+            },
+            "control_raising": {
+              "correct": 3110,
+              "pairs": 5000,
+              "accuracy_pp": 62.2
+            },
+            "determiner_noun_agreement": {
+              "correct": 6157,
+              "pairs": 8000,
+              "accuracy_pp": 76.9625
+            },
+            "ellipsis": {
+              "correct": 1260,
+              "pairs": 2000,
+              "accuracy_pp": 63.0
+            },
+            "filler_gap_dependency": {
+              "correct": 4719,
+              "pairs": 7000,
+              "accuracy_pp": 67.41428571428571
+            },
+            "irregular_forms": {
+              "correct": 1101,
+              "pairs": 2000,
+              "accuracy_pp": 55.05
+            },
+            "island_effects": {
+              "correct": 4036,
+              "pairs": 8000,
+              "accuracy_pp": 50.45
+            },
+            "npi_licensing": {
+              "correct": 2867,
+              "pairs": 7000,
+              "accuracy_pp": 40.957142857142856
+            },
+            "quantifiers": {
+              "correct": 2101,
+              "pairs": 4000,
+              "accuracy_pp": 52.525
+            },
+            "subject_verb_agreement": {
+              "correct": 3988,
+              "pairs": 6000,
+              "accuracy_pp": 66.46666666666667
+            }
+          },
+          "equal_length": {
+            "overall": {
+              "correct": 31385,
+              "pairs": 50019,
+              "accuracy_pp": 62.746156460544995
+            },
+            "anaphor_agreement": {
+              "correct": 1083,
+              "pairs": 2000,
+              "accuracy_pp": 54.15
+            },
+            "argument_structure": {
+              "correct": 2176,
+              "pairs": 3278,
+              "accuracy_pp": 66.38194020744356
+            },
+            "binding": {
+              "correct": 4309,
+              "pairs": 5974,
+              "accuracy_pp": 72.12922664881151
+            },
+            "control_raising": {
+              "correct": 1425,
+              "pairs": 2347,
+              "accuracy_pp": 60.715807413719645
+            },
+            "determiner_noun_agreement": {
+              "correct": 5223,
+              "pairs": 6531,
+              "accuracy_pp": 79.97243913642627
+            },
+            "ellipsis": {
+              "correct": 952,
+              "pairs": 1403,
+              "accuracy_pp": 67.85459729151817
+            },
+            "filler_gap_dependency": {
+              "correct": 4719,
+              "pairs": 7000,
+              "accuracy_pp": 67.41428571428571
+            },
+            "irregular_forms": {
+              "correct": 844,
+              "pairs": 1492,
+              "accuracy_pp": 56.56836461126005
+            },
+            "island_effects": {
+              "correct": 3507,
+              "pairs": 7428,
+              "accuracy_pp": 47.213247172859454
+            },
+            "npi_licensing": {
+              "correct": 2159,
+              "pairs": 4476,
+              "accuracy_pp": 48.23503127792672
+            },
+            "quantifiers": {
+              "correct": 1988,
+              "pairs": 3744,
+              "accuracy_pp": 53.098290598290596
+            },
+            "subject_verb_agreement": {
+              "correct": 3000,
+              "pairs": 4346,
+              "accuracy_pp": 69.02899217671423
+            }
+          },
+          "no_qmark": {
+            "overall": {
+              "correct": 37731,
+              "pairs": 59000,
+              "accuracy_pp": 63.95084745762712
+            },
+            "anaphor_agreement": {
+              "correct": 1083,
+              "pairs": 2000,
+              "accuracy_pp": 54.15
+            },
+            "argument_structure": {
+              "correct": 5987,
+              "pairs": 9000,
+              "accuracy_pp": 66.52222222222223
+            },
+            "binding": {
+              "correct": 4954,
+              "pairs": 7000,
+              "accuracy_pp": 70.77142857142857
+            },
+            "control_raising": {
+              "correct": 3110,
+              "pairs": 5000,
+              "accuracy_pp": 62.2
+            },
+            "determiner_noun_agreement": {
+              "correct": 6157,
+              "pairs": 8000,
+              "accuracy_pp": 76.9625
+            },
+            "ellipsis": {
+              "correct": 1260,
+              "pairs": 2000,
+              "accuracy_pp": 63.0
+            },
+            "filler_gap_dependency": {
+              "correct": 4719,
+              "pairs": 7000,
+              "accuracy_pp": 67.41428571428571
+            },
+            "irregular_forms": {
+              "correct": 1101,
+              "pairs": 2000,
+              "accuracy_pp": 55.05
+            },
+            "island_effects": {
+              "correct": 408,
+              "pairs": 1000,
+              "accuracy_pp": 40.8
+            },
+            "npi_licensing": {
+              "correct": 2863,
+              "pairs": 6000,
+              "accuracy_pp": 47.71666666666667
+            },
+            "quantifiers": {
+              "correct": 2101,
+              "pairs": 4000,
+              "accuracy_pp": 52.525
+            },
+            "subject_verb_agreement": {
+              "correct": 3988,
+              "pairs": 6000,
+              "accuracy_pp": 66.46666666666667
+            }
+          },
+          "equal_length_no_qmark": {
+            "overall": {
+              "correct": 28285,
+              "pairs": 43040,
+              "accuracy_pp": 65.71793680297398
+            },
+            "anaphor_agreement": {
+              "correct": 1083,
+              "pairs": 2000,
+              "accuracy_pp": 54.15
+            },
+            "argument_structure": {
+              "correct": 2176,
+              "pairs": 3278,
+              "accuracy_pp": 66.38194020744356
+            },
+            "binding": {
+              "correct": 4309,
+              "pairs": 5974,
+              "accuracy_pp": 72.12922664881151
+            },
+            "control_raising": {
+              "correct": 1425,
+              "pairs": 2347,
+              "accuracy_pp": 60.715807413719645
+            },
+            "determiner_noun_agreement": {
+              "correct": 5223,
+              "pairs": 6531,
+              "accuracy_pp": 79.97243913642627
+            },
+            "ellipsis": {
+              "correct": 952,
+              "pairs": 1403,
+              "accuracy_pp": 67.85459729151817
+            },
+            "filler_gap_dependency": {
+              "correct": 4719,
+              "pairs": 7000,
+              "accuracy_pp": 67.41428571428571
+            },
+            "irregular_forms": {
+              "correct": 844,
+              "pairs": 1492,
+              "accuracy_pp": 56.56836461126005
+            },
+            "island_effects": {
+              "correct": 408,
+              "pairs": 1000,
+              "accuracy_pp": 40.8
+            },
+            "npi_licensing": {
+              "correct": 2158,
+              "pairs": 3925,
+              "accuracy_pp": 54.98089171974522
+            },
+            "quantifiers": {
+              "correct": 1988,
+              "pairs": 3744,
+              "accuracy_pp": 53.098290598290596
+            },
+            "subject_verb_agreement": {
+              "correct": 3000,
+              "pairs": 4346,
+              "accuracy_pp": 69.02899217671423
+            }
+          }
+        },
+        "37": {
+          "primary": {
+            "overall": {
+              "correct": 43308,
+              "pairs": 67000,
+              "accuracy_pp": 64.63880597014925
+            },
+            "anaphor_agreement": {
+              "correct": 1308,
+              "pairs": 2000,
+              "accuracy_pp": 65.4
+            },
+            "argument_structure": {
+              "correct": 6238,
+              "pairs": 9000,
+              "accuracy_pp": 69.31111111111112
+            },
+            "binding": {
+              "correct": 5006,
+              "pairs": 7000,
+              "accuracy_pp": 71.51428571428572
+            },
+            "control_raising": {
+              "correct": 3190,
+              "pairs": 5000,
+              "accuracy_pp": 63.8
+            },
+            "determiner_noun_agreement": {
+              "correct": 6235,
+              "pairs": 8000,
+              "accuracy_pp": 77.9375
+            },
+            "ellipsis": {
+              "correct": 1413,
+              "pairs": 2000,
+              "accuracy_pp": 70.65
+            },
+            "filler_gap_dependency": {
+              "correct": 4739,
+              "pairs": 7000,
+              "accuracy_pp": 67.7
+            },
+            "irregular_forms": {
+              "correct": 1254,
+              "pairs": 2000,
+              "accuracy_pp": 62.7
+            },
+            "island_effects": {
+              "correct": 4013,
+              "pairs": 8000,
+              "accuracy_pp": 50.1625
+            },
+            "npi_licensing": {
+              "correct": 3838,
+              "pairs": 7000,
+              "accuracy_pp": 54.82857142857143
+            },
+            "quantifiers": {
+              "correct": 2038,
+              "pairs": 4000,
+              "accuracy_pp": 50.95
+            },
+            "subject_verb_agreement": {
+              "correct": 4036,
+              "pairs": 6000,
+              "accuracy_pp": 67.26666666666667
+            }
+          },
+          "equal_length": {
+            "overall": {
+              "correct": 32241,
+              "pairs": 50019,
+              "accuracy_pp": 64.45750614766389
+            },
+            "anaphor_agreement": {
+              "correct": 1308,
+              "pairs": 2000,
+              "accuracy_pp": 65.4
+            },
+            "argument_structure": {
+              "correct": 2278,
+              "pairs": 3278,
+              "accuracy_pp": 69.49359365466748
+            },
+            "binding": {
+              "correct": 4374,
+              "pairs": 5974,
+              "accuracy_pp": 73.21727485771677
+            },
+            "control_raising": {
+              "correct": 1486,
+              "pairs": 2347,
+              "accuracy_pp": 63.31487004686834
+            },
+            "determiner_noun_agreement": {
+              "correct": 5190,
+              "pairs": 6531,
+              "accuracy_pp": 79.46715663757465
+            },
+            "ellipsis": {
+              "correct": 1126,
+              "pairs": 1403,
+              "accuracy_pp": 80.25659301496792
+            },
+            "filler_gap_dependency": {
+              "correct": 4739,
+              "pairs": 7000,
+              "accuracy_pp": 67.7
+            },
+            "irregular_forms": {
+              "correct": 991,
+              "pairs": 1492,
+              "accuracy_pp": 66.42091152815013
+            },
+            "island_effects": {
+              "correct": 3488,
+              "pairs": 7428,
+              "accuracy_pp": 46.95745826602046
+            },
+            "npi_licensing": {
+              "correct": 2252,
+              "pairs": 4476,
+              "accuracy_pp": 50.312779267202856
+            },
+            "quantifiers": {
+              "correct": 1925,
+              "pairs": 3744,
+              "accuracy_pp": 51.41559829059829
+            },
+            "subject_verb_agreement": {
+              "correct": 3084,
+              "pairs": 4346,
+              "accuracy_pp": 70.96180395766221
+            }
+          },
+          "no_qmark": {
+            "overall": {
+              "correct": 39745,
+              "pairs": 59000,
+              "accuracy_pp": 67.36440677966101
+            },
+            "anaphor_agreement": {
+              "correct": 1308,
+              "pairs": 2000,
+              "accuracy_pp": 65.4
+            },
+            "argument_structure": {
+              "correct": 6238,
+              "pairs": 9000,
+              "accuracy_pp": 69.31111111111112
+            },
+            "binding": {
+              "correct": 5006,
+              "pairs": 7000,
+              "accuracy_pp": 71.51428571428572
+            },
+            "control_raising": {
+              "correct": 3190,
+              "pairs": 5000,
+              "accuracy_pp": 63.8
+            },
+            "determiner_noun_agreement": {
+              "correct": 6235,
+              "pairs": 8000,
+              "accuracy_pp": 77.9375
+            },
+            "ellipsis": {
+              "correct": 1413,
+              "pairs": 2000,
+              "accuracy_pp": 70.65
+            },
+            "filler_gap_dependency": {
+              "correct": 4739,
+              "pairs": 7000,
+              "accuracy_pp": 67.7
+            },
+            "irregular_forms": {
+              "correct": 1254,
+              "pairs": 2000,
+              "accuracy_pp": 62.7
+            },
+            "island_effects": {
+              "correct": 450,
+              "pairs": 1000,
+              "accuracy_pp": 45.0
+            },
+            "npi_licensing": {
+              "correct": 3838,
+              "pairs": 6000,
+              "accuracy_pp": 63.96666666666667
+            },
+            "quantifiers": {
+              "correct": 2038,
+              "pairs": 4000,
+              "accuracy_pp": 50.95
+            },
+            "subject_verb_agreement": {
+              "correct": 4036,
+              "pairs": 6000,
+              "accuracy_pp": 67.26666666666667
+            }
+          },
+          "equal_length_no_qmark": {
+            "overall": {
+              "correct": 29203,
+              "pairs": 43040,
+              "accuracy_pp": 67.85083643122677
+            },
+            "anaphor_agreement": {
+              "correct": 1308,
+              "pairs": 2000,
+              "accuracy_pp": 65.4
+            },
+            "argument_structure": {
+              "correct": 2278,
+              "pairs": 3278,
+              "accuracy_pp": 69.49359365466748
+            },
+            "binding": {
+              "correct": 4374,
+              "pairs": 5974,
+              "accuracy_pp": 73.21727485771677
+            },
+            "control_raising": {
+              "correct": 1486,
+              "pairs": 2347,
+              "accuracy_pp": 63.31487004686834
+            },
+            "determiner_noun_agreement": {
+              "correct": 5190,
+              "pairs": 6531,
+              "accuracy_pp": 79.46715663757465
+            },
+            "ellipsis": {
+              "correct": 1126,
+              "pairs": 1403,
+              "accuracy_pp": 80.25659301496792
+            },
+            "filler_gap_dependency": {
+              "correct": 4739,
+              "pairs": 7000,
+              "accuracy_pp": 67.7
+            },
+            "irregular_forms": {
+              "correct": 991,
+              "pairs": 1492,
+              "accuracy_pp": 66.42091152815013
+            },
+            "island_effects": {
+              "correct": 450,
+              "pairs": 1000,
+              "accuracy_pp": 45.0
+            },
+            "npi_licensing": {
+              "correct": 2252,
+              "pairs": 3925,
+              "accuracy_pp": 57.37579617834395
+            },
+            "quantifiers": {
+              "correct": 1925,
+              "pairs": 3744,
+              "accuracy_pp": 51.41559829059829
+            },
+            "subject_verb_agreement": {
+              "correct": 3084,
+              "pairs": 4346,
+              "accuracy_pp": 70.96180395766221
+            }
+          }
+        },
+        "73": {
+          "primary": {
+            "overall": {
+              "correct": 40417,
+              "pairs": 67000,
+              "accuracy_pp": 60.32388059701493
+            },
+            "anaphor_agreement": {
+              "correct": 1018,
+              "pairs": 2000,
+              "accuracy_pp": 50.9
+            },
+            "argument_structure": {
+              "correct": 5894,
+              "pairs": 9000,
+              "accuracy_pp": 65.4888888888889
+            },
+            "binding": {
+              "correct": 4999,
+              "pairs": 7000,
+              "accuracy_pp": 71.41428571428571
+            },
+            "control_raising": {
+              "correct": 3191,
+              "pairs": 5000,
+              "accuracy_pp": 63.82
+            },
+            "determiner_noun_agreement": {
+              "correct": 5906,
+              "pairs": 8000,
+              "accuracy_pp": 73.825
+            },
+            "ellipsis": {
+              "correct": 1395,
+              "pairs": 2000,
+              "accuracy_pp": 69.75
+            },
+            "filler_gap_dependency": {
+              "correct": 4789,
+              "pairs": 7000,
+              "accuracy_pp": 68.41428571428571
+            },
+            "irregular_forms": {
+              "correct": 1232,
+              "pairs": 2000,
+              "accuracy_pp": 61.6
+            },
+            "island_effects": {
+              "correct": 3594,
+              "pairs": 8000,
+              "accuracy_pp": 44.925
+            },
+            "npi_licensing": {
+              "correct": 2499,
+              "pairs": 7000,
+              "accuracy_pp": 35.7
+            },
+            "quantifiers": {
+              "correct": 1972,
+              "pairs": 4000,
+              "accuracy_pp": 49.3
+            },
+            "subject_verb_agreement": {
+              "correct": 3928,
+              "pairs": 6000,
+              "accuracy_pp": 65.46666666666667
+            }
+          },
+          "equal_length": {
+            "overall": {
+              "correct": 30771,
+              "pairs": 50019,
+              "accuracy_pp": 61.51862292328915
+            },
+            "anaphor_agreement": {
+              "correct": 1018,
+              "pairs": 2000,
+              "accuracy_pp": 50.9
+            },
+            "argument_structure": {
+              "correct": 2125,
+              "pairs": 3278,
+              "accuracy_pp": 64.8261134838316
+            },
+            "binding": {
+              "correct": 4379,
+              "pairs": 5974,
+              "accuracy_pp": 73.30097087378641
+            },
+            "control_raising": {
+              "correct": 1483,
+              "pairs": 2347,
+              "accuracy_pp": 63.187047294418406
+            },
+            "determiner_noun_agreement": {
+              "correct": 4917,
+              "pairs": 6531,
+              "accuracy_pp": 75.28709232889297
+            },
+            "ellipsis": {
+              "correct": 1077,
+              "pairs": 1403,
+              "accuracy_pp": 76.7640769779045
+            },
+            "filler_gap_dependency": {
+              "correct": 4789,
+              "pairs": 7000,
+              "accuracy_pp": 68.41428571428571
+            },
+            "irregular_forms": {
+              "correct": 981,
+              "pairs": 1492,
+              "accuracy_pp": 65.75067024128687
+            },
+            "island_effects": {
+              "correct": 3070,
+              "pairs": 7428,
+              "accuracy_pp": 41.33010231556273
+            },
+            "npi_licensing": {
+              "correct": 2068,
+              "pairs": 4476,
+              "accuracy_pp": 46.20196604110813
+            },
+            "quantifiers": {
+              "correct": 1859,
+              "pairs": 3744,
+              "accuracy_pp": 49.65277777777778
+            },
+            "subject_verb_agreement": {
+              "correct": 3005,
+              "pairs": 4346,
+              "accuracy_pp": 69.14404049700875
+            }
+          },
+          "no_qmark": {
+            "overall": {
+              "correct": 37293,
+              "pairs": 59000,
+              "accuracy_pp": 63.208474576271186
+            },
+            "anaphor_agreement": {
+              "correct": 1018,
+              "pairs": 2000,
+              "accuracy_pp": 50.9
+            },
+            "argument_structure": {
+              "correct": 5894,
+              "pairs": 9000,
+              "accuracy_pp": 65.4888888888889
+            },
+            "binding": {
+              "correct": 4999,
+              "pairs": 7000,
+              "accuracy_pp": 71.41428571428571
+            },
+            "control_raising": {
+              "correct": 3191,
+              "pairs": 5000,
+              "accuracy_pp": 63.82
+            },
+            "determiner_noun_agreement": {
+              "correct": 5906,
+              "pairs": 8000,
+              "accuracy_pp": 73.825
+            },
+            "ellipsis": {
+              "correct": 1395,
+              "pairs": 2000,
+              "accuracy_pp": 69.75
+            },
+            "filler_gap_dependency": {
+              "correct": 4789,
+              "pairs": 7000,
+              "accuracy_pp": 68.41428571428571
+            },
+            "irregular_forms": {
+              "correct": 1232,
+              "pairs": 2000,
+              "accuracy_pp": 61.6
+            },
+            "island_effects": {
+              "correct": 471,
+              "pairs": 1000,
+              "accuracy_pp": 47.1
+            },
+            "npi_licensing": {
+              "correct": 2498,
+              "pairs": 6000,
+              "accuracy_pp": 41.63333333333333
+            },
+            "quantifiers": {
+              "correct": 1972,
+              "pairs": 4000,
+              "accuracy_pp": 49.3
+            },
+            "subject_verb_agreement": {
+              "correct": 3928,
+              "pairs": 6000,
+              "accuracy_pp": 65.46666666666667
+            }
+          },
+          "equal_length_no_qmark": {
+            "overall": {
+              "correct": 28172,
+              "pairs": 43040,
+              "accuracy_pp": 65.45539033457248
+            },
+            "anaphor_agreement": {
+              "correct": 1018,
+              "pairs": 2000,
+              "accuracy_pp": 50.9
+            },
+            "argument_structure": {
+              "correct": 2125,
+              "pairs": 3278,
+              "accuracy_pp": 64.8261134838316
+            },
+            "binding": {
+              "correct": 4379,
+              "pairs": 5974,
+              "accuracy_pp": 73.30097087378641
+            },
+            "control_raising": {
+              "correct": 1483,
+              "pairs": 2347,
+              "accuracy_pp": 63.187047294418406
+            },
+            "determiner_noun_agreement": {
+              "correct": 4917,
+              "pairs": 6531,
+              "accuracy_pp": 75.28709232889297
+            },
+            "ellipsis": {
+              "correct": 1077,
+              "pairs": 1403,
+              "accuracy_pp": 76.7640769779045
+            },
+            "filler_gap_dependency": {
+              "correct": 4789,
+              "pairs": 7000,
+              "accuracy_pp": 68.41428571428571
+            },
+            "irregular_forms": {
+              "correct": 981,
+              "pairs": 1492,
+              "accuracy_pp": 65.75067024128687
+            },
+            "island_effects": {
+              "correct": 471,
+              "pairs": 1000,
+              "accuracy_pp": 47.1
+            },
+            "npi_licensing": {
+              "correct": 2068,
+              "pairs": 3925,
+              "accuracy_pp": 52.68789808917197
+            },
+            "quantifiers": {
+              "correct": 1859,
+              "pairs": 3744,
+              "accuracy_pp": 49.65277777777778
+            },
+            "subject_verb_agreement": {
+              "correct": 3005,
+              "pairs": 4346,
+              "accuracy_pp": 69.14404049700875
+            }
+          }
+        }
+      },
+      "aggregate": {
+        "primary": {
+          "overall": {
+            "pairs": 67000,
+            "values": [
+              61.73582089552239,
+              64.63880597014925,
+              60.32388059701493
+            ],
+            "mean": 62.232835820895524,
+            "sample_sd": 2.1999802546755594,
+            "ci95": [
+              56.767781905217596,
+              67.69788973657346
+            ]
+          },
+          "anaphor_agreement": {
+            "pairs": 2000,
+            "values": [
+              54.15,
+              65.4,
+              50.9
+            ],
+            "mean": 56.81666666666667,
+            "sample_sd": 7.608931155775652,
+            "ci95": [
+              37.91503383672658,
+              75.71829949660676
+            ]
+          },
+          "argument_structure": {
+            "pairs": 9000,
+            "values": [
+              66.52222222222223,
+              69.31111111111112,
+              65.4888888888889
+            ],
+            "mean": 67.10740740740742,
+            "sample_sd": 1.977163866434068,
+            "ci95": [
+              62.195860084549324,
+              72.01895473026552
+            ]
+          },
+          "binding": {
+            "pairs": 7000,
+            "values": [
+              70.77142857142857,
+              71.51428571428572,
+              71.41428571428571
+            ],
+            "mean": 71.23333333333333,
+            "sample_sd": 0.4031339812056553,
+            "ci95": [
+              70.23189300774473,
+              72.23477365892194
+            ]
+          },
+          "control_raising": {
+            "pairs": 5000,
+            "values": [
+              62.2,
+              63.8,
+              63.82
+            ],
+            "mean": 63.27333333333333,
+            "sample_sd": 0.9295877222367607,
+            "ci95": [
+              60.96410941617352,
+              65.58255725049314
+            ]
+          },
+          "determiner_noun_agreement": {
+            "pairs": 8000,
+            "values": [
+              76.9625,
+              77.9375,
+              73.825
+            ],
+            "mean": 76.24166666666667,
+            "sample_sd": 2.1489217257344047,
+            "ci95": [
+              70.90344916823639,
+              81.57988416509696
+            ]
+          },
+          "ellipsis": {
+            "pairs": 2000,
+            "values": [
+              63.0,
+              70.65,
+              69.75
+            ],
+            "mean": 67.8,
+            "sample_sd": 4.1812079594299085,
+            "ci95": [
+              57.41330362743823,
+              78.18669637256176
+            ]
+          },
+          "filler_gap_dependency": {
+            "pairs": 7000,
+            "values": [
+              67.41428571428571,
+              67.7,
+              68.41428571428571
+            ],
+            "mean": 67.84285714285714,
+            "sample_sd": 0.5150787536377119,
+            "ci95": [
+              66.5633305864402,
+              69.12238369927408
+            ]
+          },
+          "irregular_forms": {
+            "pairs": 2000,
+            "values": [
+              55.05,
+              62.7,
+              61.6
+            ],
+            "mean": 59.78333333333333,
+            "sample_sd": 4.135919889617466,
+            "ci95": [
+              49.509138762883644,
+              70.05752790378303
+            ]
+          },
+          "island_effects": {
+            "pairs": 8000,
+            "values": [
+              50.45,
+              50.1625,
+              44.925
+            ],
+            "mean": 48.51250000000001,
+            "sample_sd": 3.110189905777462,
+            "ci95": [
+              40.786359964448756,
+              56.23864003555126
+            ]
+          },
+          "npi_licensing": {
+            "pairs": 7000,
+            "values": [
+              40.957142857142856,
+              54.82857142857143,
+              35.7
+            ],
+            "mean": 43.82857142857142,
+            "sample_sd": 9.882276445996743,
+            "ci95": [
+              19.27963583143311,
+              68.37750702570973
+            ]
+          },
+          "quantifiers": {
+            "pairs": 4000,
+            "values": [
+              52.525,
+              50.95,
+              49.3
+            ],
+            "mean": 50.92499999999999,
+            "sample_sd": 1.6126453422870146,
+            "ci95": [
+              46.91896688959594,
+              54.93103311040404
+            ]
+          },
+          "subject_verb_agreement": {
+            "pairs": 6000,
+            "values": [
+              66.46666666666667,
+              67.26666666666667,
+              65.46666666666667
+            ],
+            "mean": 66.4,
+            "sample_sd": 0.9018499505645775,
+            "ci95": [
+              64.15968052749012,
+              68.64031947250989
+            ]
+          }
+        },
+        "equal_length": {
+          "overall": {
+            "pairs": 50019,
+            "values": [
+              62.746156460544995,
+              64.45750614766389,
+              61.51862292328915
+            ],
+            "mean": 62.90742851049935,
+            "sample_sd": 1.4760640762514947,
+            "ci95": [
+              59.24068207376854,
+              66.57417494723016
+            ]
+          },
+          "anaphor_agreement": {
+            "pairs": 2000,
+            "values": [
+              54.15,
+              65.4,
+              50.9
+            ],
+            "mean": 56.81666666666667,
+            "sample_sd": 7.608931155775652,
+            "ci95": [
+              37.91503383672658,
+              75.71829949660676
+            ]
+          },
+          "argument_structure": {
+            "pairs": 3278,
+            "values": [
+              66.38194020744356,
+              69.49359365466748,
+              64.8261134838316
+            ],
+            "mean": 66.90054911531422,
+            "sample_sd": 2.3765645763956447,
+            "ci95": [
+              60.99683542675301,
+              72.80426280387543
+            ]
+          },
+          "binding": {
+            "pairs": 5974,
+            "values": [
+              72.12922664881151,
+              73.21727485771677,
+              73.30097087378641
+            ],
+            "mean": 72.88249079343824,
+            "sample_sd": 0.6536867823825506,
+            "ci95": [
+              71.25864280566914,
+              74.50633878120733
+            ]
+          },
+          "control_raising": {
+            "pairs": 2347,
+            "values": [
+              60.715807413719645,
+              63.31487004686834,
+              63.187047294418406
+            ],
+            "mean": 62.40590825166879,
+            "sample_sd": 1.4650649459455,
+            "ci95": [
+              58.76648516932722,
+              66.04533133401037
+            ]
+          },
+          "determiner_noun_agreement": {
+            "pairs": 6531,
+            "values": [
+              79.97243913642627,
+              79.46715663757465,
+              75.28709232889297
+            ],
+            "mean": 78.2422293676313,
+            "sample_sd": 2.5716636228721264,
+            "ci95": [
+              71.85386278019733,
+              84.63059595506526
+            ]
+          },
+          "ellipsis": {
+            "pairs": 1403,
+            "values": [
+              67.85459729151817,
+              80.25659301496792,
+              76.7640769779045
+            ],
+            "mean": 74.95842242813019,
+            "sample_sd": 6.395128282212712,
+            "ci95": [
+              59.072043091001355,
+              90.84480176525902
+            ]
+          },
+          "filler_gap_dependency": {
+            "pairs": 7000,
+            "values": [
+              67.41428571428571,
+              67.7,
+              68.41428571428571
+            ],
+            "mean": 67.84285714285714,
+            "sample_sd": 0.5150787536377119,
+            "ci95": [
+              66.5633305864402,
+              69.12238369927408
+            ]
+          },
+          "irregular_forms": {
+            "pairs": 1492,
+            "values": [
+              56.56836461126005,
+              66.42091152815013,
+              65.75067024128687
+            ],
+            "mean": 62.913315460232354,
+            "sample_sd": 5.5050982554864305,
+            "ci95": [
+              49.237893277057026,
+              76.58873764340768
+            ]
+          },
+          "island_effects": {
+            "pairs": 7428,
+            "values": [
+              47.213247172859454,
+              46.95745826602046,
+              41.33010231556273
+            ],
+            "mean": 45.166935918147544,
+            "sample_sd": 3.3252557889068406,
+            "ci95": [
+              36.90654261181033,
+              53.42732922448476
+            ]
+          },
+          "npi_licensing": {
+            "pairs": 4476,
+            "values": [
+              48.23503127792672,
+              50.312779267202856,
+              46.20196604110813
+            ],
+            "mean": 48.249925528745905,
+            "sample_sd": 2.0554470861565455,
+            "ci95": [
+              43.143911907580375,
+              53.355939149911435
+            ]
+          },
+          "quantifiers": {
+            "pairs": 3744,
+            "values": [
+              53.098290598290596,
+              51.41559829059829,
+              49.65277777777778
+            ],
+            "mean": 51.388888888888886,
+            "sample_sd": 1.7229116904775774,
+            "ci95": [
+              47.108938984611065,
+              55.66883879316671
+            ]
+          },
+          "subject_verb_agreement": {
+            "pairs": 4346,
+            "values": [
+              69.02899217671423,
+              70.96180395766221,
+              69.14404049700875
+            ],
+            "mean": 69.71161221046172,
+            "sample_sd": 1.0842248763871807,
+            "ci95": [
+              67.01824830704386,
+              72.40497611387958
+            ]
+          }
+        },
+        "no_qmark": {
+          "overall": {
+            "pairs": 59000,
+            "values": [
+              63.95084745762712,
+              67.36440677966101,
+              63.208474576271186
+            ],
+            "mean": 64.8412429378531,
+            "sample_sd": 2.2164264488582286,
+            "ci95": [
+              59.335334410991734,
+              70.34715146471446
+            ]
+          },
+          "anaphor_agreement": {
+            "pairs": 2000,
+            "values": [
+              54.15,
+              65.4,
+              50.9
+            ],
+            "mean": 56.81666666666667,
+            "sample_sd": 7.608931155775652,
+            "ci95": [
+              37.91503383672658,
+              75.71829949660676
+            ]
+          },
+          "argument_structure": {
+            "pairs": 9000,
+            "values": [
+              66.52222222222223,
+              69.31111111111112,
+              65.4888888888889
+            ],
+            "mean": 67.10740740740742,
+            "sample_sd": 1.977163866434068,
+            "ci95": [
+              62.195860084549324,
+              72.01895473026552
+            ]
+          },
+          "binding": {
+            "pairs": 7000,
+            "values": [
+              70.77142857142857,
+              71.51428571428572,
+              71.41428571428571
+            ],
+            "mean": 71.23333333333333,
+            "sample_sd": 0.4031339812056553,
+            "ci95": [
+              70.23189300774473,
+              72.23477365892194
+            ]
+          },
+          "control_raising": {
+            "pairs": 5000,
+            "values": [
+              62.2,
+              63.8,
+              63.82
+            ],
+            "mean": 63.27333333333333,
+            "sample_sd": 0.9295877222367607,
+            "ci95": [
+              60.96410941617352,
+              65.58255725049314
+            ]
+          },
+          "determiner_noun_agreement": {
+            "pairs": 8000,
+            "values": [
+              76.9625,
+              77.9375,
+              73.825
+            ],
+            "mean": 76.24166666666667,
+            "sample_sd": 2.1489217257344047,
+            "ci95": [
+              70.90344916823639,
+              81.57988416509696
+            ]
+          },
+          "ellipsis": {
+            "pairs": 2000,
+            "values": [
+              63.0,
+              70.65,
+              69.75
+            ],
+            "mean": 67.8,
+            "sample_sd": 4.1812079594299085,
+            "ci95": [
+              57.41330362743823,
+              78.18669637256176
+            ]
+          },
+          "filler_gap_dependency": {
+            "pairs": 7000,
+            "values": [
+              67.41428571428571,
+              67.7,
+              68.41428571428571
+            ],
+            "mean": 67.84285714285714,
+            "sample_sd": 0.5150787536377119,
+            "ci95": [
+              66.5633305864402,
+              69.12238369927408
+            ]
+          },
+          "irregular_forms": {
+            "pairs": 2000,
+            "values": [
+              55.05,
+              62.7,
+              61.6
+            ],
+            "mean": 59.78333333333333,
+            "sample_sd": 4.135919889617466,
+            "ci95": [
+              49.509138762883644,
+              70.05752790378303
+            ]
+          },
+          "island_effects": {
+            "pairs": 1000,
+            "values": [
+              40.8,
+              45.0,
+              47.1
+            ],
+            "mean": 44.300000000000004,
+            "sample_sd": 3.20780298646909,
+            "ci95": [
+              36.331375629545555,
+              52.268624370454454
+            ]
+          },
+          "npi_licensing": {
+            "pairs": 6000,
+            "values": [
+              47.71666666666667,
+              63.96666666666667,
+              41.63333333333333
+            ],
+            "mean": 51.105555555555554,
+            "sample_sd": 11.545902752507939,
+            "ci95": [
+              22.423943112204082,
+              79.78716799890702
+            ]
+          },
+          "quantifiers": {
+            "pairs": 4000,
+            "values": [
+              52.525,
+              50.95,
+              49.3
+            ],
+            "mean": 50.92499999999999,
+            "sample_sd": 1.6126453422870146,
+            "ci95": [
+              46.91896688959594,
+              54.93103311040404
+            ]
+          },
+          "subject_verb_agreement": {
+            "pairs": 6000,
+            "values": [
+              66.46666666666667,
+              67.26666666666667,
+              65.46666666666667
+            ],
+            "mean": 66.4,
+            "sample_sd": 0.9018499505645775,
+            "ci95": [
+              64.15968052749012,
+              68.64031947250989
+            ]
+          }
+        },
+        "equal_length_no_qmark": {
+          "overall": {
+            "pairs": 43040,
+            "values": [
+              65.71793680297398,
+              67.85083643122677,
+              65.45539033457248
+            ],
+            "mean": 66.34138785625775,
+            "sample_sd": 1.3137956128616564,
+            "ci95": [
+              63.07773862885642,
+              69.60503708365908
+            ]
+          },
+          "anaphor_agreement": {
+            "pairs": 2000,
+            "values": [
+              54.15,
+              65.4,
+              50.9
+            ],
+            "mean": 56.81666666666667,
+            "sample_sd": 7.608931155775652,
+            "ci95": [
+              37.91503383672658,
+              75.71829949660676
+            ]
+          },
+          "argument_structure": {
+            "pairs": 3278,
+            "values": [
+              66.38194020744356,
+              69.49359365466748,
+              64.8261134838316
+            ],
+            "mean": 66.90054911531422,
+            "sample_sd": 2.3765645763956447,
+            "ci95": [
+              60.99683542675301,
+              72.80426280387543
+            ]
+          },
+          "binding": {
+            "pairs": 5974,
+            "values": [
+              72.12922664881151,
+              73.21727485771677,
+              73.30097087378641
+            ],
+            "mean": 72.88249079343824,
+            "sample_sd": 0.6536867823825506,
+            "ci95": [
+              71.25864280566914,
+              74.50633878120733
+            ]
+          },
+          "control_raising": {
+            "pairs": 2347,
+            "values": [
+              60.715807413719645,
+              63.31487004686834,
+              63.187047294418406
+            ],
+            "mean": 62.40590825166879,
+            "sample_sd": 1.4650649459455,
+            "ci95": [
+              58.76648516932722,
+              66.04533133401037
+            ]
+          },
+          "determiner_noun_agreement": {
+            "pairs": 6531,
+            "values": [
+              79.97243913642627,
+              79.46715663757465,
+              75.28709232889297
+            ],
+            "mean": 78.2422293676313,
+            "sample_sd": 2.5716636228721264,
+            "ci95": [
+              71.85386278019733,
+              84.63059595506526
+            ]
+          },
+          "ellipsis": {
+            "pairs": 1403,
+            "values": [
+              67.85459729151817,
+              80.25659301496792,
+              76.7640769779045
+            ],
+            "mean": 74.95842242813019,
+            "sample_sd": 6.395128282212712,
+            "ci95": [
+              59.072043091001355,
+              90.84480176525902
+            ]
+          },
+          "filler_gap_dependency": {
+            "pairs": 7000,
+            "values": [
+              67.41428571428571,
+              67.7,
+              68.41428571428571
+            ],
+            "mean": 67.84285714285714,
+            "sample_sd": 0.5150787536377119,
+            "ci95": [
+              66.5633305864402,
+              69.12238369927408
+            ]
+          },
+          "irregular_forms": {
+            "pairs": 1492,
+            "values": [
+              56.56836461126005,
+              66.42091152815013,
+              65.75067024128687
+            ],
+            "mean": 62.913315460232354,
+            "sample_sd": 5.5050982554864305,
+            "ci95": [
+              49.237893277057026,
+              76.58873764340768
+            ]
+          },
+          "island_effects": {
+            "pairs": 1000,
+            "values": [
+              40.8,
+              45.0,
+              47.1
+            ],
+            "mean": 44.300000000000004,
+            "sample_sd": 3.20780298646909,
+            "ci95": [
+              36.331375629545555,
+              52.268624370454454
+            ]
+          },
+          "npi_licensing": {
+            "pairs": 3925,
+            "values": [
+              54.98089171974522,
+              57.37579617834395,
+              52.68789808917197
+            ],
+            "mean": 55.01486199575371,
+            "sample_sd": 2.344133658380987,
+            "ci95": [
+              49.1917111736584,
+              60.83801281784903
+            ]
+          },
+          "quantifiers": {
+            "pairs": 3744,
+            "values": [
+              53.098290598290596,
+              51.41559829059829,
+              49.65277777777778
+            ],
+            "mean": 51.388888888888886,
+            "sample_sd": 1.7229116904775774,
+            "ci95": [
+              47.108938984611065,
+              55.66883879316671
+            ]
+          },
+          "subject_verb_agreement": {
+            "pairs": 4346,
+            "values": [
+              69.02899217671423,
+              70.96180395766221,
+              69.14404049700875
+            ],
+            "mean": 69.71161221046172,
+            "sample_sd": 1.0842248763871807,
+            "ci95": [
+              67.01824830704386,
+              72.40497611387958
+            ]
+          }
+        }
+      }
+    },
+    "m": {
+      "runs": {
+        "13": {
+          "primary": {
+            "overall": {
+              "correct": 41781,
+              "pairs": 67000,
+              "accuracy_pp": 62.35970149253731
+            },
+            "anaphor_agreement": {
+              "correct": 1188,
+              "pairs": 2000,
+              "accuracy_pp": 59.4
+            },
+            "argument_structure": {
+              "correct": 5920,
+              "pairs": 9000,
+              "accuracy_pp": 65.77777777777777
+            },
+            "binding": {
+              "correct": 5165,
+              "pairs": 7000,
+              "accuracy_pp": 73.78571428571429
+            },
+            "control_raising": {
+              "correct": 3203,
+              "pairs": 5000,
+              "accuracy_pp": 64.06
+            },
+            "determiner_noun_agreement": {
+              "correct": 6419,
+              "pairs": 8000,
+              "accuracy_pp": 80.2375
+            },
+            "ellipsis": {
+              "correct": 1252,
+              "pairs": 2000,
+              "accuracy_pp": 62.6
+            },
+            "filler_gap_dependency": {
+              "correct": 4734,
+              "pairs": 7000,
+              "accuracy_pp": 67.62857142857143
+            },
+            "irregular_forms": {
+              "correct": 1375,
+              "pairs": 2000,
+              "accuracy_pp": 68.75
+            },
+            "island_effects": {
+              "correct": 4101,
+              "pairs": 8000,
+              "accuracy_pp": 51.2625
+            },
+            "npi_licensing": {
+              "correct": 2318,
+              "pairs": 7000,
+              "accuracy_pp": 33.114285714285714
+            },
+            "quantifiers": {
+              "correct": 2042,
+              "pairs": 4000,
+              "accuracy_pp": 51.05
+            },
+            "subject_verb_agreement": {
+              "correct": 4064,
+              "pairs": 6000,
+              "accuracy_pp": 67.73333333333333
+            }
+          },
+          "equal_length": {
+            "overall": {
+              "correct": 31847,
+              "pairs": 50019,
+              "accuracy_pp": 63.66980547391991
+            },
+            "anaphor_agreement": {
+              "correct": 1188,
+              "pairs": 2000,
+              "accuracy_pp": 59.4
+            },
+            "argument_structure": {
+              "correct": 2110,
+              "pairs": 3278,
+              "accuracy_pp": 64.36851738865161
+            },
+            "binding": {
+              "correct": 4488,
+              "pairs": 5974,
+              "accuracy_pp": 75.12554402410446
+            },
+            "control_raising": {
+              "correct": 1475,
+              "pairs": 2347,
+              "accuracy_pp": 62.84618662121858
+            },
+            "determiner_noun_agreement": {
+              "correct": 5314,
+              "pairs": 6531,
+              "accuracy_pp": 81.36579390598683
+            },
+            "ellipsis": {
+              "correct": 956,
+              "pairs": 1403,
+              "accuracy_pp": 68.13970064148253
+            },
+            "filler_gap_dependency": {
+              "correct": 4734,
+              "pairs": 7000,
+              "accuracy_pp": 67.62857142857143
+            },
+            "irregular_forms": {
+              "correct": 1089,
+              "pairs": 1492,
+              "accuracy_pp": 72.9892761394102
+            },
+            "island_effects": {
+              "correct": 3575,
+              "pairs": 7428,
+              "accuracy_pp": 48.12870220786214
+            },
+            "npi_licensing": {
+              "correct": 1918,
+              "pairs": 4476,
+              "accuracy_pp": 42.850759606791776
+            },
+            "quantifiers": {
+              "correct": 1929,
+              "pairs": 3744,
+              "accuracy_pp": 51.5224358974359
+            },
+            "subject_verb_agreement": {
+              "correct": 3071,
+              "pairs": 4346,
+              "accuracy_pp": 70.66267832489646
+            }
+          },
+          "no_qmark": {
+            "overall": {
+              "correct": 38257,
+              "pairs": 59000,
+              "accuracy_pp": 64.84237288135593
+            },
+            "anaphor_agreement": {
+              "correct": 1188,
+              "pairs": 2000,
+              "accuracy_pp": 59.4
+            },
+            "argument_structure": {
+              "correct": 5920,
+              "pairs": 9000,
+              "accuracy_pp": 65.77777777777777
+            },
+            "binding": {
+              "correct": 5165,
+              "pairs": 7000,
+              "accuracy_pp": 73.78571428571429
+            },
+            "control_raising": {
+              "correct": 3203,
+              "pairs": 5000,
+              "accuracy_pp": 64.06
+            },
+            "determiner_noun_agreement": {
+              "correct": 6419,
+              "pairs": 8000,
+              "accuracy_pp": 80.2375
+            },
+            "ellipsis": {
+              "correct": 1252,
+              "pairs": 2000,
+              "accuracy_pp": 62.6
+            },
+            "filler_gap_dependency": {
+              "correct": 4734,
+              "pairs": 7000,
+              "accuracy_pp": 67.62857142857143
+            },
+            "irregular_forms": {
+              "correct": 1375,
+              "pairs": 2000,
+              "accuracy_pp": 68.75
+            },
+            "island_effects": {
+              "correct": 579,
+              "pairs": 1000,
+              "accuracy_pp": 57.9
+            },
+            "npi_licensing": {
+              "correct": 2316,
+              "pairs": 6000,
+              "accuracy_pp": 38.6
+            },
+            "quantifiers": {
+              "correct": 2042,
+              "pairs": 4000,
+              "accuracy_pp": 51.05
+            },
+            "subject_verb_agreement": {
+              "correct": 4064,
+              "pairs": 6000,
+              "accuracy_pp": 67.73333333333333
+            }
+          },
+          "equal_length_no_qmark": {
+            "overall": {
+              "correct": 28850,
+              "pairs": 43040,
+              "accuracy_pp": 67.03066914498142
+            },
+            "anaphor_agreement": {
+              "correct": 1188,
+              "pairs": 2000,
+              "accuracy_pp": 59.4
+            },
+            "argument_structure": {
+              "correct": 2110,
+              "pairs": 3278,
+              "accuracy_pp": 64.36851738865161
+            },
+            "binding": {
+              "correct": 4488,
+              "pairs": 5974,
+              "accuracy_pp": 75.12554402410446
+            },
+            "control_raising": {
+              "correct": 1475,
+              "pairs": 2347,
+              "accuracy_pp": 62.84618662121858
+            },
+            "determiner_noun_agreement": {
+              "correct": 5314,
+              "pairs": 6531,
+              "accuracy_pp": 81.36579390598683
+            },
+            "ellipsis": {
+              "correct": 956,
+              "pairs": 1403,
+              "accuracy_pp": 68.13970064148253
+            },
+            "filler_gap_dependency": {
+              "correct": 4734,
+              "pairs": 7000,
+              "accuracy_pp": 67.62857142857143
+            },
+            "irregular_forms": {
+              "correct": 1089,
+              "pairs": 1492,
+              "accuracy_pp": 72.9892761394102
+            },
+            "island_effects": {
+              "correct": 579,
+              "pairs": 1000,
+              "accuracy_pp": 57.9
+            },
+            "npi_licensing": {
+              "correct": 1917,
+              "pairs": 3925,
+              "accuracy_pp": 48.84076433121019
+            },
+            "quantifiers": {
+              "correct": 1929,
+              "pairs": 3744,
+              "accuracy_pp": 51.5224358974359
+            },
+            "subject_verb_agreement": {
+              "correct": 3071,
+              "pairs": 4346,
+              "accuracy_pp": 70.66267832489646
+            }
+          }
+        },
+        "37": {
+          "primary": {
+            "overall": {
+              "correct": 41552,
+              "pairs": 67000,
+              "accuracy_pp": 62.017910447761196
+            },
+            "anaphor_agreement": {
+              "correct": 1474,
+              "pairs": 2000,
+              "accuracy_pp": 73.7
+            },
+            "argument_structure": {
+              "correct": 6134,
+              "pairs": 9000,
+              "accuracy_pp": 68.15555555555555
+            },
+            "binding": {
+              "correct": 4941,
+              "pairs": 7000,
+              "accuracy_pp": 70.58571428571429
+            },
+            "control_raising": {
+              "correct": 3154,
+              "pairs": 5000,
+              "accuracy_pp": 63.08
+            },
+            "determiner_noun_agreement": {
+              "correct": 6179,
+              "pairs": 8000,
+              "accuracy_pp": 77.2375
+            },
+            "ellipsis": {
+              "correct": 1394,
+              "pairs": 2000,
+              "accuracy_pp": 69.7
+            },
+            "filler_gap_dependency": {
+              "correct": 4771,
+              "pairs": 7000,
+              "accuracy_pp": 68.15714285714286
+            },
+            "irregular_forms": {
+              "correct": 1132,
+              "pairs": 2000,
+              "accuracy_pp": 56.6
+            },
+            "island_effects": {
+              "correct": 3857,
+              "pairs": 8000,
+              "accuracy_pp": 48.2125
+            },
+            "npi_licensing": {
+              "correct": 2393,
+              "pairs": 7000,
+              "accuracy_pp": 34.18571428571428
+            },
+            "quantifiers": {
+              "correct": 1950,
+              "pairs": 4000,
+              "accuracy_pp": 48.75
+            },
+            "subject_verb_agreement": {
+              "correct": 4173,
+              "pairs": 6000,
+              "accuracy_pp": 69.55
+            }
+          },
+          "equal_length": {
+            "overall": {
+              "correct": 31448,
+              "pairs": 50019,
+              "accuracy_pp": 62.87210859873248
+            },
+            "anaphor_agreement": {
+              "correct": 1474,
+              "pairs": 2000,
+              "accuracy_pp": 73.7
+            },
+            "argument_structure": {
+              "correct": 2219,
+              "pairs": 3278,
+              "accuracy_pp": 67.69371568029287
+            },
+            "binding": {
+              "correct": 4254,
+              "pairs": 5974,
+              "accuracy_pp": 71.20857047204554
+            },
+            "control_raising": {
+              "correct": 1455,
+              "pairs": 2347,
+              "accuracy_pp": 61.994034938219
+            },
+            "determiner_noun_agreement": {
+              "correct": 5168,
+              "pairs": 6531,
+              "accuracy_pp": 79.13030163834023
+            },
+            "ellipsis": {
+              "correct": 1050,
+              "pairs": 1403,
+              "accuracy_pp": 74.83962936564505
+            },
+            "filler_gap_dependency": {
+              "correct": 4771,
+              "pairs": 7000,
+              "accuracy_pp": 68.15714285714286
+            },
+            "irregular_forms": {
+              "correct": 863,
+              "pairs": 1492,
+              "accuracy_pp": 57.84182305630027
+            },
+            "island_effects": {
+              "correct": 3329,
+              "pairs": 7428,
+              "accuracy_pp": 44.81690899299946
+            },
+            "npi_licensing": {
+              "correct": 1867,
+              "pairs": 4476,
+              "accuracy_pp": 41.71134941912422
+            },
+            "quantifiers": {
+              "correct": 1835,
+              "pairs": 3744,
+              "accuracy_pp": 49.011752136752136
+            },
+            "subject_verb_agreement": {
+              "correct": 3163,
+              "pairs": 4346,
+              "accuracy_pp": 72.7795674183157
+            }
+          },
+          "no_qmark": {
+            "overall": {
+              "correct": 38002,
+              "pairs": 59000,
+              "accuracy_pp": 64.41016949152542
+            },
+            "anaphor_agreement": {
+              "correct": 1474,
+              "pairs": 2000,
+              "accuracy_pp": 73.7
+            },
+            "argument_structure": {
+              "correct": 6134,
+              "pairs": 9000,
+              "accuracy_pp": 68.15555555555555
+            },
+            "binding": {
+              "correct": 4941,
+              "pairs": 7000,
+              "accuracy_pp": 70.58571428571429
+            },
+            "control_raising": {
+              "correct": 3154,
+              "pairs": 5000,
+              "accuracy_pp": 63.08
+            },
+            "determiner_noun_agreement": {
+              "correct": 6179,
+              "pairs": 8000,
+              "accuracy_pp": 77.2375
+            },
+            "ellipsis": {
+              "correct": 1394,
+              "pairs": 2000,
+              "accuracy_pp": 69.7
+            },
+            "filler_gap_dependency": {
+              "correct": 4771,
+              "pairs": 7000,
+              "accuracy_pp": 68.15714285714286
+            },
+            "irregular_forms": {
+              "correct": 1132,
+              "pairs": 2000,
+              "accuracy_pp": 56.6
+            },
+            "island_effects": {
+              "correct": 310,
+              "pairs": 1000,
+              "accuracy_pp": 31.0
+            },
+            "npi_licensing": {
+              "correct": 2390,
+              "pairs": 6000,
+              "accuracy_pp": 39.833333333333336
+            },
+            "quantifiers": {
+              "correct": 1950,
+              "pairs": 4000,
+              "accuracy_pp": 48.75
+            },
+            "subject_verb_agreement": {
+              "correct": 4173,
+              "pairs": 6000,
+              "accuracy_pp": 69.55
+            }
+          },
+          "equal_length_no_qmark": {
+            "overall": {
+              "correct": 28429,
+              "pairs": 43040,
+              "accuracy_pp": 66.0525092936803
+            },
+            "anaphor_agreement": {
+              "correct": 1474,
+              "pairs": 2000,
+              "accuracy_pp": 73.7
+            },
+            "argument_structure": {
+              "correct": 2219,
+              "pairs": 3278,
+              "accuracy_pp": 67.69371568029287
+            },
+            "binding": {
+              "correct": 4254,
+              "pairs": 5974,
+              "accuracy_pp": 71.20857047204554
+            },
+            "control_raising": {
+              "correct": 1455,
+              "pairs": 2347,
+              "accuracy_pp": 61.994034938219
+            },
+            "determiner_noun_agreement": {
+              "correct": 5168,
+              "pairs": 6531,
+              "accuracy_pp": 79.13030163834023
+            },
+            "ellipsis": {
+              "correct": 1050,
+              "pairs": 1403,
+              "accuracy_pp": 74.83962936564505
+            },
+            "filler_gap_dependency": {
+              "correct": 4771,
+              "pairs": 7000,
+              "accuracy_pp": 68.15714285714286
+            },
+            "irregular_forms": {
+              "correct": 863,
+              "pairs": 1492,
+              "accuracy_pp": 57.84182305630027
+            },
+            "island_effects": {
+              "correct": 310,
+              "pairs": 1000,
+              "accuracy_pp": 31.0
+            },
+            "npi_licensing": {
+              "correct": 1867,
+              "pairs": 3925,
+              "accuracy_pp": 47.56687898089172
+            },
+            "quantifiers": {
+              "correct": 1835,
+              "pairs": 3744,
+              "accuracy_pp": 49.011752136752136
+            },
+            "subject_verb_agreement": {
+              "correct": 3163,
+              "pairs": 4346,
+              "accuracy_pp": 72.7795674183157
+            }
+          }
+        },
+        "73": {
+          "primary": {
+            "overall": {
+              "correct": 43241,
+              "pairs": 67000,
+              "accuracy_pp": 64.53880597014926
+            },
+            "anaphor_agreement": {
+              "correct": 1186,
+              "pairs": 2000,
+              "accuracy_pp": 59.3
+            },
+            "argument_structure": {
+              "correct": 6233,
+              "pairs": 9000,
+              "accuracy_pp": 69.25555555555556
+            },
+            "binding": {
+              "correct": 5083,
+              "pairs": 7000,
+              "accuracy_pp": 72.61428571428571
+            },
+            "control_raising": {
+              "correct": 3305,
+              "pairs": 5000,
+              "accuracy_pp": 66.1
+            },
+            "determiner_noun_agreement": {
+              "correct": 6413,
+              "pairs": 8000,
+              "accuracy_pp": 80.1625
+            },
+            "ellipsis": {
+              "correct": 1300,
+              "pairs": 2000,
+              "accuracy_pp": 65.0
+            },
+            "filler_gap_dependency": {
+              "correct": 4866,
+              "pairs": 7000,
+              "accuracy_pp": 69.51428571428572
+            },
+            "irregular_forms": {
+              "correct": 1635,
+              "pairs": 2000,
+              "accuracy_pp": 81.75
+            },
+            "island_effects": {
+              "correct": 4223,
+              "pairs": 8000,
+              "accuracy_pp": 52.7875
+            },
+            "npi_licensing": {
+              "correct": 3095,
+              "pairs": 7000,
+              "accuracy_pp": 44.214285714285715
+            },
+            "quantifiers": {
+              "correct": 1785,
+              "pairs": 4000,
+              "accuracy_pp": 44.625
+            },
+            "subject_verb_agreement": {
+              "correct": 4117,
+              "pairs": 6000,
+              "accuracy_pp": 68.61666666666666
+            }
+          },
+          "equal_length": {
+            "overall": {
+              "correct": 32422,
+              "pairs": 50019,
+              "accuracy_pp": 64.81936863991683
+            },
+            "anaphor_agreement": {
+              "correct": 1186,
+              "pairs": 2000,
+              "accuracy_pp": 59.3
+            },
+            "argument_structure": {
+              "correct": 2268,
+              "pairs": 3278,
+              "accuracy_pp": 69.18852959121415
+            },
+            "binding": {
+              "correct": 4438,
+              "pairs": 5974,
+              "accuracy_pp": 74.2885838634081
+            },
+            "control_raising": {
+              "correct": 1573,
+              "pairs": 2347,
+              "accuracy_pp": 67.02172986791649
+            },
+            "determiner_noun_agreement": {
+              "correct": 5363,
+              "pairs": 6531,
+              "accuracy_pp": 82.11606185882714
+            },
+            "ellipsis": {
+              "correct": 1027,
+              "pairs": 1403,
+              "accuracy_pp": 73.20028510334997
+            },
+            "filler_gap_dependency": {
+              "correct": 4866,
+              "pairs": 7000,
+              "accuracy_pp": 69.51428571428572
+            },
+            "irregular_forms": {
+              "correct": 1292,
+              "pairs": 1492,
+              "accuracy_pp": 86.59517426273459
+            },
+            "island_effects": {
+              "correct": 3711,
+              "pairs": 7428,
+              "accuracy_pp": 49.95961227786753
+            },
+            "npi_licensing": {
+              "correct": 1933,
+              "pairs": 4476,
+              "accuracy_pp": 43.18588025022341
+            },
+            "quantifiers": {
+              "correct": 1672,
+              "pairs": 3744,
+              "accuracy_pp": 44.65811965811966
+            },
+            "subject_verb_agreement": {
+              "correct": 3093,
+              "pairs": 4346,
+              "accuracy_pp": 71.16889093419236
+            }
+          },
+          "no_qmark": {
+            "overall": {
+              "correct": 39560,
+              "pairs": 59000,
+              "accuracy_pp": 67.05084745762711
+            },
+            "anaphor_agreement": {
+              "correct": 1186,
+              "pairs": 2000,
+              "accuracy_pp": 59.3
+            },
+            "argument_structure": {
+              "correct": 6233,
+              "pairs": 9000,
+              "accuracy_pp": 69.25555555555556
+            },
+            "binding": {
+              "correct": 5083,
+              "pairs": 7000,
+              "accuracy_pp": 72.61428571428571
+            },
+            "control_raising": {
+              "correct": 3305,
+              "pairs": 5000,
+              "accuracy_pp": 66.1
+            },
+            "determiner_noun_agreement": {
+              "correct": 6413,
+              "pairs": 8000,
+              "accuracy_pp": 80.1625
+            },
+            "ellipsis": {
+              "correct": 1300,
+              "pairs": 2000,
+              "accuracy_pp": 65.0
+            },
+            "filler_gap_dependency": {
+              "correct": 4866,
+              "pairs": 7000,
+              "accuracy_pp": 69.51428571428572
+            },
+            "irregular_forms": {
+              "correct": 1635,
+              "pairs": 2000,
+              "accuracy_pp": 81.75
+            },
+            "island_effects": {
+              "correct": 543,
+              "pairs": 1000,
+              "accuracy_pp": 54.3
+            },
+            "npi_licensing": {
+              "correct": 3094,
+              "pairs": 6000,
+              "accuracy_pp": 51.56666666666667
+            },
+            "quantifiers": {
+              "correct": 1785,
+              "pairs": 4000,
+              "accuracy_pp": 44.625
+            },
+            "subject_verb_agreement": {
+              "correct": 4117,
+              "pairs": 6000,
+              "accuracy_pp": 68.61666666666666
+            }
+          },
+          "equal_length_no_qmark": {
+            "overall": {
+              "correct": 29254,
+              "pairs": 43040,
+              "accuracy_pp": 67.96933085501858
+            },
+            "anaphor_agreement": {
+              "correct": 1186,
+              "pairs": 2000,
+              "accuracy_pp": 59.3
+            },
+            "argument_structure": {
+              "correct": 2268,
+              "pairs": 3278,
+              "accuracy_pp": 69.18852959121415
+            },
+            "binding": {
+              "correct": 4438,
+              "pairs": 5974,
+              "accuracy_pp": 74.2885838634081
+            },
+            "control_raising": {
+              "correct": 1573,
+              "pairs": 2347,
+              "accuracy_pp": 67.02172986791649
+            },
+            "determiner_noun_agreement": {
+              "correct": 5363,
+              "pairs": 6531,
+              "accuracy_pp": 82.11606185882714
+            },
+            "ellipsis": {
+              "correct": 1027,
+              "pairs": 1403,
+              "accuracy_pp": 73.20028510334997
+            },
+            "filler_gap_dependency": {
+              "correct": 4866,
+              "pairs": 7000,
+              "accuracy_pp": 69.51428571428572
+            },
+            "irregular_forms": {
+              "correct": 1292,
+              "pairs": 1492,
+              "accuracy_pp": 86.59517426273459
+            },
+            "island_effects": {
+              "correct": 543,
+              "pairs": 1000,
+              "accuracy_pp": 54.3
+            },
+            "npi_licensing": {
+              "correct": 1933,
+              "pairs": 3925,
+              "accuracy_pp": 49.2484076433121
+            },
+            "quantifiers": {
+              "correct": 1672,
+              "pairs": 3744,
+              "accuracy_pp": 44.65811965811966
+            },
+            "subject_verb_agreement": {
+              "correct": 3093,
+              "pairs": 4346,
+              "accuracy_pp": 71.16889093419236
+            }
+          }
+        }
+      },
+      "aggregate": {
+        "primary": {
+          "overall": {
+            "pairs": 67000,
+            "values": [
+              62.35970149253731,
+              62.017910447761196,
+              64.53880597014926
+            ],
+            "mean": 62.972139303482585,
+            "sample_sd": 1.367493551321403,
+            "ci95": [
+              59.5750970021118,
+              66.36918160485337
+            ]
+          },
+          "anaphor_agreement": {
+            "pairs": 2000,
+            "values": [
+              59.4,
+              73.7,
+              59.3
+            ],
+            "mean": 64.13333333333333,
+            "sample_sd": 8.285127237003266,
+            "ci95": [
+              43.55193631749875,
+              84.7147303491679
+            ]
+          },
+          "argument_structure": {
+            "pairs": 9000,
+            "values": [
+              65.77777777777777,
+              68.15555555555555,
+              69.25555555555556
+            ],
+            "mean": 67.72962962962963,
+            "sample_sd": 1.7775810076289478,
+            "ci95": [
+              63.31387361294213,
+              72.14538564631712
+            ]
+          },
+          "binding": {
+            "pairs": 7000,
+            "values": [
+              73.78571428571429,
+              70.58571428571429,
+              72.61428571428571
+            ],
+            "mean": 72.32857142857142,
+            "sample_sd": 1.6190196076008225,
+            "ci95": [
+              68.30670376531684,
+              76.350439091826
+            ]
+          },
+          "control_raising": {
+            "pairs": 5000,
+            "values": [
+              64.06,
+              63.08,
+              66.1
+            ],
+            "mean": 64.41333333333334,
+            "sample_sd": 1.5406924849993022,
+            "ci95": [
+              60.586041029183676,
+              68.240625637483
+            ]
+          },
+          "determiner_noun_agreement": {
+            "pairs": 8000,
+            "values": [
+              80.2375,
+              77.2375,
+              80.1625
+            ],
+            "mean": 79.21249999999999,
+            "sample_sd": 1.7108112110925615,
+            "ci95": [
+              74.96260935289237,
+              83.46239064710761
+            ]
+          },
+          "ellipsis": {
+            "pairs": 2000,
+            "values": [
+              62.6,
+              69.7,
+              65.0
+            ],
+            "mean": 65.76666666666667,
+            "sample_sd": 3.611555528208495,
+            "ci95": [
+              56.795065381074735,
+              74.7382679522586
+            ]
+          },
+          "filler_gap_dependency": {
+            "pairs": 7000,
+            "values": [
+              67.62857142857143,
+              68.15714285714286,
+              69.51428571428572
+            ],
+            "mean": 68.43333333333334,
+            "sample_sd": 0.9727232269204215,
+            "ci95": [
+              66.01695488227479,
+              70.84971178439189
+            ]
+          },
+          "irregular_forms": {
+            "pairs": 2000,
+            "values": [
+              68.75,
+              56.6,
+              81.75
+            ],
+            "mean": 69.03333333333333,
+            "sample_sd": 12.577393741683263,
+            "ci95": [
+              37.78935522447254,
+              100.27731144219413
+            ]
+          },
+          "island_effects": {
+            "pairs": 8000,
+            "values": [
+              51.2625,
+              48.2125,
+              52.7875
+            ],
+            "mean": 50.75416666666666,
+            "sample_sd": 2.3294759782692203,
+            "ci95": [
+              44.96742754050331,
+              56.54090579283002
+            ]
+          },
+          "npi_licensing": {
+            "pairs": 7000,
+            "values": [
+              33.114285714285714,
+              34.18571428571428,
+              44.214285714285715
+            ],
+            "mean": 37.17142857142857,
+            "sample_sd": 6.122774481143233,
+            "ci95": [
+              21.96161358246659,
+              52.38124356039055
+            ]
+          },
+          "quantifiers": {
+            "pairs": 4000,
+            "values": [
+              51.05,
+              48.75,
+              44.625
+            ],
+            "mean": 48.14166666666667,
+            "sample_sd": 3.255412160285288,
+            "ci95": [
+              40.054774552111596,
+              56.22855878122175
+            ]
+          },
+          "subject_verb_agreement": {
+            "pairs": 6000,
+            "values": [
+              67.73333333333333,
+              69.55,
+              68.61666666666666
+            ],
+            "mean": 68.63333333333333,
+            "sample_sd": 0.9084480049941077,
+            "ci95": [
+              66.37662338499108,
+              70.89004328167557
+            ]
+          }
+        },
+        "equal_length": {
+          "overall": {
+            "pairs": 50019,
+            "values": [
+              63.66980547391991,
+              62.87210859873248,
+              64.81936863991683
+            ],
+            "mean": 63.78709423752307,
+            "sample_sd": 0.9789141471799193,
+            "ci95": [
+              61.355336687977655,
+              66.21885178706849
+            ]
+          },
+          "anaphor_agreement": {
+            "pairs": 2000,
+            "values": [
+              59.4,
+              73.7,
+              59.3
+            ],
+            "mean": 64.13333333333333,
+            "sample_sd": 8.285127237003266,
+            "ci95": [
+              43.55193631749875,
+              84.7147303491679
+            ]
+          },
+          "argument_structure": {
+            "pairs": 3278,
+            "values": [
+              64.36851738865161,
+              67.69371568029287,
+              69.18852959121415
+            ],
+            "mean": 67.08358755338621,
+            "sample_sd": 2.4672498164241317,
+            "ci95": [
+              60.9545992401739,
+              73.21257586659851
+            ]
+          },
+          "binding": {
+            "pairs": 5974,
+            "values": [
+              75.12554402410446,
+              71.20857047204554,
+              74.2885838634081
+            ],
+            "mean": 73.54089945318604,
+            "sample_sd": 2.0627516658214375,
+            "ci95": [
+              68.4167402502067,
+              78.66505865616539
+            ]
+          },
+          "control_raising": {
+            "pairs": 2347,
+            "values": [
+              62.84618662121858,
+              61.994034938219,
+              67.02172986791649
+            ],
+            "mean": 63.95398380911803,
+            "sample_sd": 2.6906950837404264,
+            "ci95": [
+              57.26992668086005,
+              70.638040937376
+            ]
+          },
+          "determiner_noun_agreement": {
+            "pairs": 6531,
+            "values": [
+              81.36579390598683,
+              79.13030163834023,
+              82.11606185882714
+            ],
+            "mean": 80.87071913438473,
+            "sample_sd": 1.5532273805429018,
+            "ci95": [
+              77.01228842350274,
+              84.72914984526672
+            ]
+          },
+          "ellipsis": {
+            "pairs": 1403,
+            "values": [
+              68.13970064148253,
+              74.83962936564505,
+              73.20028510334997
+            ],
+            "mean": 72.05987170349253,
+            "sample_sd": 3.492516037063441,
+            "ci95": [
+              63.38398090703794,
+              80.73576249994713
+            ]
+          },
+          "filler_gap_dependency": {
+            "pairs": 7000,
+            "values": [
+              67.62857142857143,
+              68.15714285714286,
+              69.51428571428572
+            ],
+            "mean": 68.43333333333334,
+            "sample_sd": 0.9727232269204215,
+            "ci95": [
+              66.01695488227479,
+              70.84971178439189
+            ]
+          },
+          "irregular_forms": {
+            "pairs": 1492,
+            "values": [
+              72.9892761394102,
+              57.84182305630027,
+              86.59517426273459
+            ],
+            "mean": 72.47542448614836,
+            "sample_sd": 14.383561243353796,
+            "ci95": [
+              36.74467757270551,
+              108.2061713995912
+            ]
+          },
+          "island_effects": {
+            "pairs": 7428,
+            "values": [
+              48.12870220786214,
+              44.81690899299946,
+              49.95961227786753
+            ],
+            "mean": 47.635074492909716,
+            "sample_sd": 2.6066454514903015,
+            "ci95": [
+              41.15980822578044,
+              54.110340760038994
+            ]
+          },
+          "npi_licensing": {
+            "pairs": 4476,
+            "values": [
+              42.850759606791776,
+              41.71134941912422,
+              43.18588025022341
+            ],
+            "mean": 42.58266309204647,
+            "sample_sd": 0.7729599594283365,
+            "ci95": [
+              40.662524107181326,
+              44.50280207691161
+            ]
+          },
+          "quantifiers": {
+            "pairs": 3744,
+            "values": [
+              51.5224358974359,
+              49.011752136752136,
+              44.65811965811966
+            ],
+            "mean": 48.39743589743589,
+            "sample_sd": 3.4731466553762007,
+            "ci95": [
+              39.769661312483265,
+              57.025210482388516
+            ]
+          },
+          "subject_verb_agreement": {
+            "pairs": 4346,
+            "values": [
+              70.66267832489646,
+              72.7795674183157,
+              71.16889093419236
+            ],
+            "mean": 71.53704555913482,
+            "sample_sd": 1.1054221950726457,
+            "ci95": [
+              68.79102459698306,
+              74.28306652128659
+            ]
+          }
+        },
+        "no_qmark": {
+          "overall": {
+            "pairs": 59000,
+            "values": [
+              64.84237288135593,
+              64.41016949152542,
+              67.05084745762711
+            ],
+            "mean": 65.43446327683615,
+            "sample_sd": 1.4164121248699792,
+            "ci95": [
+              61.91590050210983,
+              68.95302605156249
+            ]
+          },
+          "anaphor_agreement": {
+            "pairs": 2000,
+            "values": [
+              59.4,
+              73.7,
+              59.3
+            ],
+            "mean": 64.13333333333333,
+            "sample_sd": 8.285127237003266,
+            "ci95": [
+              43.55193631749875,
+              84.7147303491679
+            ]
+          },
+          "argument_structure": {
+            "pairs": 9000,
+            "values": [
+              65.77777777777777,
+              68.15555555555555,
+              69.25555555555556
+            ],
+            "mean": 67.72962962962963,
+            "sample_sd": 1.7775810076289478,
+            "ci95": [
+              63.31387361294213,
+              72.14538564631712
+            ]
+          },
+          "binding": {
+            "pairs": 7000,
+            "values": [
+              73.78571428571429,
+              70.58571428571429,
+              72.61428571428571
+            ],
+            "mean": 72.32857142857142,
+            "sample_sd": 1.6190196076008225,
+            "ci95": [
+              68.30670376531684,
+              76.350439091826
+            ]
+          },
+          "control_raising": {
+            "pairs": 5000,
+            "values": [
+              64.06,
+              63.08,
+              66.1
+            ],
+            "mean": 64.41333333333334,
+            "sample_sd": 1.5406924849993022,
+            "ci95": [
+              60.586041029183676,
+              68.240625637483
+            ]
+          },
+          "determiner_noun_agreement": {
+            "pairs": 8000,
+            "values": [
+              80.2375,
+              77.2375,
+              80.1625
+            ],
+            "mean": 79.21249999999999,
+            "sample_sd": 1.7108112110925615,
+            "ci95": [
+              74.96260935289237,
+              83.46239064710761
+            ]
+          },
+          "ellipsis": {
+            "pairs": 2000,
+            "values": [
+              62.6,
+              69.7,
+              65.0
+            ],
+            "mean": 65.76666666666667,
+            "sample_sd": 3.611555528208495,
+            "ci95": [
+              56.795065381074735,
+              74.7382679522586
+            ]
+          },
+          "filler_gap_dependency": {
+            "pairs": 7000,
+            "values": [
+              67.62857142857143,
+              68.15714285714286,
+              69.51428571428572
+            ],
+            "mean": 68.43333333333334,
+            "sample_sd": 0.9727232269204215,
+            "ci95": [
+              66.01695488227479,
+              70.84971178439189
+            ]
+          },
+          "irregular_forms": {
+            "pairs": 2000,
+            "values": [
+              68.75,
+              56.6,
+              81.75
+            ],
+            "mean": 69.03333333333333,
+            "sample_sd": 12.577393741683263,
+            "ci95": [
+              37.78935522447254,
+              100.27731144219413
+            ]
+          },
+          "island_effects": {
+            "pairs": 1000,
+            "values": [
+              57.9,
+              31.0,
+              54.3
+            ],
+            "mean": 47.73333333333333,
+            "sample_sd": 14.602853602407075,
+            "ci95": [
+              11.457834000874286,
+              84.00883266579237
+            ]
+          },
+          "npi_licensing": {
+            "pairs": 6000,
+            "values": [
+              38.6,
+              39.833333333333336,
+              51.56666666666667
+            ],
+            "mean": 43.333333333333336,
+            "sample_sd": 7.1568925597015305,
+            "ci95": [
+              25.554626627053732,
+              61.112040039612936
+            ]
+          },
+          "quantifiers": {
+            "pairs": 4000,
+            "values": [
+              51.05,
+              48.75,
+              44.625
+            ],
+            "mean": 48.14166666666667,
+            "sample_sd": 3.255412160285288,
+            "ci95": [
+              40.054774552111596,
+              56.22855878122175
+            ]
+          },
+          "subject_verb_agreement": {
+            "pairs": 6000,
+            "values": [
+              67.73333333333333,
+              69.55,
+              68.61666666666666
+            ],
+            "mean": 68.63333333333333,
+            "sample_sd": 0.9084480049941077,
+            "ci95": [
+              66.37662338499108,
+              70.89004328167557
+            ]
+          }
+        },
+        "equal_length_no_qmark": {
+          "overall": {
+            "pairs": 43040,
+            "values": [
+              67.03066914498142,
+              66.0525092936803,
+              67.96933085501858
+            ],
+            "mean": 67.01750309789344,
+            "sample_sd": 0.9584786033604369,
+            "ci95": [
+              64.6365102534095,
+              69.39849594237738
+            ]
+          },
+          "anaphor_agreement": {
+            "pairs": 2000,
+            "values": [
+              59.4,
+              73.7,
+              59.3
+            ],
+            "mean": 64.13333333333333,
+            "sample_sd": 8.285127237003266,
+            "ci95": [
+              43.55193631749875,
+              84.7147303491679
+            ]
+          },
+          "argument_structure": {
+            "pairs": 3278,
+            "values": [
+              64.36851738865161,
+              67.69371568029287,
+              69.18852959121415
+            ],
+            "mean": 67.08358755338621,
+            "sample_sd": 2.4672498164241317,
+            "ci95": [
+              60.9545992401739,
+              73.21257586659851
+            ]
+          },
+          "binding": {
+            "pairs": 5974,
+            "values": [
+              75.12554402410446,
+              71.20857047204554,
+              74.2885838634081
+            ],
+            "mean": 73.54089945318604,
+            "sample_sd": 2.0627516658214375,
+            "ci95": [
+              68.4167402502067,
+              78.66505865616539
+            ]
+          },
+          "control_raising": {
+            "pairs": 2347,
+            "values": [
+              62.84618662121858,
+              61.994034938219,
+              67.02172986791649
+            ],
+            "mean": 63.95398380911803,
+            "sample_sd": 2.6906950837404264,
+            "ci95": [
+              57.26992668086005,
+              70.638040937376
+            ]
+          },
+          "determiner_noun_agreement": {
+            "pairs": 6531,
+            "values": [
+              81.36579390598683,
+              79.13030163834023,
+              82.11606185882714
+            ],
+            "mean": 80.87071913438473,
+            "sample_sd": 1.5532273805429018,
+            "ci95": [
+              77.01228842350274,
+              84.72914984526672
+            ]
+          },
+          "ellipsis": {
+            "pairs": 1403,
+            "values": [
+              68.13970064148253,
+              74.83962936564505,
+              73.20028510334997
+            ],
+            "mean": 72.05987170349253,
+            "sample_sd": 3.492516037063441,
+            "ci95": [
+              63.38398090703794,
+              80.73576249994713
+            ]
+          },
+          "filler_gap_dependency": {
+            "pairs": 7000,
+            "values": [
+              67.62857142857143,
+              68.15714285714286,
+              69.51428571428572
+            ],
+            "mean": 68.43333333333334,
+            "sample_sd": 0.9727232269204215,
+            "ci95": [
+              66.01695488227479,
+              70.84971178439189
+            ]
+          },
+          "irregular_forms": {
+            "pairs": 1492,
+            "values": [
+              72.9892761394102,
+              57.84182305630027,
+              86.59517426273459
+            ],
+            "mean": 72.47542448614836,
+            "sample_sd": 14.383561243353796,
+            "ci95": [
+              36.74467757270551,
+              108.2061713995912
+            ]
+          },
+          "island_effects": {
+            "pairs": 1000,
+            "values": [
+              57.9,
+              31.0,
+              54.3
+            ],
+            "mean": 47.73333333333333,
+            "sample_sd": 14.602853602407075,
+            "ci95": [
+              11.457834000874286,
+              84.00883266579237
+            ]
+          },
+          "npi_licensing": {
+            "pairs": 3925,
+            "values": [
+              48.84076433121019,
+              47.56687898089172,
+              49.2484076433121
+            ],
+            "mean": 48.552016985138,
+            "sample_sd": 0.8771635725639276,
+            "ci95": [
+              46.37302187518531,
+              50.7310120950907
+            ]
+          },
+          "quantifiers": {
+            "pairs": 3744,
+            "values": [
+              51.5224358974359,
+              49.011752136752136,
+              44.65811965811966
+            ],
+            "mean": 48.39743589743589,
+            "sample_sd": 3.4731466553762007,
+            "ci95": [
+              39.769661312483265,
+              57.025210482388516
+            ]
+          },
+          "subject_verb_agreement": {
+            "pairs": 4346,
+            "values": [
+              70.66267832489646,
+              72.7795674183157,
+              71.16889093419236
+            ],
+            "mean": 71.53704555913482,
+            "sample_sd": 1.1054221950726457,
+            "ci95": [
+              68.79102459698306,
+              74.28306652128659
+            ]
+          }
+        }
+      }
+    },
+    "l": {
+      "runs": {
+        "13": {
+          "primary": {
+            "overall": {
+              "correct": 41263,
+              "pairs": 67000,
+              "accuracy_pp": 61.5865671641791
+            },
+            "anaphor_agreement": {
+              "correct": 1111,
+              "pairs": 2000,
+              "accuracy_pp": 55.55
+            },
+            "argument_structure": {
+              "correct": 5987,
+              "pairs": 9000,
+              "accuracy_pp": 66.52222222222223
+            },
+            "binding": {
+              "correct": 5088,
+              "pairs": 7000,
+              "accuracy_pp": 72.68571428571428
+            },
+            "control_raising": {
+              "correct": 3204,
+              "pairs": 5000,
+              "accuracy_pp": 64.08
+            },
+            "determiner_noun_agreement": {
+              "correct": 6141,
+              "pairs": 8000,
+              "accuracy_pp": 76.7625
+            },
+            "ellipsis": {
+              "correct": 1312,
+              "pairs": 2000,
+              "accuracy_pp": 65.6
+            },
+            "filler_gap_dependency": {
+              "correct": 4803,
+              "pairs": 7000,
+              "accuracy_pp": 68.61428571428571
+            },
+            "irregular_forms": {
+              "correct": 1570,
+              "pairs": 2000,
+              "accuracy_pp": 78.5
+            },
+            "island_effects": {
+              "correct": 4128,
+              "pairs": 8000,
+              "accuracy_pp": 51.6
+            },
+            "npi_licensing": {
+              "correct": 2031,
+              "pairs": 7000,
+              "accuracy_pp": 29.014285714285716
+            },
+            "quantifiers": {
+              "correct": 2138,
+              "pairs": 4000,
+              "accuracy_pp": 53.45
+            },
+            "subject_verb_agreement": {
+              "correct": 3750,
+              "pairs": 6000,
+              "accuracy_pp": 62.5
+            }
+          },
+          "equal_length": {
+            "overall": {
+              "correct": 31455,
+              "pairs": 50019,
+              "accuracy_pp": 62.88610328075331
+            },
+            "anaphor_agreement": {
+              "correct": 1111,
+              "pairs": 2000,
+              "accuracy_pp": 55.55
+            },
+            "argument_structure": {
+              "correct": 2143,
+              "pairs": 3278,
+              "accuracy_pp": 65.37522879804759
+            },
+            "binding": {
+              "correct": 4432,
+              "pairs": 5974,
+              "accuracy_pp": 74.18814864412454
+            },
+            "control_raising": {
+              "correct": 1516,
+              "pairs": 2347,
+              "accuracy_pp": 64.59309757136771
+            },
+            "determiner_noun_agreement": {
+              "correct": 5093,
+              "pairs": 6531,
+              "accuracy_pp": 77.98193232276833
+            },
+            "ellipsis": {
+              "correct": 1035,
+              "pairs": 1403,
+              "accuracy_pp": 73.77049180327869
+            },
+            "filler_gap_dependency": {
+              "correct": 4803,
+              "pairs": 7000,
+              "accuracy_pp": 68.61428571428571
+            },
+            "irregular_forms": {
+              "correct": 1216,
+              "pairs": 1492,
+              "accuracy_pp": 81.50134048257372
+            },
+            "island_effects": {
+              "correct": 3610,
+              "pairs": 7428,
+              "accuracy_pp": 48.59989229940765
+            },
+            "npi_licensing": {
+              "correct": 1598,
+              "pairs": 4476,
+              "accuracy_pp": 35.70151921358356
+            },
+            "quantifiers": {
+              "correct": 2021,
+              "pairs": 3744,
+              "accuracy_pp": 53.97970085470085
+            },
+            "subject_verb_agreement": {
+              "correct": 2877,
+              "pairs": 4346,
+              "accuracy_pp": 66.19880349746893
+            }
+          },
+          "no_qmark": {
+            "overall": {
+              "correct": 37659,
+              "pairs": 59000,
+              "accuracy_pp": 63.828813559322036
+            },
+            "anaphor_agreement": {
+              "correct": 1111,
+              "pairs": 2000,
+              "accuracy_pp": 55.55
+            },
+            "argument_structure": {
+              "correct": 5987,
+              "pairs": 9000,
+              "accuracy_pp": 66.52222222222223
+            },
+            "binding": {
+              "correct": 5088,
+              "pairs": 7000,
+              "accuracy_pp": 72.68571428571428
+            },
+            "control_raising": {
+              "correct": 3204,
+              "pairs": 5000,
+              "accuracy_pp": 64.08
+            },
+            "determiner_noun_agreement": {
+              "correct": 6141,
+              "pairs": 8000,
+              "accuracy_pp": 76.7625
+            },
+            "ellipsis": {
+              "correct": 1312,
+              "pairs": 2000,
+              "accuracy_pp": 65.6
+            },
+            "filler_gap_dependency": {
+              "correct": 4803,
+              "pairs": 7000,
+              "accuracy_pp": 68.61428571428571
+            },
+            "irregular_forms": {
+              "correct": 1570,
+              "pairs": 2000,
+              "accuracy_pp": 78.5
+            },
+            "island_effects": {
+              "correct": 527,
+              "pairs": 1000,
+              "accuracy_pp": 52.7
+            },
+            "npi_licensing": {
+              "correct": 2028,
+              "pairs": 6000,
+              "accuracy_pp": 33.8
+            },
+            "quantifiers": {
+              "correct": 2138,
+              "pairs": 4000,
+              "accuracy_pp": 53.45
+            },
+            "subject_verb_agreement": {
+              "correct": 3750,
+              "pairs": 6000,
+              "accuracy_pp": 62.5
+            }
+          },
+          "equal_length_no_qmark": {
+            "overall": {
+              "correct": 28370,
+              "pairs": 43040,
+              "accuracy_pp": 65.91542750929368
+            },
+            "anaphor_agreement": {
+              "correct": 1111,
+              "pairs": 2000,
+              "accuracy_pp": 55.55
+            },
+            "argument_structure": {
+              "correct": 2143,
+              "pairs": 3278,
+              "accuracy_pp": 65.37522879804759
+            },
+            "binding": {
+              "correct": 4432,
+              "pairs": 5974,
+              "accuracy_pp": 74.18814864412454
+            },
+            "control_raising": {
+              "correct": 1516,
+              "pairs": 2347,
+              "accuracy_pp": 64.59309757136771
+            },
+            "determiner_noun_agreement": {
+              "correct": 5093,
+              "pairs": 6531,
+              "accuracy_pp": 77.98193232276833
+            },
+            "ellipsis": {
+              "correct": 1035,
+              "pairs": 1403,
+              "accuracy_pp": 73.77049180327869
+            },
+            "filler_gap_dependency": {
+              "correct": 4803,
+              "pairs": 7000,
+              "accuracy_pp": 68.61428571428571
+            },
+            "irregular_forms": {
+              "correct": 1216,
+              "pairs": 1492,
+              "accuracy_pp": 81.50134048257372
+            },
+            "island_effects": {
+              "correct": 527,
+              "pairs": 1000,
+              "accuracy_pp": 52.7
+            },
+            "npi_licensing": {
+              "correct": 1596,
+              "pairs": 3925,
+              "accuracy_pp": 40.66242038216561
+            },
+            "quantifiers": {
+              "correct": 2021,
+              "pairs": 3744,
+              "accuracy_pp": 53.97970085470085
+            },
+            "subject_verb_agreement": {
+              "correct": 2877,
+              "pairs": 4346,
+              "accuracy_pp": 66.19880349746893
+            }
+          }
+        },
+        "37": {
+          "primary": {
+            "overall": {
+              "correct": 41677,
+              "pairs": 67000,
+              "accuracy_pp": 62.2044776119403
+            },
+            "anaphor_agreement": {
+              "correct": 1119,
+              "pairs": 2000,
+              "accuracy_pp": 55.95
+            },
+            "argument_structure": {
+              "correct": 6155,
+              "pairs": 9000,
+              "accuracy_pp": 68.38888888888889
+            },
+            "binding": {
+              "correct": 4957,
+              "pairs": 7000,
+              "accuracy_pp": 70.81428571428572
+            },
+            "control_raising": {
+              "correct": 3181,
+              "pairs": 5000,
+              "accuracy_pp": 63.62
+            },
+            "determiner_noun_agreement": {
+              "correct": 6183,
+              "pairs": 8000,
+              "accuracy_pp": 77.2875
+            },
+            "ellipsis": {
+              "correct": 1205,
+              "pairs": 2000,
+              "accuracy_pp": 60.25
+            },
+            "filler_gap_dependency": {
+              "correct": 4734,
+              "pairs": 7000,
+              "accuracy_pp": 67.62857142857143
+            },
+            "irregular_forms": {
+              "correct": 1532,
+              "pairs": 2000,
+              "accuracy_pp": 76.6
+            },
+            "island_effects": {
+              "correct": 4111,
+              "pairs": 8000,
+              "accuracy_pp": 51.3875
+            },
+            "npi_licensing": {
+              "correct": 2575,
+              "pairs": 7000,
+              "accuracy_pp": 36.785714285714285
+            },
+            "quantifiers": {
+              "correct": 1966,
+              "pairs": 4000,
+              "accuracy_pp": 49.15
+            },
+            "subject_verb_agreement": {
+              "correct": 3959,
+              "pairs": 6000,
+              "accuracy_pp": 65.98333333333333
+            }
+          },
+          "equal_length": {
+            "overall": {
+              "correct": 31411,
+              "pairs": 50019,
+              "accuracy_pp": 62.79813670805094
+            },
+            "anaphor_agreement": {
+              "correct": 1119,
+              "pairs": 2000,
+              "accuracy_pp": 55.95
+            },
+            "argument_structure": {
+              "correct": 2237,
+              "pairs": 3278,
+              "accuracy_pp": 68.24283099450885
+            },
+            "binding": {
+              "correct": 4311,
+              "pairs": 5974,
+              "accuracy_pp": 72.16270505523937
+            },
+            "control_raising": {
+              "correct": 1491,
+              "pairs": 2347,
+              "accuracy_pp": 63.52790796761823
+            },
+            "determiner_noun_agreement": {
+              "correct": 5123,
+              "pairs": 6531,
+              "accuracy_pp": 78.44128004899709
+            },
+            "ellipsis": {
+              "correct": 903,
+              "pairs": 1403,
+              "accuracy_pp": 64.36208125445474
+            },
+            "filler_gap_dependency": {
+              "correct": 4734,
+              "pairs": 7000,
+              "accuracy_pp": 67.62857142857143
+            },
+            "irregular_forms": {
+              "correct": 1157,
+              "pairs": 1492,
+              "accuracy_pp": 77.54691689008042
+            },
+            "island_effects": {
+              "correct": 3559,
+              "pairs": 7428,
+              "accuracy_pp": 47.913301023155626
+            },
+            "npi_licensing": {
+              "correct": 1947,
+              "pairs": 4476,
+              "accuracy_pp": 43.498659517426276
+            },
+            "quantifiers": {
+              "correct": 1853,
+              "pairs": 3744,
+              "accuracy_pp": 49.49252136752137
+            },
+            "subject_verb_agreement": {
+              "correct": 2977,
+              "pairs": 4346,
+              "accuracy_pp": 68.49976990335941
+            }
+          },
+          "no_qmark": {
+            "overall": {
+              "correct": 37979,
+              "pairs": 59000,
+              "accuracy_pp": 64.37118644067796
+            },
+            "anaphor_agreement": {
+              "correct": 1119,
+              "pairs": 2000,
+              "accuracy_pp": 55.95
+            },
+            "argument_structure": {
+              "correct": 6155,
+              "pairs": 9000,
+              "accuracy_pp": 68.38888888888889
+            },
+            "binding": {
+              "correct": 4957,
+              "pairs": 7000,
+              "accuracy_pp": 70.81428571428572
+            },
+            "control_raising": {
+              "correct": 3181,
+              "pairs": 5000,
+              "accuracy_pp": 63.62
+            },
+            "determiner_noun_agreement": {
+              "correct": 6183,
+              "pairs": 8000,
+              "accuracy_pp": 77.2875
+            },
+            "ellipsis": {
+              "correct": 1205,
+              "pairs": 2000,
+              "accuracy_pp": 60.25
+            },
+            "filler_gap_dependency": {
+              "correct": 4734,
+              "pairs": 7000,
+              "accuracy_pp": 67.62857142857143
+            },
+            "irregular_forms": {
+              "correct": 1532,
+              "pairs": 2000,
+              "accuracy_pp": 76.6
+            },
+            "island_effects": {
+              "correct": 417,
+              "pairs": 1000,
+              "accuracy_pp": 41.7
+            },
+            "npi_licensing": {
+              "correct": 2571,
+              "pairs": 6000,
+              "accuracy_pp": 42.85
+            },
+            "quantifiers": {
+              "correct": 1966,
+              "pairs": 4000,
+              "accuracy_pp": 49.15
+            },
+            "subject_verb_agreement": {
+              "correct": 3959,
+              "pairs": 6000,
+              "accuracy_pp": 65.98333333333333
+            }
+          },
+          "equal_length_no_qmark": {
+            "overall": {
+              "correct": 28269,
+              "pairs": 43040,
+              "accuracy_pp": 65.68076208178438
+            },
+            "anaphor_agreement": {
+              "correct": 1119,
+              "pairs": 2000,
+              "accuracy_pp": 55.95
+            },
+            "argument_structure": {
+              "correct": 2237,
+              "pairs": 3278,
+              "accuracy_pp": 68.24283099450885
+            },
+            "binding": {
+              "correct": 4311,
+              "pairs": 5974,
+              "accuracy_pp": 72.16270505523937
+            },
+            "control_raising": {
+              "correct": 1491,
+              "pairs": 2347,
+              "accuracy_pp": 63.52790796761823
+            },
+            "determiner_noun_agreement": {
+              "correct": 5123,
+              "pairs": 6531,
+              "accuracy_pp": 78.44128004899709
+            },
+            "ellipsis": {
+              "correct": 903,
+              "pairs": 1403,
+              "accuracy_pp": 64.36208125445474
+            },
+            "filler_gap_dependency": {
+              "correct": 4734,
+              "pairs": 7000,
+              "accuracy_pp": 67.62857142857143
+            },
+            "irregular_forms": {
+              "correct": 1157,
+              "pairs": 1492,
+              "accuracy_pp": 77.54691689008042
+            },
+            "island_effects": {
+              "correct": 417,
+              "pairs": 1000,
+              "accuracy_pp": 41.7
+            },
+            "npi_licensing": {
+              "correct": 1947,
+              "pairs": 3925,
+              "accuracy_pp": 49.605095541401276
+            },
+            "quantifiers": {
+              "correct": 1853,
+              "pairs": 3744,
+              "accuracy_pp": 49.49252136752137
+            },
+            "subject_verb_agreement": {
+              "correct": 2977,
+              "pairs": 4346,
+              "accuracy_pp": 68.49976990335941
+            }
+          }
+        },
+        "73": {
+          "primary": {
+            "overall": {
+              "correct": 41928,
+              "pairs": 67000,
+              "accuracy_pp": 62.57910447761194
+            },
+            "anaphor_agreement": {
+              "correct": 1149,
+              "pairs": 2000,
+              "accuracy_pp": 57.45
+            },
+            "argument_structure": {
+              "correct": 6034,
+              "pairs": 9000,
+              "accuracy_pp": 67.04444444444445
+            },
+            "binding": {
+              "correct": 5089,
+              "pairs": 7000,
+              "accuracy_pp": 72.7
+            },
+            "control_raising": {
+              "correct": 3284,
+              "pairs": 5000,
+              "accuracy_pp": 65.68
+            },
+            "determiner_noun_agreement": {
+              "correct": 6391,
+              "pairs": 8000,
+              "accuracy_pp": 79.8875
+            },
+            "ellipsis": {
+              "correct": 1370,
+              "pairs": 2000,
+              "accuracy_pp": 68.5
+            },
+            "filler_gap_dependency": {
+              "correct": 4782,
+              "pairs": 7000,
+              "accuracy_pp": 68.31428571428572
+            },
+            "irregular_forms": {
+              "correct": 1618,
+              "pairs": 2000,
+              "accuracy_pp": 80.9
+            },
+            "island_effects": {
+              "correct": 3985,
+              "pairs": 8000,
+              "accuracy_pp": 49.8125
+            },
+            "npi_licensing": {
+              "correct": 2247,
+              "pairs": 7000,
+              "accuracy_pp": 32.1
+            },
+            "quantifiers": {
+              "correct": 1744,
+              "pairs": 4000,
+              "accuracy_pp": 43.6
+            },
+            "subject_verb_agreement": {
+              "correct": 4235,
+              "pairs": 6000,
+              "accuracy_pp": 70.58333333333333
+            }
+          },
+          "equal_length": {
+            "overall": {
+              "correct": 31586,
+              "pairs": 50019,
+              "accuracy_pp": 63.14800375857174
+            },
+            "anaphor_agreement": {
+              "correct": 1149,
+              "pairs": 2000,
+              "accuracy_pp": 57.45
+            },
+            "argument_structure": {
+              "correct": 2164,
+              "pairs": 3278,
+              "accuracy_pp": 66.01586333129957
+            },
+            "binding": {
+              "correct": 4414,
+              "pairs": 5974,
+              "accuracy_pp": 73.88684298627385
+            },
+            "control_raising": {
+              "correct": 1544,
+              "pairs": 2347,
+              "accuracy_pp": 65.78610992756711
+            },
+            "determiner_noun_agreement": {
+              "correct": 5176,
+              "pairs": 6531,
+              "accuracy_pp": 79.25279436533455
+            },
+            "ellipsis": {
+              "correct": 1032,
+              "pairs": 1403,
+              "accuracy_pp": 73.55666429080541
+            },
+            "filler_gap_dependency": {
+              "correct": 4782,
+              "pairs": 7000,
+              "accuracy_pp": 68.31428571428572
+            },
+            "irregular_forms": {
+              "correct": 1223,
+              "pairs": 1492,
+              "accuracy_pp": 81.97050938337802
+            },
+            "island_effects": {
+              "correct": 3469,
+              "pairs": 7428,
+              "accuracy_pp": 46.70166935918147
+            },
+            "npi_licensing": {
+              "correct": 1810,
+              "pairs": 4476,
+              "accuracy_pp": 40.437890974084006
+            },
+            "quantifiers": {
+              "correct": 1631,
+              "pairs": 3744,
+              "accuracy_pp": 43.56303418803419
+            },
+            "subject_verb_agreement": {
+              "correct": 3192,
+              "pairs": 4346,
+              "accuracy_pp": 73.44684767602394
+            }
+          },
+          "no_qmark": {
+            "overall": {
+              "correct": 38427,
+              "pairs": 59000,
+              "accuracy_pp": 65.13050847457627
+            },
+            "anaphor_agreement": {
+              "correct": 1149,
+              "pairs": 2000,
+              "accuracy_pp": 57.45
+            },
+            "argument_structure": {
+              "correct": 6034,
+              "pairs": 9000,
+              "accuracy_pp": 67.04444444444445
+            },
+            "binding": {
+              "correct": 5089,
+              "pairs": 7000,
+              "accuracy_pp": 72.7
+            },
+            "control_raising": {
+              "correct": 3284,
+              "pairs": 5000,
+              "accuracy_pp": 65.68
+            },
+            "determiner_noun_agreement": {
+              "correct": 6391,
+              "pairs": 8000,
+              "accuracy_pp": 79.8875
+            },
+            "ellipsis": {
+              "correct": 1370,
+              "pairs": 2000,
+              "accuracy_pp": 68.5
+            },
+            "filler_gap_dependency": {
+              "correct": 4782,
+              "pairs": 7000,
+              "accuracy_pp": 68.31428571428572
+            },
+            "irregular_forms": {
+              "correct": 1618,
+              "pairs": 2000,
+              "accuracy_pp": 80.9
+            },
+            "island_effects": {
+              "correct": 486,
+              "pairs": 1000,
+              "accuracy_pp": 48.6
+            },
+            "npi_licensing": {
+              "correct": 2245,
+              "pairs": 6000,
+              "accuracy_pp": 37.416666666666664
+            },
+            "quantifiers": {
+              "correct": 1744,
+              "pairs": 4000,
+              "accuracy_pp": 43.6
+            },
+            "subject_verb_agreement": {
+              "correct": 4235,
+              "pairs": 6000,
+              "accuracy_pp": 70.58333333333333
+            }
+          },
+          "equal_length_no_qmark": {
+            "overall": {
+              "correct": 28603,
+              "pairs": 43040,
+              "accuracy_pp": 66.4567843866171
+            },
+            "anaphor_agreement": {
+              "correct": 1149,
+              "pairs": 2000,
+              "accuracy_pp": 57.45
+            },
+            "argument_structure": {
+              "correct": 2164,
+              "pairs": 3278,
+              "accuracy_pp": 66.01586333129957
+            },
+            "binding": {
+              "correct": 4414,
+              "pairs": 5974,
+              "accuracy_pp": 73.88684298627385
+            },
+            "control_raising": {
+              "correct": 1544,
+              "pairs": 2347,
+              "accuracy_pp": 65.78610992756711
+            },
+            "determiner_noun_agreement": {
+              "correct": 5176,
+              "pairs": 6531,
+              "accuracy_pp": 79.25279436533455
+            },
+            "ellipsis": {
+              "correct": 1032,
+              "pairs": 1403,
+              "accuracy_pp": 73.55666429080541
+            },
+            "filler_gap_dependency": {
+              "correct": 4782,
+              "pairs": 7000,
+              "accuracy_pp": 68.31428571428572
+            },
+            "irregular_forms": {
+              "correct": 1223,
+              "pairs": 1492,
+              "accuracy_pp": 81.97050938337802
+            },
+            "island_effects": {
+              "correct": 486,
+              "pairs": 1000,
+              "accuracy_pp": 48.6
+            },
+            "npi_licensing": {
+              "correct": 1810,
+              "pairs": 3925,
+              "accuracy_pp": 46.11464968152866
+            },
+            "quantifiers": {
+              "correct": 1631,
+              "pairs": 3744,
+              "accuracy_pp": 43.56303418803419
+            },
+            "subject_verb_agreement": {
+              "correct": 3192,
+              "pairs": 4346,
+              "accuracy_pp": 73.44684767602394
+            }
+          }
+        }
+      },
+      "aggregate": {
+        "primary": {
+          "overall": {
+            "pairs": 67000,
+            "values": [
+              61.5865671641791,
+              62.2044776119403,
+              62.57910447761194
+            ],
+            "mean": 62.123383084577114,
+            "sample_sd": 0.5012133491990354,
+            "ci95": [
+              60.87830010221453,
+              63.368466066939696
+            ]
+          },
+          "anaphor_agreement": {
+            "pairs": 2000,
+            "values": [
+              55.55,
+              55.95,
+              57.45
+            ],
+            "mean": 56.31666666666666,
+            "sample_sd": 1.0016652800877834,
+            "ci95": [
+              53.82839216988048,
+              58.804941163452845
+            ]
+          },
+          "argument_structure": {
+            "pairs": 9000,
+            "values": [
+              66.52222222222223,
+              68.38888888888889,
+              67.04444444444445
+            ],
+            "mean": 67.31851851851852,
+            "sample_sd": 0.9630413073543491,
+            "ci95": [
+              64.92619128897589,
+              69.71084574806115
+            ]
+          },
+          "binding": {
+            "pairs": 7000,
+            "values": [
+              72.68571428571428,
+              70.81428571428572,
+              72.7
+            ],
+            "mean": 72.06666666666666,
+            "sample_sd": 1.084617240238752,
+            "ci95": [
+              69.3723280774084,
+              74.76100525592493
+            ]
+          },
+          "control_raising": {
+            "pairs": 5000,
+            "values": [
+              64.08,
+              63.62,
+              65.68
+            ],
+            "mean": 64.46,
+            "sample_sd": 1.0812955192730667,
+            "ci95": [
+              61.7739130230604,
+              67.14608697693959
+            ]
+          },
+          "determiner_noun_agreement": {
+            "pairs": 8000,
+            "values": [
+              76.7625,
+              77.2875,
+              79.8875
+            ],
+            "mean": 77.97916666666667,
+            "sample_sd": 1.6733823034003137,
+            "ci95": [
+              73.82225458066583,
+              82.13607875266752
+            ]
+          },
+          "ellipsis": {
+            "pairs": 2000,
+            "values": [
+              65.6,
+              60.25,
+              68.5
+            ],
+            "mean": 64.78333333333333,
+            "sample_sd": 4.185192150108921,
+            "ci95": [
+              54.38673968245515,
+              75.1799269842115
+            ]
+          },
+          "filler_gap_dependency": {
+            "pairs": 7000,
+            "values": [
+              68.61428571428571,
+              67.62857142857143,
+              68.31428571428572
+            ],
+            "mean": 68.18571428571428,
+            "sample_sd": 0.5052782623950658,
+            "ci95": [
+              66.93053349918658,
+              69.44089507224199
+            ]
+          },
+          "irregular_forms": {
+            "pairs": 2000,
+            "values": [
+              78.5,
+              76.6,
+              80.9
+            ],
+            "mean": 78.66666666666667,
+            "sample_sd": 2.1548395145192036,
+            "ci95": [
+              73.31374856594609,
+              84.01958476738726
+            ]
+          },
+          "island_effects": {
+            "pairs": 8000,
+            "values": [
+              51.6,
+              51.3875,
+              49.8125
+            ],
+            "mean": 50.93333333333334,
+            "sample_sd": 0.9764679120858686,
+            "ci95": [
+              48.507652568636786,
+              53.35901409802989
+            ]
+          },
+          "npi_licensing": {
+            "pairs": 7000,
+            "values": [
+              29.014285714285716,
+              36.785714285714285,
+              32.1
+            ],
+            "mean": 32.63333333333333,
+            "sample_sd": 3.913068980166003,
+            "ci95": [
+              22.912731111143025,
+              42.35393555552364
+            ]
+          },
+          "quantifiers": {
+            "pairs": 4000,
+            "values": [
+              53.45,
+              49.15,
+              43.6
+            ],
+            "mean": 48.73333333333333,
+            "sample_sd": 4.938201426970485,
+            "ci95": [
+              36.466160940528674,
+              61.00050572613798
+            ]
+          },
+          "subject_verb_agreement": {
+            "pairs": 6000,
+            "values": [
+              62.5,
+              65.98333333333333,
+              70.58333333333333
+            ],
+            "mean": 66.35555555555555,
+            "sample_sd": 4.054501385063453,
+            "ci95": [
+              56.2836157627003,
+              76.42749534841082
+            ]
+          }
+        },
+        "equal_length": {
+          "overall": {
+            "pairs": 50019,
+            "values": [
+              62.88610328075331,
+              62.79813670805094,
+              63.14800375857174
+            ],
+            "mean": 62.94408124912533,
+            "sample_sd": 0.18199676335704743,
+            "ci95": [
+              62.49197622585919,
+              63.396186272391475
+            ]
+          },
+          "anaphor_agreement": {
+            "pairs": 2000,
+            "values": [
+              55.55,
+              55.95,
+              57.45
+            ],
+            "mean": 56.31666666666666,
+            "sample_sd": 1.0016652800877834,
+            "ci95": [
+              53.82839216988048,
+              58.804941163452845
+            ]
+          },
+          "argument_structure": {
+            "pairs": 3278,
+            "values": [
+              65.37522879804759,
+              68.24283099450885,
+              66.01586333129957
+            ],
+            "mean": 66.54464104128533,
+            "sample_sd": 1.505154473541074,
+            "ci95": [
+              62.80563005159857,
+              70.28365203097209
+            ]
+          },
+          "binding": {
+            "pairs": 5974,
+            "values": [
+              74.18814864412454,
+              72.16270505523937,
+              73.88684298627385
+            ],
+            "mean": 73.41256556187925,
+            "sample_sd": 1.0928447920024074,
+            "ci95": [
+              70.69778860100976,
+              76.12734252274873
+            ]
+          },
+          "control_raising": {
+            "pairs": 2347,
+            "values": [
+              64.59309757136771,
+              63.52790796761823,
+              65.78610992756711
+            ],
+            "mean": 64.63570515551768,
+            "sample_sd": 1.1297037565882309,
+            "ci95": [
+              61.82936545070562,
+              67.44204486032974
+            ]
+          },
+          "determiner_noun_agreement": {
+            "pairs": 6531,
+            "values": [
+              77.98193232276833,
+              78.44128004899709,
+              79.25279436533455
+            ],
+            "mean": 78.55866891236666,
+            "sample_sd": 0.6435119981331326,
+            "ci95": [
+              76.96009648986015,
+              80.15724133487316
+            ]
+          },
+          "ellipsis": {
+            "pairs": 1403,
+            "values": [
+              73.77049180327869,
+              64.36208125445474,
+              73.55666429080541
+            ],
+            "mean": 70.56307911617961,
+            "sample_sd": 5.371285824838406,
+            "ci95": [
+              57.2200654382739,
+              83.90609279408532
+            ]
+          },
+          "filler_gap_dependency": {
+            "pairs": 7000,
+            "values": [
+              68.61428571428571,
+              67.62857142857143,
+              68.31428571428572
+            ],
+            "mean": 68.18571428571428,
+            "sample_sd": 0.5052782623950658,
+            "ci95": [
+              66.93053349918658,
+              69.44089507224199
+            ]
+          },
+          "irregular_forms": {
+            "pairs": 1492,
+            "values": [
+              81.50134048257372,
+              77.54691689008042,
+              81.97050938337802
+            ],
+            "mean": 80.33958891867739,
+            "sample_sd": 2.4298750294719653,
+            "ci95": [
+              74.30344472320044,
+              86.37573311415434
+            ]
+          },
+          "island_effects": {
+            "pairs": 7428,
+            "values": [
+              48.59989229940765,
+              47.913301023155626,
+              46.70166935918147
+            ],
+            "mean": 47.738287560581576,
+            "sample_sd": 0.9611372777922229,
+            "ci95": [
+              45.35069020267845,
+              50.1258849184847
+            ]
+          },
+          "npi_licensing": {
+            "pairs": 4476,
+            "values": [
+              35.70151921358356,
+              43.498659517426276,
+              40.437890974084006
+            ],
+            "mean": 39.879356568364614,
+            "sample_sd": 3.928462770757967,
+            "ci95": [
+              30.12051405043849,
+              49.63819908629074
+            ]
+          },
+          "quantifiers": {
+            "pairs": 3744,
+            "values": [
+              53.97970085470085,
+              49.49252136752137,
+              43.56303418803419
+            ],
+            "mean": 49.011752136752136,
+            "sample_sd": 5.224948841955482,
+            "ci95": [
+              36.032259676645154,
+              61.99124459685912
+            ]
+          },
+          "subject_verb_agreement": {
+            "pairs": 4346,
+            "values": [
+              66.19880349746893,
+              68.49976990335941,
+              73.44684767602394
+            ],
+            "mean": 69.38180702561742,
+            "sample_sd": 3.703650660814567,
+            "ci95": [
+              60.18142874805294,
+              78.5821853031819
+            ]
+          }
+        },
+        "no_qmark": {
+          "overall": {
+            "pairs": 59000,
+            "values": [
+              63.828813559322036,
+              64.37118644067796,
+              65.13050847457627
+            ],
+            "mean": 64.44350282485875,
+            "sample_sd": 0.6538536974472371,
+            "ci95": [
+              62.81924019708281,
+              66.0677654526347
+            ]
+          },
+          "anaphor_agreement": {
+            "pairs": 2000,
+            "values": [
+              55.55,
+              55.95,
+              57.45
+            ],
+            "mean": 56.31666666666666,
+            "sample_sd": 1.0016652800877834,
+            "ci95": [
+              53.82839216988048,
+              58.804941163452845
+            ]
+          },
+          "argument_structure": {
+            "pairs": 9000,
+            "values": [
+              66.52222222222223,
+              68.38888888888889,
+              67.04444444444445
+            ],
+            "mean": 67.31851851851852,
+            "sample_sd": 0.9630413073543491,
+            "ci95": [
+              64.92619128897589,
+              69.71084574806115
+            ]
+          },
+          "binding": {
+            "pairs": 7000,
+            "values": [
+              72.68571428571428,
+              70.81428571428572,
+              72.7
+            ],
+            "mean": 72.06666666666666,
+            "sample_sd": 1.084617240238752,
+            "ci95": [
+              69.3723280774084,
+              74.76100525592493
+            ]
+          },
+          "control_raising": {
+            "pairs": 5000,
+            "values": [
+              64.08,
+              63.62,
+              65.68
+            ],
+            "mean": 64.46,
+            "sample_sd": 1.0812955192730667,
+            "ci95": [
+              61.7739130230604,
+              67.14608697693959
+            ]
+          },
+          "determiner_noun_agreement": {
+            "pairs": 8000,
+            "values": [
+              76.7625,
+              77.2875,
+              79.8875
+            ],
+            "mean": 77.97916666666667,
+            "sample_sd": 1.6733823034003137,
+            "ci95": [
+              73.82225458066583,
+              82.13607875266752
+            ]
+          },
+          "ellipsis": {
+            "pairs": 2000,
+            "values": [
+              65.6,
+              60.25,
+              68.5
+            ],
+            "mean": 64.78333333333333,
+            "sample_sd": 4.185192150108921,
+            "ci95": [
+              54.38673968245515,
+              75.1799269842115
+            ]
+          },
+          "filler_gap_dependency": {
+            "pairs": 7000,
+            "values": [
+              68.61428571428571,
+              67.62857142857143,
+              68.31428571428572
+            ],
+            "mean": 68.18571428571428,
+            "sample_sd": 0.5052782623950658,
+            "ci95": [
+              66.93053349918658,
+              69.44089507224199
+            ]
+          },
+          "irregular_forms": {
+            "pairs": 2000,
+            "values": [
+              78.5,
+              76.6,
+              80.9
+            ],
+            "mean": 78.66666666666667,
+            "sample_sd": 2.1548395145192036,
+            "ci95": [
+              73.31374856594609,
+              84.01958476738726
+            ]
+          },
+          "island_effects": {
+            "pairs": 1000,
+            "values": [
+              52.7,
+              41.7,
+              48.6
+            ],
+            "mean": 47.666666666666664,
+            "sample_sd": 5.559076661940662,
+            "ci95": [
+              33.85715468839986,
+              61.47617864493347
+            ]
+          },
+          "npi_licensing": {
+            "pairs": 6000,
+            "values": [
+              33.8,
+              42.85,
+              37.416666666666664
+            ],
+            "mean": 38.02222222222222,
+            "sample_sd": 4.555287932518445,
+            "ci95": [
+              26.706259681312186,
+              49.33818476313225
+            ]
+          },
+          "quantifiers": {
+            "pairs": 4000,
+            "values": [
+              53.45,
+              49.15,
+              43.6
+            ],
+            "mean": 48.73333333333333,
+            "sample_sd": 4.938201426970485,
+            "ci95": [
+              36.466160940528674,
+              61.00050572613798
+            ]
+          },
+          "subject_verb_agreement": {
+            "pairs": 6000,
+            "values": [
+              62.5,
+              65.98333333333333,
+              70.58333333333333
+            ],
+            "mean": 66.35555555555555,
+            "sample_sd": 4.054501385063453,
+            "ci95": [
+              56.2836157627003,
+              76.42749534841082
+            ]
+          }
+        },
+        "equal_length_no_qmark": {
+          "overall": {
+            "pairs": 43040,
+            "values": [
+              65.91542750929368,
+              65.68076208178438,
+              66.4567843866171
+            ],
+            "mean": 66.01765799256505,
+            "sample_sd": 0.3979836154691505,
+            "ci95": [
+              65.02901188473164,
+              67.00630410039845
+            ]
+          },
+          "anaphor_agreement": {
+            "pairs": 2000,
+            "values": [
+              55.55,
+              55.95,
+              57.45
+            ],
+            "mean": 56.31666666666666,
+            "sample_sd": 1.0016652800877834,
+            "ci95": [
+              53.82839216988048,
+              58.804941163452845
+            ]
+          },
+          "argument_structure": {
+            "pairs": 3278,
+            "values": [
+              65.37522879804759,
+              68.24283099450885,
+              66.01586333129957
+            ],
+            "mean": 66.54464104128533,
+            "sample_sd": 1.505154473541074,
+            "ci95": [
+              62.80563005159857,
+              70.28365203097209
+            ]
+          },
+          "binding": {
+            "pairs": 5974,
+            "values": [
+              74.18814864412454,
+              72.16270505523937,
+              73.88684298627385
+            ],
+            "mean": 73.41256556187925,
+            "sample_sd": 1.0928447920024074,
+            "ci95": [
+              70.69778860100976,
+              76.12734252274873
+            ]
+          },
+          "control_raising": {
+            "pairs": 2347,
+            "values": [
+              64.59309757136771,
+              63.52790796761823,
+              65.78610992756711
+            ],
+            "mean": 64.63570515551768,
+            "sample_sd": 1.1297037565882309,
+            "ci95": [
+              61.82936545070562,
+              67.44204486032974
+            ]
+          },
+          "determiner_noun_agreement": {
+            "pairs": 6531,
+            "values": [
+              77.98193232276833,
+              78.44128004899709,
+              79.25279436533455
+            ],
+            "mean": 78.55866891236666,
+            "sample_sd": 0.6435119981331326,
+            "ci95": [
+              76.96009648986015,
+              80.15724133487316
+            ]
+          },
+          "ellipsis": {
+            "pairs": 1403,
+            "values": [
+              73.77049180327869,
+              64.36208125445474,
+              73.55666429080541
+            ],
+            "mean": 70.56307911617961,
+            "sample_sd": 5.371285824838406,
+            "ci95": [
+              57.2200654382739,
+              83.90609279408532
+            ]
+          },
+          "filler_gap_dependency": {
+            "pairs": 7000,
+            "values": [
+              68.61428571428571,
+              67.62857142857143,
+              68.31428571428572
+            ],
+            "mean": 68.18571428571428,
+            "sample_sd": 0.5052782623950658,
+            "ci95": [
+              66.93053349918658,
+              69.44089507224199
+            ]
+          },
+          "irregular_forms": {
+            "pairs": 1492,
+            "values": [
+              81.50134048257372,
+              77.54691689008042,
+              81.97050938337802
+            ],
+            "mean": 80.33958891867739,
+            "sample_sd": 2.4298750294719653,
+            "ci95": [
+              74.30344472320044,
+              86.37573311415434
+            ]
+          },
+          "island_effects": {
+            "pairs": 1000,
+            "values": [
+              52.7,
+              41.7,
+              48.6
+            ],
+            "mean": 47.666666666666664,
+            "sample_sd": 5.559076661940662,
+            "ci95": [
+              33.85715468839986,
+              61.47617864493347
+            ]
+          },
+          "npi_licensing": {
+            "pairs": 3925,
+            "values": [
+              40.66242038216561,
+              49.605095541401276,
+              46.11464968152866
+            ],
+            "mean": 45.46072186836519,
+            "sample_sd": 4.507058457522406,
+            "ci95": [
+              34.26456798510925,
+              56.65687575162113
+            ]
+          },
+          "quantifiers": {
+            "pairs": 3744,
+            "values": [
+              53.97970085470085,
+              49.49252136752137,
+              43.56303418803419
+            ],
+            "mean": 49.011752136752136,
+            "sample_sd": 5.224948841955482,
+            "ci95": [
+              36.032259676645154,
+              61.99124459685912
+            ]
+          },
+          "subject_verb_agreement": {
+            "pairs": 4346,
+            "values": [
+              66.19880349746893,
+              68.49976990335941,
+              73.44684767602394
+            ],
+            "mean": 69.38180702561742,
+            "sample_sd": 3.703650660814567,
+            "ci95": [
+              60.18142874805294,
+              78.5821853031819
+            ]
+          }
+        }
+      }
+    }
+  }
+}
