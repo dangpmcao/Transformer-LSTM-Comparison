@@ -1,0 +1,84 @@
+{
+  "created_at": "2026-11-18T02:17:13.371833+00:00",
+  "examples_per_length_per_source": 1000,
+  "files": {
+    "test_natural_text/100": {
+      "bytes": 388114,
+      "path": "test_natural_text_L100.npz",
+      "sha256": "1a487cfa0038ebddf3629a7d8958b7427e386524dc8b85a640edc70cf5e26c8a"
+    },
+    "test_natural_text/200": {
+      "bytes": 750361,
+      "path": "test_natural_text_L200.npz",
+      "sha256": "6b75aaad44f9924a8ab1dc94bb917f23e2680710fb71207e7bc02fafc7833702"
+    },
+    "test_natural_text/25": {
+      "bytes": 107027,
+      "path": "test_natural_text_L25.npz",
+      "sha256": "b87c1238a8b4143475e549eac38745bc74daed0a8c4e0d0996df345fded69518"
+    },
+    "test_natural_text/50": {
+      "bytes": 201973,
+      "path": "test_natural_text_L50.npz",
+      "sha256": "578ab10fa903d731bd751eff9ec88bcef194440cfc4720938994e65eebaffd9c"
+    },
+    "uniform_nonspecial_token_ids/100": {
+      "bytes": 522513,
+      "path": "uniform_nonspecial_token_ids_L100.npz",
+      "sha256": "38e24a3007caa73a3ae912a08957e58ddee8ec46f8648ee9fe4b414a6207c6bd"
+    },
+    "uniform_nonspecial_token_ids/200": {
+      "bytes": 1043140,
+      "path": "uniform_nonspecial_token_ids_L200.npz",
+      "sha256": "1813bd469c1c214f2188b7c042837945fbfc5d60c7dfbac7742acfce4b977072"
+    },
+    "uniform_nonspecial_token_ids/25": {
+      "bytes": 131653,
+      "path": "uniform_nonspecial_token_ids_L25.npz",
+      "sha256": "b4519406fbbb390eb1f09eebaa9bdafe8f54cf245b6dfa9e9eeac3feeb5b24a6"
+    },
+    "uniform_nonspecial_token_ids/50": {
+      "bytes": 261765,
+      "path": "uniform_nonspecial_token_ids_L50.npz",
+      "sha256": "6cb30ede0d5897b67343fd3f134d44b3cf853bd2d91c81a6f07b0572b0042d83"
+    }
+  },
+  "inputs": {
+    "control": "[BOS] + A + B",
+    "eos_scored": false,
+    "repeat": "[BOS] + A + A"
+  },
+  "lengths": [
+    25,
+    50,
+    100,
+    200
+  ],
+  "primary_length": 100,
+  "provenance": {
+    "code_sha256": "ea8428370afada7d6bec8596bb0df51aa0f17ae872fc2bb814d67fcc94caac12",
+    "numpy_version": "1.26.4",
+    "protocol_sha256": "9acb9a1fd9540ee80c80ef80c36b5836cdfeec2810fc22deba5dd23a316c7e56",
+    "token_manifest_sha256": "76509c2cc5e9dd596c7691e5dc5e433f211bbd27cc832c5ed2a7ede97d01f754",
+    "tokenizer_sha256": "53af7083db6636696cbd023afc4e7e07f7c2c4daaff3fe007e1bcf33fd5f6f70"
+  },
+  "sampling": {
+    "draw_order": "a_then_b_in_one_call",
+    "natural": "uniform_valid_content_start_with_replacement_never_cross_article_or_eos",
+    "random_ids": "uniform_integers_4_through_16383",
+    "rng": "numpy_PCG64_SeedSequence",
+    "seed": 2718,
+    "seed_components": [
+      "seed",
+      "source_index",
+      "length"
+    ]
+  },
+  "schema_version": 1,
+  "sources": [
+    "test_natural_text",
+    "uniform_nonspecial_token_ids"
+  ],
+  "split": "test",
+  "status": "PASS"
+}
