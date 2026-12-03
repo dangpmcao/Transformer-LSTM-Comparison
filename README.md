@@ -12,7 +12,7 @@ All 12 Transformer S tuning trials are complete (50M prediction tokens each):
 selected LR **0.001**, dropout **0.0**, validation PPL **94.30**.
 The [nine-run Slurm launcher](transformer/README.md#run-all-three-seeds-on-two-gpus)
 is ready for S/M/L × seeds 13/37/73, two runs concurrently. Run immediately with
-`bash transformer/run_production.sh --standalone` at 250M tokens/run. The shared
+`bash transformer/model/run_production.sh --standalone` at 250M tokens/run. The shared
 LSTM/Transformer readiness gate remains separate from this explicit Transformer-only campaign.
 
 Model weights: [huggingface.co/centenohugo/context-not-grammar](https://huggingface.co/centenohugo/context-not-grammar)

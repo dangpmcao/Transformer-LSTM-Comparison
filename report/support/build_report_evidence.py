@@ -1,11 +1,21 @@
 """Derive report tables and figures from saved evaluations; never run a model.
 
 Run from the checkout: python3 report/support/build_report_evidence.py
-Copy comparisons use different fixed samples across architectures and are labelled
-as such. Seed contrasts do not estimate uncertainty from this sampling difference.
+
+Copy (repetition) results for BOTH architectures come from the shared manifest of
+comparison/copy_task.py, so every model is scored on identical spans: Transformer
+summaries in transformer/evaluation/shared_copy/, LSTM summaries in lstm/results/. The
+copy endpoints therefore enter the planned Holm families like the context endpoints.
+
+The other Transformer metrics come from transformer/evaluation/runs/proposal_21/,
+which is git-ignored and lives on the training server. Without those files, pass
+--reuse-transformer-evaluation to take the non-copy Transformer fields from the
+existing comparison_results.json (written by this script from those same files; their
+SHA-256 values are carried over). The output records which source was used.
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -61,35 +71,57 @@ def holm(rows: list[dict], key: str) -> None:
         rows[index]["p_holm"] = min(1., running)
 
 
-def transformer(size: str, seed: int, view: str = "best_validation", campaign: str = "mb16") -> dict:
+def shared_copy(path: str, view: str) -> dict:
+    """Copy fields from a comparison.copy_task-schema summary (shared manifest, both architectures)."""
+    c = read(path)
+    assert c["status"] == "PASS" and c["checkpoint"]["view"] == view, path
+    natural = c["results"]["test_natural_text"]
+    return {"copy_natural": {length: natural[str(length)]["all_positions"]["copy_gain"] for length in [25,50,100,200]},
+            "copy_random": {length: c["results"]["uniform_nonspecial_token_ids"][str(length)]["all_positions"]["copy_gain"]
+                            for length in [25,50,100,200]},
+            "natural_copy_100": c["natural_copy_100"],
+            "natural_copy_100_control_gain": natural["100"]["all_positions"]["control_gain"],
+            "natural_copy_100_interior_gain": natural["100"]["exclude_first_four"]["copy_gain"],
+            "copy_manifest_sha256": c["manifest_sha256"], "copy_source": path}
+
+
+def transformer(size: str, seed: int, view: str = "best_validation", campaign: str = "mb16",
+                reuse: dict | None = None) -> dict:
     path = f"transformer/evaluation/runs/proposal_21/tasks/{campaign}/{size}/seed{seed}/{view}/summary.json"
-    d = read(path)
-    assert d["status"] == "complete" and d["metrics"]["test"]["targets"] == 291710
-    m = d["metrics"]
-    b = m["blimp"]
-    return {"size": size, "seed": seed, "architecture": "transformer", "source": path,
-            "test_nll": m["test"]["nll"], "test_ppl": m["test"]["perplexity"],
-            "context_gain": m["test"]["context_gain"],
-            "blimp_accuracy_pp": 100*b["primary"]["overall"]["accuracy"],
-            "equal_length_accuracy_pp": 100*b["sensitivities"]["equal_bpe_length_pairs"]["overall"]["accuracy"],
-            "normalized_accuracy_pp": 100*b["sensitivities"]["length_normalized_log_probability"]["overall"]["accuracy"],
-            "groups_pp": {k: 100*v["accuracy"] for k,v in b["primary"]["groups"].items()},
-            "copy_natural": {length: m["copy"][f"natural_{length}"]["gain"] for length in [25,50,100,200]},
-            "copy_random": {length: m["copy"][f"random_{length}"]["gain"] for length in [25,50,100,200]},
-            "natural_copy_100": m["copy"]["natural_100"]["gain"],
-            "natural_copy_100_control_gain": m["copy"]["natural_100"]["independent_span_gain"],
-            "natural_copy_100_interior_gain": m["copy"]["natural_100"]["exclude_first_four_gain"],
-            "same_target": m["same_target"]["gains_against_full"],
-            "parameters": d["resources"]["parameters"],
-            "training_seconds": d["resources"]["training_step_seconds"],
-            "training_peak_gib": d["resources"]["training_peak_allocated_bytes"]/2**30,
-            "estimated_matmul_flops": d["resources"]["estimated_dense_training_matmul_flops"],
-            "validation_ppl": float(np.exp(d["validation_nll"]))}
+    copy = shared_copy(f"transformer/evaluation/shared_copy/{campaign}/{size}/seed{seed}/{view}/summary.json", view)
+    if (PROJECT / path).is_file():
+        d = read(path)
+        assert d["status"] == "complete" and d["metrics"]["test"]["targets"] == 291710
+        m = d["metrics"]
+        b = m["blimp"]
+        return {"size": size, "seed": seed, "architecture": "transformer", "source": path,
+                "test_nll": m["test"]["nll"], "test_ppl": m["test"]["perplexity"],
+                "context_gain": m["test"]["context_gain"],
+                "blimp_accuracy_pp": 100*b["primary"]["overall"]["accuracy"],
+                "equal_length_accuracy_pp": 100*b["sensitivities"]["equal_bpe_length_pairs"]["overall"]["accuracy"],
+                "normalized_accuracy_pp": 100*b["sensitivities"]["length_normalized_log_probability"]["overall"]["accuracy"],
+                "groups_pp": {k: 100*v["accuracy"] for k,v in b["primary"]["groups"].items()},
+                **copy,
+                "same_target": m["same_target"]["gains_against_full"],
+                "parameters": d["resources"]["parameters"],
+                "training_seconds": d["resources"]["training_step_seconds"],
+                "training_peak_gib": d["resources"]["training_peak_allocated_bytes"]/2**30,
+                "estimated_matmul_flops": d["resources"]["estimated_dense_training_matmul_flops"],
+                "validation_ppl": float(np.exp(d["validation_nll"]))}
+    if reuse is None:
+        raise FileNotFoundError(f"{path} is only on the training server; "
+                                "use --reuse-transformer-evaluation to reuse the saved rows")
+    row = next(r for r in reuse["rows"] if r["architecture"] == "transformer"
+               and r["size"] == size and r["seed"] == seed)
+    assert row["source"] == path and path in reuse["source_sha256"], path
+    SOURCES[path] = reuse["source_sha256"][path]
+    kept = {k: v for k, v in row.items() if k not in copy and not k.startswith(("copy_", "natural_copy_100"))}
+    return {**kept, **copy}
 
 
 def lstm(size: str, seed: int, view: str = "best_validation") -> dict:
     base = f"lstm/results/lstm_production_{size}_seed{seed}/{view}"
-    t,b,c,a = [read(f"{base}/{metric}/summary.json") for metric in ["test","blimp","copy","same_target"]]
+    t,b,a = [read(f"{base}/{metric}/summary.json") for metric in ["test","blimp","same_target"]]
     train = read(f"lstm/runs/production/{size}/seed{seed}/summary.json")
     check = read(f"{base}/validation_check.json")
     assert t["status"] == "PASS" and t["targets"] == 291710 and b["primary"]["overall"]["pairs"] == 67000
@@ -100,11 +132,7 @@ def lstm(size: str, seed: int, view: str = "best_validation") -> dict:
             "equal_length_accuracy_pp": 100*b["sensitivities"]["equal_bpe_length_pairs"]["overall"]["accuracy"],
             "normalized_accuracy_pp": 100*b["sensitivities"]["length_normalized_log_probability"]["overall"]["accuracy"],
             "groups_pp": {k: 100*v["accuracy"] for k,v in b["primary"]["groups"].items()},
-            "copy_natural": {length: c["results"]["test_natural_text"][str(length)]["all_positions"]["copy_gain"] for length in [25,50,100,200]},
-            "copy_random": {length: c["results"]["uniform_nonspecial_token_ids"][str(length)]["all_positions"]["copy_gain"] for length in [25,50,100,200]},
-            "natural_copy_100": c["natural_copy_100"],
-            "natural_copy_100_control_gain": c["results"]["test_natural_text"]["100"]["all_positions"]["control_gain"],
-            "natural_copy_100_interior_gain": c["results"]["test_natural_text"]["100"]["exclude_first_four"]["copy_gain"],
+            **shared_copy(f"{base}/copy/summary.json", view),
             "same_target": {**a["truncation_gain"], "shuffle128": a["shuffle_gain"]},
             "parameters": train["parameters"], "training_seconds": train["train_seconds"],
             "training_peak_gib": train["peak_cuda_bytes"]/2**30,
@@ -112,8 +140,19 @@ def lstm(size: str, seed: int, view: str = "best_validation") -> dict:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--reuse-transformer-evaluation", action="store_true",
+                        help="take non-copy Transformer fields from the existing comparison_results.json")
+    args = parser.parse_args()
+    reuse = json.loads((OUTPUT/"comparison_results.json").read_text()) if args.reuse_transformer_evaluation else None
     FIGURES.mkdir(exist_ok=True)
-    rows = [loader(size,seed) for loader in (transformer,lstm) for size in SIZES for seed in SEEDS]
+    rows = [transformer(size,seed,reuse=reuse) for size in SIZES for seed in SEEDS]
+    rows += [lstm(size,seed) for size in SIZES for seed in SEEDS]
+    copy_manifests = {r["copy_manifest_sha256"] for r in rows}
+    assert len(copy_manifests) == 1, f"copy results use different manifests: {copy_manifests}"
+    reused = [r for r in rows if r["architecture"] == "transformer" and not (PROJECT/r["source"]).is_file()]
+    transformer_source = ("non-copy fields reused from the previous comparison_results.json (offline rebuild)"
+                          if reused else "proposal_21 summaries")
     aggregates = {}
     scalar = ["test_nll","test_ppl","context_gain","blimp_accuracy_pp","equal_length_accuracy_pp",
               "normalized_accuracy_pp","natural_copy_100","natural_copy_100_control_gain",
@@ -138,26 +177,18 @@ def main() -> None:
     holm(h2,"p_tost")
     h3 = [{"endpoint":key,**contrast((np.array(delta['l'][key])-np.array(delta['s'][key])).tolist())} for key in ["context_gain","natural_copy_100"]]
     holm(h3,"p_one_sided_positive")
-    # Preserve the declared families without using caveated copy-test ordering.
-    # p=1 is a conservative adjustment placeholder, not an observed test result.
-    nominal_tests = {"h1": [dict(r) for r in h1], "h3": [dict(r) for r in h3]}
-    for family in [h1, h3]:
-        for row in family:
-            row["holm_input_p"] = (row["p_one_sided_positive"]
-                                   if row["endpoint"] == "context_gain" else 1.)
-        holm(family,"holm_input_p")
-        for row in family:
-            row["inference_status"] = ("tested_from_recorded_seed_summaries"
-                                       if row["endpoint"] == "context_gain"
-                                       else "withheld_due_to_copy_manifest_mismatch")
-            if row["endpoint"] != "context_gain":
-                row["p_holm"] = None
+    for row in h1 + h3:
+        row["inference_status"] = "tested_from_recorded_seed_summaries"
     result = {"primary_transformer_campaign":"mb16", "checkpoint_view":"best_validation", "seeds":list(SEEDS),
-              "note":"Derived from saved summaries, not a new evaluation. Copy spans differ across architectures; its seed-contrast tests are descriptive and omit evaluation-sampling mismatch uncertainty. Historical cross-host array identity and LSTM raw scores cannot be reverified here.",
+              "note":"Derived from saved summaries, not a new evaluation. Copy results for both architectures use the shared "
+                     "comparison/copy_task.py manifest, so repetition contrasts compare identical spans. Historical "
+                     "cross-host array identity cannot be reverified here.",
+              "copy_manifest_sha256":copy_manifests.pop(), "transformer_evaluation_source":transformer_source,
               "rows":rows, "aggregates":aggregates, "h1":h1, "h2_tost_pp":h2, "h3":h3,
-              "multiplicity_policy":"Retain all six H1 and two H3 family slots; assign untested copy slots p=1 for Holm adjustment only. Copy p-values and intervals in nominal_tests_for_audit_only are descriptive and not used for confirmation.",
-              "nominal_tests_for_audit_only":nominal_tests, "source_sha256":SOURCES}
-    (OUTPUT/"comparison_results.json").write_text(json.dumps(result,indent=2)+"\n")
+              "multiplicity_policy":"Holm within the planned families: six one-sided H1 tests (context gain and natural "
+                                    "Copy(100) at S/M/L), three H2 TOST tests, two one-sided H3 tests.",
+              "source_sha256":SOURCES}
+    (OUTPUT/"comparison_results.json").write_text(json.dumps(result,indent=2)+"\n", newline="\n")
     plt.rcParams.update({"font.size":9,"axes.spines.top":False,"axes.spines.right":False,"pdf.fonttype":42})
     colors={"transformer":"#0072B2","lstm":"#D55E00"}
     labels={"transformer":"Transformer","lstm":"LSTM"}

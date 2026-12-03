@@ -8,9 +8,9 @@ import torch
 
 from comparison.protocol import load_protocol
 from lstm.model import MODEL_SIZES, PROTOCOL_SIZE, LSTMConfig, LSTMLM
-from transformer import train
+from transformer.model import train
 from transformer.model import TransformerConfig, TransformerLM
-from transformer.tests.test_training import SmallWindows, workspace_tmp  # noqa: F401  (shared fixtures)
+from transformer.model.tests.test_training import SmallWindows, workspace_tmp  # noqa: F401  (shared fixtures)
 
 PROTOCOL = load_protocol()
 

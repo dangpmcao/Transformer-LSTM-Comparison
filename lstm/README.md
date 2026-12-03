@@ -3,7 +3,7 @@
 `model.py` implements the classic LSTM side of the comparison: one configurable
 model for sizes S/M/L plus the 4-layer depth control at M. Every size trains
 independently from scratch with the **same training loop as the Transformer**
-(`python -m transformer.train --architecture lstm`).
+(`python -m transformer.model.train --architecture lstm`).
 
 ## Architecture and why
 

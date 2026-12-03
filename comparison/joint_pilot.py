@@ -1,6 +1,6 @@
 """Build the joint Transformer/LSTM pilot report that unlocks the production snapshot.
 
-The Transformer side comes from the Transformer owner's report (transformer/timing_pilot.py,
+The Transformer side comes from the Transformer owner's report (transformer/model/timing_pilot.py,
 status TRANSFORMER_ONLY). The LSTM side is measured here from finished LSTM pilot runs with the
 SAME method: prediction tokens / trainer step seconds over full updates, excluding the first
 warm-up updates and the final budget update. The joint report is bound to the CURRENT protocol and

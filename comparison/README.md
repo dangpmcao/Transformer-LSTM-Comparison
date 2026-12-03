@@ -9,7 +9,7 @@ The data and shared input code are ready. Transformer S/M/L exploratory training
 is complete at 250M prediction tokens per model, seed 101; see the
 [completed training results](../transformer/README.md#completed-training).
 The LSTM is implemented in [`lstm/`](../lstm/README.md) and trains with the same
-trainer (`python -m transformer.train --architecture lstm`). The joint
+trainer (`python -m transformer.model.train --architecture lstm`). The joint
 Transformer/LSTM timing pilot and the production snapshot were created on
 2026-11-16, and the LSTM production runs are complete; see the
 [LSTM production results](../lstm/README.md#production-2026-11-1617).
@@ -69,7 +69,7 @@ expanded grid and equal per-trial token budgets. Transformer tuning commands
 are in the [two-GPU tuning guide](../transformer/README.md#tune-size-s-on-two-gpus).
 Dropout locations and random-seed/resume requirements are also recorded in the
 YAML. Both models are implemented; their tests verify causal attention
-(`transformer/tests`), fresh LSTM states per window, initialization and parameter
+(`transformer/model/tests`), fresh LSTM states per window, initialization and parameter
 counts against the Transformer (`lstm/tests`).
 
 ## Load the same examples for either model

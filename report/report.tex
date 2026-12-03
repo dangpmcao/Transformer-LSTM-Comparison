@@ -11,8 +11,8 @@
 \usepackage{xcolor}
 \usepackage{hyperref}
 \usepackage{enumitem}
-\definecolor{hkustblue}{HTML}{003B71}
-\hypersetup{colorlinks=true,urlcolor=hkustblue,citecolor=hkustblue}
+\definecolor{llmred}{HTML}{E5482B}
+\hypersetup{colorlinks=true,urlcolor=llmred,citecolor=llmred}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
 
@@ -25,18 +25,18 @@ Where Transformers Beat LSTMs in Small-Scale Language Modeling}
 \maketitle
 
 \begin{abstract}
-Does the Transformer advantage in text prediction reflect stronger use of context or better grammatical discrimination? We test this question against classic long short-term memory (LSTM) networks using context interventions, repeated-text prediction, and grammatical minimal pairs. Both families were trained on WikiText-103 with a shared tokenizer, approximately 7.5, 17.1, or 50.2 million parameters, a budget of 250 million predicted tokens per run, and three training seeds per size. At validation-selected checkpoints, Transformer test perplexities are 40.31, 30.75, and 24.70, compared with 56.58, 44.57, and 42.55 for LSTMs. Removing history beyond 128 tokens increases loss on identical targets by 0.09--0.10 nats for Transformers versus 0.01--0.02 for LSTMs; a 5-gram control is exactly invariant. Repetition gains are also larger for Transformers, although different sampled passages limit this comparison to descriptive evidence. On the Benchmark of Linguistic Minimal Pairs (BLiMP), Transformer minus LSTM accuracy gaps are $-2.65$, $-1.48$, and $+1.85$ percentage points. No size establishes equivalence within the prespecified two-point margin, and increasing context advantage with model size remains inconclusive. A deeper LSTM does not close the prediction gap, with one run failing. These results support stronger contextual prediction under the tested training procedures, but do not establish grammar equivalence or show that distant context explains most of the perplexity advantage.
+Does the Transformer advantage in text prediction reflect stronger use of context or better grammatical discrimination? We test this question against classic long short-term memory (LSTM) networks using context interventions, repeated-text prediction, and grammatical minimal pairs. Both families were trained on WikiText-103 with a shared tokenizer, approximately 7.5, 17.1, or 50.2 million parameters, a budget of 250 million predicted tokens per run, and three training seeds per size. At validation-selected checkpoints, Transformer test perplexities are 40.31, 30.75, and 24.70, compared with 56.58, 44.57, and 42.55 for LSTMs. Removing history beyond 128 tokens increases loss on identical targets by 0.09--0.10 nats for Transformers versus 0.01--0.02 for LSTMs; a 5-gram control is exactly invariant. On identical repeated passages, repetition gains are also larger for Transformers, at 1.31--1.63 versus 0.07--0.10 nats. Removing that distant history narrows the architecture gap on those targets by a constant 0.08 nats at every size, while the overall test-loss gap grows from 0.34 to 0.54 nats, so distant context does not explain why the advantage grows. On the Benchmark of Linguistic Minimal Pairs (BLiMP), Transformer minus LSTM accuracy gaps are $-2.65$, $-1.48$, and $+1.85$ percentage points, and no size establishes equivalence within the prespecified two-point margin. A deeper LSTM does not close the prediction gap. These results support stronger contextual prediction under the tested training procedures, but do not establish grammar equivalence or show that distant context explains most of the perplexity advantage.
 \end{abstract}
 
 \section{Introduction}
 
 Lower prediction loss can reflect local grammar, retrieval of earlier words, or sequence repetition. Perplexity summarizes a language model's next-token uncertainty, combining these abilities without establishing which improved. We ask whether the advantage of Transformers over classic long short-term memory (LSTM) networks is accompanied by stronger context use, better grammatical discrimination, or both. Transformers attend directly to preceding token representations, whereas LSTMs compress preceding information into a recurrent state. Context and grammar can overlap; our evaluations probe different behaviors rather than separate, independent faculties.
 
-Both families learn from the same WikiText-103 articles and tokenizer. Training examples are independent text segments containing at most 512 tokens to predict. We compare small, medium, and large models, with approximately 7.5, 17.1, and 50.2 million parameters. At each size, the two families share embedding widths and closely matched counts of other parameters. Each model predicts 250 million training tokens, and each configuration is trained three times with different random seeds, the numerical settings that control initialization and data order. These repetitions reveal variation caused by training rather than by the choice of test examples.
+The comparison is controlled: both families learn from the same WikiText-103 articles, tokenizer, and 512-token segments, share embedding widths, and match other parameter counts within 0.2\% at approximately 7.5, 17.1, and 50.2 million parameters. Each model predicts 250 million training tokens, and each configuration is trained with three random seeds, so the reported variation reflects training rather than the choice of test examples.
 
 We test three predictions. The \textbf{context and copying hypothesis} predicts larger reductions in prediction loss at later text positions and on repeated passages for Transformers. The \textbf{grammar-equivalence hypothesis} predicts that overall grammatical judgment accuracy differs by less than two percentage points. The \textbf{scaling hypothesis} predicts that the context advantage grows with model size while the grammar gap remains small. To test context use directly, we also predict identical tokens after shortening or shuffling their preceding text. This separates the effect of available history from differences in the difficulty of tokens at early and late positions.
 
-Our contribution is an empirical comparison that connects prediction quality to context interventions and grammatical judgments under a common run budget. Transformer context gains exceed LSTM gains at every size, supported by interventions on identical targets. Repetition scores show a large descriptive separation, while grammar gaps change direction across sizes and remain too uncertain to establish equivalence. Neither the size trend nor the interventions show that distant context accounts for most of the prediction advantage.
+Our contribution is an empirical comparison that connects prediction quality to context interventions and grammatical judgments under a common run budget. We find that (i) Transformer context gains exceed LSTM gains at every size, supported by interventions on identical targets; (ii) repetition gains on identical passages separate the families by more than one nat per token; (iii) the part of the architecture gap that depends on history beyond 128 tokens stays at 0.08 nats as models grow; and (iv) grammar gaps change direction across sizes and remain too uncertain to establish equivalence.
 
 \section{Related Work}
 
@@ -46,23 +46,223 @@ Khandelwal et al.~\cite{khandelwal2018context} distinguish precise use of nearby
 
 WikiText provides article-level text suitable for studying contextual prediction~\cite{merity2017pointer}. The Benchmark of Linguistic Minimal Pairs (BLiMP) tests grammatical contrasts using pairs of minimally different sentences~\cite{warstadt2020blimp}, although scoring depends on tokenization and candidate length~\cite{ueda2024length}. We retain summed log probability as the primary grammar score and examine length-based alternatives separately. KenLM~\cite{heafield2011kenlm} supplies a 5-gram baseline whose predictions depend on at most four preceding tokens. It should therefore remain exactly unchanged when only more distant context is altered.
 
-\section{Data and Task Formulation}
+\section{Tasks, Data, and Models}
 
-We use the raw-text version of WikiText-103 and retain its official training, validation, and test splits. Article reconstruction preserves source text and article order rather than treating every input row as a separate document. The splits contain 28,472, 60, and 60 articles, respectively. Dataset versions and file checksums are recorded for reproducibility. One identical article occurs in both training and test data; it is retained to preserve the official splits and limits claims about entirely novel test content.
+All models are trained from scratch for this study; no pretrained model or API is used. We use the raw-text version of WikiText-103 and retain its official training, validation, and test splits. Article reconstruction preserves source text and article order rather than treating every input row as a separate document. The splits contain 28,472, 60, and 60 articles, respectively. Dataset sources are pinned by repository revision and file checksum. One identical article occurs in both training and test data; it is retained to preserve the official splits and limits claims about entirely novel test content.
 
 A shared tokenizer uses byte-level byte-pair encoding (BPE)~\cite{sennrich2016subword}, learned from the training articles only. It represents text with 16,384 token types, including symbols for padding, beginning of sequence (BOS), end of sequence (EOS), and unknown text. Byte coverage preserves case, whitespace, and Unicode without normalization; encoding and decoding recover every WikiText article exactly. Both neural families and the 5-gram model use these same tokens, making losses directly comparable. KenLM treats each token as a word symbol and each article ending as a sentence boundary.
 
 Each article contributes one end token. Nonoverlapping segments, subsequently called context windows, contain up to 512 tokens to predict and never cross article boundaries. For target tokens $z_1,\ldots,z_T$, the input is $[\mathrm{BOS},z_1,\ldots,z_{T-1}]$. Padding does not contribute to loss, and both Transformer positions and LSTM memory states restart in every window. Training, validation, and test contain 122,022,510, 255,099, and 291,710 prediction targets in 252,574, 529, and 602 windows. Test perplexity includes all windows. Position curves and context interventions use the 542 complete test windows, excluding 60 shorter windows and 14,206 targets.
 
-Grammar evaluation uses all 67,000 BLiMP pairs across 67 grammatical contrasts and 12 phenomenon groups. A pair is correct only when the grammatical sentence receives a strictly larger probability; ties count as incorrect. BLiMP is used only for final evaluation, never to select training settings or saved model weights. WikiText's metadata and description disagree about the CC BY-SA license version (3.0/GFDL versus 4.0); the attribution record preserves that discrepancy. BLiMP lists CC BY 4.0. Public text can contain social biases and personal information, so public availability does not imply suitability for unrestricted generation or decisions about people.
+Grammar evaluation uses all 67,000 BLiMP pairs across 67 grammatical contrasts and 12 phenomenon groups. A pair is correct only when the grammatical sentence receives a strictly larger probability; ties count as incorrect. BLiMP is used only for final evaluation, never to select training settings or saved model weights. WikiText is distributed under CC BY-SA (its metadata and description disagree on version 3.0/GFDL versus 4.0, which our attribution record preserves); BLiMP lists CC BY 4.0. Public text can contain social biases and personal information, so public availability does not imply suitability for unrestricted generation or decisions about people.
 
-\section{Approach}
+\section{Method or System Design}
 
 \subsection{Matched language models}
 
-We implemented data preparation, tokenizer training, neural models, training, and evaluation using PyTorch and Hugging Face Tokenizers; 5-gram estimation uses KenLM. The causal Transformer uses pre-normalized residual blocks, multihead self-attention, learned absolute positions, and a feedforward network with a Gaussian error linear unit activation and width $4d$, where $d$ is the token embedding dimension. The LSTM has two standard recurrent layers of hidden width $h$. A linear $h\!\rightarrow\!d$ adapter maps recurrent outputs back to the embedding dimension. Both families reuse their input embedding matrix to predict output tokens. Table~\ref{tab:parameters} reports actual parameter counts, including the adapter and positional embeddings. Counts excluding token embeddings differ by at most 0.16\%, within the prespecified 5\% tolerance; exact counts appear in Table~\ref{tab:exactcounts}.
+We implemented data preparation, tokenizer training, both neural models, the shared trainer, and all evaluations ourselves, using PyTorch 2.7.1 and Hugging Face Tokenizers 0.22.1; 5-gram estimation reuses KenLM. The causal Transformer uses pre-normalized residual blocks, multihead self-attention, learned absolute positions, and a feedforward network with a Gaussian error linear unit activation and width $4d$, where $d$ is the token embedding dimension. The LSTM has two standard recurrent layers of hidden width $h$. A linear $h\!\rightarrow\!d$ adapter maps recurrent outputs back to the embedding dimension. Both families reuse their input embedding matrix to predict output tokens. Figure~\ref{fig:method}a contrasts how the two families reach earlier tokens and gives the dimensions of each size; a four-layer medium LSTM with $h=588$ serves as a depth control. Table~\ref{tab:parameters} in the appendix reports actual parameter counts, including the adapter and positional embeddings. Counts excluding token embeddings differ by at most 0.16\%, within the prespecified 5\% tolerance; exact counts appear in Table~\ref{tab:exactcounts}.
+
+Both neural families minimize next-token negative log likelihood (NLL), using the true preceding tokens during training. Let $i$ identify a window, $t$ a target position, $m_{it}$ indicate a nonpadding target, and $p_\theta$ be the model's predicted probability. The average loss and perplexity are
+\begin{equation}
+\mathcal{L}=-\frac{\sum_{i,t}m_{it}\log p_\theta(z_{it}\mid z_{i,<t})}{\sum_{i,t}m_{it}},
+\qquad \mathrm{Perplexity}=\exp(\mathcal{L}).
+\label{eq:loss}
+\end{equation}
+Loss is measured in nats, the units obtained with natural logarithms; lower loss and perplexity mean better prediction. We sum losses and target counts before dividing. KenLM uses unpruned interpolated modified Kneser--Ney smoothing on the same training text. It starts evaluation windows without a special article-start history, because most windows begin inside an article. Its base-10 log probabilities are converted to natural logarithms.
+
+\subsection{Context, copying, and grammar}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/method_overview.pdf}
+\caption{Method overview. (a) An LSTM reaches earlier tokens only through a recurrent state passed from step to step, whereas a Transformer attends directly to every earlier position in the window; dimensions are those of the trained models. (b) The context intervention predicts the same target from full, shortened, or distantly shuffled history. Only the history changes; shortened inputs also start their positions at zero.}
+\label{fig:method}
+\end{figure}
+
+Our first context measure is \emph{context gain}: the difference between average prediction loss near the beginning and near the end of a complete window,
+\begin{equation}
+\text{Context gain}=\frac{1}{32}\sum_{t=1}^{32}\bar\ell(t)
+-\frac{1}{128}\sum_{t=385}^{512}\bar\ell(t),
+\label{eq:cg}
+\end{equation}
+where $\bar\ell(t)$ is average loss at position $t$. A positive value indicates better prediction at later positions, when more context is available. However, later tokens may also be intrinsically easier to predict, so this measure alone does not establish a benefit from longer context.
+
+To address that ambiguity, the context intervention holds fixed all 69,376 targets at positions 385--512 of complete test windows. Each target is predicted from its full preceding context, only its nearest $k\in\{4,32,128\}$ tokens, or a full-length context in which tokens beyond the nearest 128 are shuffled (Figure~\ref{fig:method}b). Each neural input begins with BOS and fresh model state; shuffling is deterministic for each target. The truncation penalty is
+\begin{equation}
+G_k=\frac1N\sum_{j=1}^N\bigl[\ell_j(k)-\ell_j(\mathrm{full})\bigr],
+\label{eq:intervention}
+\end{equation}
+where $N$ is the number of targets and $\ell_j(k)$ is target $j$'s loss with only $k$ preceding tokens. A positive penalty means that the removed history helped prediction. We calculate an analogous penalty for shuffling. Truncation also changes positions and the number of recurrent updates; shuffling preserves both but disrupts distant word forms, so the two tests are complementary rather than a pure separation of semantic effects.
+
+The repetition task presents a token sequence $A$ followed by an exact copy. For $L$ tokens, repetition gain is $C_L=\ell(A\mid\mathrm{BOS})-\ell(A\mid\mathrm{BOS},A)$, where each $\ell$ is mean teacher-forced loss on that occurrence. We sample 1,000 examples at each length $L\in\{25,50,100,200\}$ from natural test text or uniformly sampled nonspecial token IDs. Natural spans stay within articles and exclude EOS; natural-text repetition at $L=100$ is the primary endpoint. Separate controls use an independent second span or exclude the first four positions from both occurrence averages. The sampled sequences are generated once with a fixed random seed and saved before scoring; every model, size, and training seed is scored on this same set, so repetition differences are paired by example as well as by training run.
+
+For a BLiMP sentence with subword tokens $w_1,\ldots,w_m$, we score $S(w)=\sum_{t=1}^{m+1}\log p_\theta(w_t\mid\mathrm{BOS},w_{<t})$, where $w_{m+1}=\mathrm{EOS}$. BOS conditions prediction but is not scored; KenLM uses null initial context instead. A pair is correct when $S(w^{\mathrm{good}})>S(w^{\mathrm{bad}})$. We also examine the 50,019 equal-token-length pairs and scores divided by $m+1$ to assess length sensitivity. These alternatives do not replace the primary summed score.
+
+\section{Experimental Setup}
+
+The main experiment comprises 18 training runs: two architectures, three sizes, and seeds 13, 37, and 73. Each run stops after predicting exactly 250 million nonpadding tokens, including EOS. Corresponding runs use the same seeded window-shuffling rule. Training uses 32-bit floating-point arithmetic and batches of 64 windows, accumulated from four groups of 16. Both families use AdamW with $(\beta_1,\beta_2)=(0.9,0.95)$, $\epsilon=10^{-8}$, weight decay 0.1 except on biases and normalization parameters, and gradient clipping at norm 1. The learning rate warms up over the first 1\% of tokens, then decays by cosine to 10\% of its peak. Loss normalization and the final partial batch count actual prediction targets only.
+
+Hyperparameters are selected using the small model of each family, with the same 12-setting grid for both: six learning rates ($10^{-4},3\!\times\!10^{-4},10^{-3},3\!\times\!10^{-3},10^{-2},3\!\times\!10^{-2}$) and dropout 0 or 0.1, each trial predicting 50 million tokens with tuning seed 101. Validation loss selects learning rate 0.001 and no dropout for Transformers, and learning rate 0.03 with dropout 0.1 for LSTMs. These settings transfer unchanged to medium and large models and to the deeper LSTM control. Equal searches avoid extra tuning for favorable larger models, but do not guarantee equally suitable settings at every size.
+
+Validation runs at initialization, at the first update reaching each million-token threshold, and at training end; the best weights are retained, breaking ties in favor of the earlier checkpoint. Main results use the lowest-validation-loss checkpoint, which can precede 250 million tokens. Thus the run budget and selection rule are matched, while selected-checkpoint exposure can differ. Final checkpoints provide a separate comparison at exactly matched exposure (Table~\ref{tab:finalbudget}). Neither test loss nor grammar scores select weights or settings. Preliminary runs and separate batch-size experiments are excluded from the main inference.
+
+Initialization differs between families. LSTM token embeddings use a uniform distribution on $[-0.1,0.1]$, after smaller normally distributed embeddings produced prolonged training stagnation. Other matrices use normal initialization with standard deviation 0.02, and LSTM input-side forget-gate biases start at one. The embedding change preceded the final hyperparameter search, so the comparison evaluates two documented training procedures rather than an architecture change with every numerical choice fixed.
+
+Training uses university GPUs at no monetary cost: about 11.3 GPU-hours for the nine main Transformer runs (RTX 3090) and 8.5 for the nine main LSTM runs (RTX 4090 D), excluding validation; Appendix~\ref{sec:compute} gives details. Token exposure is matched; computation is not. The four-layer medium LSTM fails for seed 37 at learning rate 0.03. A separate three-seed test uses learning rate 0.01 and no dropout, without replacing the failed run.
+
+Each prediction can fail. The context and copying hypothesis fails if a paired Transformer-minus-LSTM gain is not positive after correction; equivalence fails unless the 90\% interval lies inside $\pm2$ points; and any change in 5-gram scores under an intervention would expose a scoring error. Statistical comparisons use training runs as replication units, paired by seed to share the data-order setting (equal seed labels do not imply matched initial tensors). We report sample standard deviations and unadjusted 95\% Student-$t$ intervals with two degrees of freedom. Holm correction is applied within three planned families: six one-sided context/repetition tests, three grammar-equivalence tests, and two one-sided scaling tests. Grammar equivalence uses two one-sided tests (TOST) at $\alpha=0.05$ against the fixed $\pm2$-percentage-point margin, with Holm correction; nonsignificance in a conventional difference test would not establish equivalence.
+
+\section{Results}
 
 \begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrrr}
+\toprule
+Model & Size & \shortstack{Test\\perplexity $\downarrow$} & \shortstack{Grammar\\accuracy (\%) $\uparrow$} & \shortstack{Context\\gain $\uparrow$} & \shortstack{Repetition\\gain $\uparrow$} & \shortstack{128-token\\penalty $\uparrow$} \\
+\midrule
+Transformer & Small & $40.31\pm1.09$ & $59.58\pm0.44$ & 0.639 & 1.308 & 0.093 \\
+LSTM & Small & $56.58\pm0.24$ & $62.23\pm2.20$ & 0.400 & 0.068 & 0.014 \\
+Transformer & Medium & $30.75\pm0.13$ & $61.49\pm0.65$ & 0.692 & 1.560 & 0.098 \\
+LSTM & Medium & $44.57\pm0.50$ & $62.97\pm1.37$ & 0.441 & 0.096 & 0.018 \\
+Transformer & Large & $24.70\pm0.18$ & $63.97\pm0.81$ & 0.713 & 1.631 & 0.097 \\
+LSTM & Large & $42.55\pm4.45$ & $62.12\pm0.50$ & 0.436 & 0.090 & 0.018 \\
+\midrule
+KenLM 5-gram & -- & 66.45 & 54.00 & 0.183 & $-0.024$ & 0.000 \\
+\bottomrule
+\end{tabular}
+\caption{Validation-selected results. Perplexity and BLiMP accuracy show mean $\pm$ sample standard deviation across three training seeds; other columns show means, with individual runs in Table~\ref{tab:seeds}. Perplexities are averaged after exponentiating each run's loss. Repetition uses the same 1,000 natural-text sequences of 100 tokens for every model. The 128-token penalty measures loss after removing more distant history. Gains and penalties are nats per target. The 5-gram is a single baseline.}
+\label{tab:main}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/architecture_comparison.pdf}
+\caption{Prediction, context gain, and grammar accuracy across small, medium, and large models. Small dots represent independent training repetitions; error bars show sample standard deviations rather than confidence intervals. Grammar equivalence is tested on paired differences, not on the absolute accuracies plotted here.}
+\label{fig:architecture}
+\end{figure}
+
+Transformers predict held-out text better at every size (Table~\ref{tab:main}, Figure~\ref{fig:architecture}), reducing mean perplexity relative to LSTMs by approximately 29\%, 31\%, and 42\%. Every Transformer run also outperforms every same-size LSTM run on this measure. Both families beat the 5-gram. LSTM perplexity improves strongly from small to medium, but the large models vary substantially across seeds. The ranking persists at final checkpoints: Transformer perplexities are 40.38, 30.78, and 24.71 versus 56.83, 44.82, and 42.75 for LSTMs (Table~\ref{tab:finalbudget}).
+
+\textbf{Context and copying hypothesis.} Transformer context gain exceeds LSTM context gain by 0.239, 0.251, and 0.277 nats for small, medium, and large models. The 95\% intervals exclude zero, and Holm-adjusted one-sided tests remain significant ($p=0.0078,0.00061,0.0078$). Holding targets fixed provides supporting evidence: retaining only 128 preceding tokens increases Transformer loss by 0.09--0.10 nats versus 0.01--0.02 for LSTMs (Table~\ref{tab:interventions}). Natural-text repetition gains are also larger, at 1.31--1.63 versus 0.07--0.10 nats on identical sequences. The Transformer advantage is 1.24, 1.46, and 1.54 nats (95\% intervals $[0.72,1.76]$, $[1.41,1.52]$, $[1.38,1.70]$; Holm-adjusted $p=0.0078,0.00024,0.0011$), and every one of the 1,000 sequences favors the Transformer in every seed pair. Both the context-gain and copying components are therefore supported.
+
+\textbf{Grammar-equivalence hypothesis.} The Transformer minus LSTM accuracy gap changes direction: $-2.65$, $-1.48$, and $+1.85$ percentage points for small, medium, and large models. Better text prediction therefore does not guarantee better grammatical judgments. The small-model mean lies outside the two-point margin, and for medium and large models training variation keeps the intervals too wide. No size passes the equivalence test: unadjusted $p=0.705,0.319,0.428$, with corrected $p=0.956$ for all three. The corresponding 90\% intervals are $[-5.64,0.34]$, $[-4.25,1.29]$, and $[-0.34,4.03]$ percentage points. Each extends beyond an equivalence boundary. Grammar equivalence is therefore inconclusive.
+
+\textbf{Scaling hypothesis.} Better absolute scores do not establish that the \emph{architecture gap} grows reliably. We test its large-minus-small change, $(\mathrm{CG}_{T,L}-\mathrm{CG}_{R,L})-(\mathrm{CG}_{T,S}-\mathrm{CG}_{R,S})$, where $T$ and $R$ denote Transformer and recurrent models. The gap increases from 0.239 to 0.277 nats, giving a change of 0.038 (95\% interval $[-0.115,0.191]$, Holm-adjusted $p=0.198$). The repetition gap grows by 0.301 nats (95\% interval $[-0.341,0.943]$, Holm-adjusted $p=0.181$), largely because one small Transformer run copies less well than the other two. Neither establishes increasing advantage. Benefits from history beyond 128 tokens are nearly flat, and grammar equivalence is unresolved, so the joint scaling prediction remains unsupported rather than disproved.
+\section{Analysis and Failure Cases}
+
+\subsection{Why controlling the predicted tokens changes the interpretation}
+
+The 5-gram baseline has a positive context gain of 0.183 nats despite being unable to use more than four preceding tokens. Its largest losses occur at the beginning of a window, where even that short history is incomplete. A positive early-to-late improvement is therefore insufficient evidence of long-context use. Its repetition gain beyond the first four positions is exactly zero, and its predictions are unchanged under every truncation and shuffle, as expected; this validates the scoring procedure.
+
+The neural interventions ask a more controlled question: does preceding text help predict a fixed set of tokens? Transformers suffer much larger losses than LSTMs when those tokens lose most of their history. The effect persists with 128 preceding tokens retained; shuffling more distant text also hurts prediction while preserving input length and the local context (Figure~\ref{fig:context}). Together these results indicate that Transformers use information that classic LSTMs preserve less effectively under these training conditions.
+
+How much of the architecture gap depends on history? Because both families predict the same targets, limiting history to $k$ tokens narrows the Transformer advantage by exactly $G_k^{T}-G_k^{R}$, the difference between their penalties. Removing history beyond the nearest 128 tokens narrows it by 0.080 nats at every size (seed-paired 95\% intervals within $[0.058,0.102]$), and shuffling that history by 0.090--0.104 nats. Keeping only 32 or 4 tokens narrows it by 0.23 and 0.31--0.39 nats. Over the same sizes, the whole-test loss gap grows from 0.34 to 0.54 nats. The two quantities use different target sets and cannot be subtracted, but their contrast is clear: the distant-history component stays fixed while the overall advantage grows. Larger Transformers' extra advantage must therefore come from nearer context or from prediction that does not depend on history length, which these experiments do not separate.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.93\linewidth]{figures/context_intervention.pdf}
+\caption{Increase in prediction loss after shortening or shuffling context, relative to intact history. Each condition predicts the same 69,376 target tokens. The left panel averages three training repetitions; the right adds sample-standard-deviation error bars. Positive penalties indicate useful information in the removed or disrupted history. The 5-gram baseline has zero penalty throughout.}
+\label{fig:context}
+\end{figure}
+
+\subsection{Copying is stronger than a generic second-span effect}
+
+Repeating natural text favors Transformers by more than one nat per token at the main sequence length of 100. This far exceeds the 5-gram baseline's boundary effect. LSTM gains decline as sequences lengthen, consistent with difficulty preserving detailed token information throughout a long passage. Random-token repetition provides a complementary test: it reduces the usefulness of ordinary linguistic patterns and rewards recognizing the relation between first and second occurrences. Success on this task indicates sequence reuse rather than grammatical knowledge.
+
+The contrast persists for 200-token natural-text sequences: repetition gain is 1.385 nats for the large Transformer versus 0.041 for the large LSTM. For 100-token random sequences, gains are 3.38, 6.18, and 6.62 for small, medium, and large Transformers, compared with 0.17, 0.25, and 0.18 for the corresponding LSTMs. These task-specific differences support a separation between repetition ability and grammatical judgments.
+
+The independent-sequence control yields similar negative gains for both families ($-0.32$ to $-0.41$ nats for Transformers and $-0.32$ to $-0.36$ for LSTMs): the second, unrelated passage has higher loss than the first, so the large positive gains are specific to repetition. Excluding the first four positions removes transitions a 5-gram can exploit; its remaining gain is exactly zero, while Transformer gains rise to 1.35--1.70 nats and LSTM gains remain 0.10--0.13.
+
+\subsection{Grammar scores do not follow the perplexity ranking}
+
+Neural-model BLiMP accuracies cluster around 60--64\%, despite much larger differences in perplexity. This separation is weaker than a demonstration of grammar equivalence: a model may predict ordinary text better while judging particular grammatical contrasts less accurately. For medium models, LSTM subject--verb agreement accuracy is 68.63\% versus Transformer accuracy of 61.66\%, while licensing of negative-polarity expressions such as \emph{ever} is 37.17\% versus 44.29\%. For large models, Transformer determiner--noun agreement reaches 82.62\% versus 77.98\% for LSTM. Across all twelve phenomenon groups (Table~\ref{tab:groups}), LSTMs lead on binding, filler--gap dependencies, and subject--verb agreement at small and medium sizes, while the large Transformer leads on anaphor agreement by 17.6 points. A small overall difference therefore conceals opposing grammatical strengths. Three seeds also leave the equivalence intervals wider than the two-point margin (Appendix~\ref{sec:compute}), so overall accuracy alone cannot settle the grammar question.
+
+A shared tokenizer does not eliminate differences between training and evaluation text. A question-mark token absent from WikiText training appears in eight BLiMP contrasts, sometimes only in the grammatical sentence. KenLM assigns unseen symbols its unknown-word probability; neural models can output every vocabulary token but have not learned this token from positive training targets. Length also matters: matching sentence token counts or averaging scores per token changes what is measured, so we report both as separate sensitivity analyses. On equal-length pairs, accuracies are 58.69, 60.49, and 63.46\% for small, medium, and large Transformers, versus 62.91, 63.79, and 62.94\% for LSTMs. With scores averaged per token, the respective values are 57.58, 58.85, and 61.19\% versus 60.88, 61.51, and 60.86\%. The large Transformer's advantage shrinks in both analyses, showing that its grammar result depends partly on the scoring choice.
+
+\textbf{Failure case.} An error from the large Transformer trained with random seed 13 illustrates the problem. It assigns log probabilities $-100.90$ to ``Should the school ever collaborate?'' and $-64.36$ to ``The school should ever collaborate.'' It therefore favors the ungrammatical sentence, although the question licenses \emph{ever}. This example was selected as that model's most strongly preferred incorrect answer, not as a representative sample. Every LSTM run and the 5-gram make the same error: the large LSTM trained with seed 13 assigns $-84.28$ and $-70.21$, and the 5-gram assigns $-88.18$ and $-79.19$. Punctuation coverage and grammatical licensing both matter, so the scores do not isolate either cause.
+
+\subsection{Depth and optimization constrain the architectural conclusion}
+
+The four-layer medium LSTM does not close the gap. Its two completed runs yield mean test perplexity 54.89, worse than 44.57 for the two-layer medium LSTM; the third run fails early when gradient values become nonfinite. A separate lower-learning-rate experiment completes all three repetitions but gives perplexity 55.04. However, holding parameter count fixed requires narrower hidden states, and the deeper model inherits settings chosen for the small two-layer model. This control does not establish that greater recurrent depth is always harmful or that independently optimized deeper models would fail. A comparison at equal validation perplexity is also not possible with the retained weights (Appendix~\ref{sec:matched}).
+
+\section{Limitations and Responsible Use}
+
+Three independent training repetitions limit conclusions about equivalence and scaling. Resampling test examples cannot replace additional model training, and the failed depth-control run reduces evidence for that control.
+
+Matched parameters and tokens do not imply identical optimization or computation. Settings are selected at the smallest size using one tuning seed, and embedding initialization differs between families. The selected LSTM learning rate is the largest searched, leaving open whether a broader search would improve it. Experiments also ran on different machines; shared preprocessing, tokenization, and target counts agree across them.
+
+Early-to-late context gain combines startup effects, token difficulty, and useful history. Predicting fixed targets after context changes reduces that ambiguity but still alters token positions or distant lexical structure. The 512-token ceiling excludes document-scale memory. Repetition tests measure behavior on 1,000 sampled sequences per length; they do not identify the internal mechanism responsible. Results concern small Transformers and classic LSTMs whose memory restarts for each text segment, evaluated on English Wikipedia and BLiMP; they do not characterize modern recurrent variants or general human grammatical competence.
+
+The retained train/test duplicate and Wikipedia's editorial biases limit generalization. BLiMP covers selected generated contrasts and includes length/rare-token artifacts. The models are research artifacts, not authoritative grammar judges or factual information sources. Because they are trained on Wikipedia text, generated continuations could reproduce names or facts about real people; we release weights for analysis, not generation, and collected no new human-subject or user data. Releases should preserve attribution, source terms, and documented model limitations.
+
+\section{Conclusion}
+
+\textbf{What the results show.} Under closely matched parameters and a common training-token budget, Transformers predict WikiText more accurately and use context more strongly than classic LSTMs. Interventions on identical targets support this beyond position curves, repetition gains on identical passages confirm it, and the perplexity ranking survives at final, exposure-matched checkpoints. The part of the advantage that depends on history beyond 128 tokens is real but fixed at 0.08 nats, so it does not explain why the gap grows with size. Grammar is different: the BLiMP gap changes direction with size, and no size establishes equivalence within two points.
+
+\textbf{What remains conjecture.} That direct attention to earlier tokens is the mechanism behind the context advantage, that the growing gap comes from nearer context rather than other learned improvements, and that grammar ability is equivalent across families are all consistent with, but not demonstrated by, these results. Useful next steps are to train more independent models to sharpen the equivalence test, retain intermediate weights for comparisons at matched validation perplexity, and test modern recurrent variants under the same protocol.
+
+\section*{Team Contributions and Use of AI Tools}
+
+Cao Pham Minh Dang contributed approximately 50\% of the project, developing the shared tokenizer, implementing and training the Transformers, and evaluating their predictions. Hugo Centeno Sanz contributed approximately 50\%, implementing the LSTM and 5-gram models and conducting their experiments and evaluations. Both contributed to the architectural comparison and report. OpenAI Codex assisted report organization, drafting, and inspection of sources and experimental evidence. Anthropic's Claude assisted in drafting the report. Reported measurements were checked against recorded training settings and result summaries.
+
+\section*{Reproducibility and Resource Statement}
+
+The \href{https://github.com/dangpmcao/Transformer-LSTM-Comparison}{project repository} contains all code, the experiment protocol, recorded seeds and settings, and per-run result summaries; trained weights are in the \href{https://huggingface.co/centenohugo/context-not-grammar}{model-weight repository}, and the shared repetition sequences with every model's per-token losses are in the \href{https://huggingface.co/datasets/centenohugo/context-not-grammar-copy-scores}{repetition-score dataset}. The main commands are:
+\begin{itemize}[nosep]
+\item training on a GPU with the recorded settings:\\ \texttt{python -m transformer.model.train -{}-architecture \{transformer,lstm\}};
+\item every table, test, and figure from the saved summaries (CPU, a few minutes):\\ \texttt{python report/support/build\_report\_evidence.py -{}-reuse-transformer-evaluation}.
+\end{itemize}
+Software: Python 3.12, PyTorch 2.7.1 with CUDA 12.6, Tokenizers 0.22.1, and KenLM. Retraining all 18 main runs takes about 20 GPU-hours on 24-GB-class GPUs, excluding validation and evaluation; no paid API is used. All data and models are public and redistributable under their licenses.
+
+\label{lastmainpage}
+\clearpage
+\bibliographystyle{plain}
+\bibliography{references}
+
+\clearpage
+\appendix
+\section{Additional Results and Implementation Details}
+
+No prompts are used: every model is trained from scratch and scored by likelihood. The tables below report every main training repetition, the exact parameter counts, statistical comparisons, and grammar results by phenomenon group. Each neural model is selected using validation loss. Random seed is listed separately from model size so that the three independent repetitions remain identifiable. Preliminary runs and additional batch-size or learning-rate experiments are not treated as extra repetitions of the main experiment.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lllrrrrrr}
+\toprule
+Model & Size & Seed & \shortstack{Test\\perplexity} & \shortstack{Grammar\\accuracy (\%)} & \shortstack{Context\\gain} & \shortstack{Repetition\\gain} & \shortstack{128-token\\penalty} & \shortstack{Shuffle\\penalty} \\
+\midrule
+Transformer & Small & 13 & 41.52 & 59.40 & 0.612 & 1.070 & 0.084 & 0.090 \\
+Transformer & Small & 37 & 40.00 & 60.08 & 0.645 & 1.454 & 0.098 & 0.107 \\
+Transformer & Small & 73 & 39.40 & 59.27 & 0.661 & 1.399 & 0.099 & 0.115 \\
+LSTM & Small & 13 & 56.68 & 61.74 & 0.407 & 0.071 & 0.014 & 0.012 \\
+LSTM & Small & 37 & 56.31 & 64.64 & 0.394 & 0.067 & 0.013 & 0.017 \\
+LSTM & Small & 73 & 56.75 & 60.32 & 0.400 & 0.065 & 0.013 & 0.013 \\
+\midrule
+Transformer & Medium & 13 & 30.86 & 60.89 & 0.702 & 1.543 & 0.096 & 0.124 \\
+Transformer & Medium & 37 & 30.79 & 62.18 & 0.690 & 1.587 & 0.099 & 0.124 \\
+Transformer & Medium & 73 & 30.61 & 61.41 & 0.683 & 1.550 & 0.100 & 0.126 \\
+LSTM & Medium & 13 & 44.16 & 62.36 & 0.453 & 0.095 & 0.019 & 0.022 \\
+LSTM & Medium & 37 & 44.42 & 62.02 & 0.432 & 0.097 & 0.018 & 0.016 \\
+LSTM & Medium & 73 & 45.12 & 64.54 & 0.438 & 0.096 & 0.018 & 0.025 \\
+\midrule
+Transformer & Large & 13 & 24.74 & 64.65 & 0.720 & 1.663 & 0.096 & 0.108 \\
+Transformer & Large & 37 & 24.86 & 64.19 & 0.715 & 1.630 & 0.098 & 0.109 \\
+Transformer & Large & 73 & 24.50 & 63.07 & 0.705 & 1.600 & 0.098 & 0.116 \\
+LSTM & Large & 13 & 45.32 & 61.59 & 0.421 & 0.065 & 0.015 & 0.014 \\
+LSTM & Large & 37 & 44.89 & 62.20 & 0.416 & 0.078 & 0.016 & 0.013 \\
+LSTM & Large & 73 & 37.42 & 62.58 & 0.472 & 0.128 & 0.023 & 0.034 \\
+\midrule
+\bottomrule
+\end{tabular}
+\caption{Results for every main training repetition, with weights selected by validation loss. Grammar accuracy uses BLiMP; repetition gain uses the same 100-token natural-text sequences for every model. The final columns show loss increases when context is limited to 128 tokens or when more distant tokens are shuffled. All gains and penalties use nats per token.}
+\label{tab:seeds}
+\end{table}
+
+\begin{table}[ht]
 \centering
 \small
 \begin{tabular}{lrrrrrr}
@@ -77,199 +277,6 @@ Medium, deeper & 384 & 6 / 6 & 4 / 588 & 17,135,616 & 17,120,448 & $-0.14\%$ \\
 \end{tabular}
 \caption{Architectural dimensions and total parameter counts. The final column compares LSTM and Transformer parameters excluding token embeddings, relative to the Transformer count. Shared input/output embeddings are counted once. The four-layer medium LSTM is a separate depth control.}
 \label{tab:parameters}
-\end{table}
-
-Both neural families minimize next-token negative log likelihood (NLL), using the true preceding tokens during training. Let $i$ identify a window, $t$ a target position, $m_{it}$ indicate a nonpadding target, and $p_\theta$ be the model's predicted probability. The average loss and perplexity are
-\begin{equation}
-\mathcal{L}=-\frac{\sum_{i,t}m_{it}\log p_\theta(z_{it}\mid z_{i,<t})}{\sum_{i,t}m_{it}},
-\qquad \mathrm{Perplexity}=\exp(\mathcal{L}).
-\label{eq:loss}
-\end{equation}
-Loss is measured in nats, the units obtained with natural logarithms; lower loss and perplexity mean better prediction. We sum losses and target counts before dividing. KenLM uses unpruned interpolated modified Kneser--Ney smoothing on the same training text. It starts evaluation windows without a special article-start history, because most windows begin inside an article. Its base-10 log probabilities are converted to natural logarithms.
-
-\subsection{Context, copying, and grammar}
-
-Our first context measure is \emph{context gain}: the difference between average prediction loss near the beginning and near the end of a complete window,
-\begin{equation}
-\text{Context gain}=\frac{1}{32}\sum_{t=1}^{32}\bar\ell(t)
--\frac{1}{128}\sum_{t=385}^{512}\bar\ell(t),
-\label{eq:cg}
-\end{equation}
-where $\bar\ell(t)$ is average loss at position $t$. A positive value indicates better prediction at later positions, when more context is available. However, later tokens may also be intrinsically easier to predict, so this measure alone does not establish a benefit from longer context.
-
-To address that ambiguity, the context intervention holds fixed all 69,376 targets at positions 385--512 of complete test windows. Each target is predicted from its full preceding context, only its nearest $k\in\{4,32,128\}$ tokens, or a full-length context in which tokens beyond the nearest 128 are shuffled. Each neural input begins with BOS and fresh model state; shuffling is deterministic for each target. The truncation penalty is
-\begin{equation}
-G_k=\frac1N\sum_{j=1}^N\bigl[\ell_j(k)-\ell_j(\mathrm{full})\bigr],
-\label{eq:intervention}
-\end{equation}
-where $N$ is the number of targets and $\ell_j(k)$ is target $j$'s loss with only $k$ preceding tokens. A positive penalty means that the removed history helped prediction. We calculate an analogous penalty for shuffling. Truncation also changes positions and the number of recurrent updates before prediction. Shuffling preserves these features, although rearranging subword tokens disrupts word forms as well as distant order. The two tests therefore provide complementary evidence rather than a pure separation of semantic effects.
-
-The repetition task presents a token sequence $A$ followed by an exact copy. For $L$ tokens, repetition gain is $C_L=\ell(A\mid\mathrm{BOS})-\ell(A\mid\mathrm{BOS},A)$, where each $\ell$ is mean teacher-forced loss on that occurrence. We sample 1,000 examples at each length $L\in\{25,50,100,200\}$ from natural test text or uniformly sampled nonspecial token IDs. Natural spans stay within articles and exclude EOS; natural-text repetition at $L=100$ is the primary endpoint. Separate controls use an independent second span or exclude the first four positions from both occurrence averages. Sampling rules agree across architectures, but realized samples differ because the implementations initialize and advance their random-number generators differently. Cross-architecture repetition differences are therefore descriptive, with sampling uncertainty outside the reported seed variation.
-
-For a BLiMP sentence with subword tokens $w_1,\ldots,w_m$, we score $S(w)=\sum_{t=1}^{m+1}\log p_\theta(w_t\mid\mathrm{BOS},w_{<t})$, where $w_{m+1}=\mathrm{EOS}$. BOS conditions prediction but is not scored; KenLM uses null initial context instead. A pair is correct when $S(w^{\mathrm{good}})>S(w^{\mathrm{bad}})$. We also examine the 50,019 equal-token-length pairs and scores divided by $m+1$ to assess length sensitivity. These alternatives do not replace the primary summed score.
-
-\section{Experimental Setup}
-
-The main experiment comprises 18 training runs: two architectures, three sizes, and seeds 13, 37, and 73. Each run predicts exactly 250 million nonpadding tokens, including EOS. Corresponding runs use the same seeded window-shuffling rule. Training uses 32-bit floating-point arithmetic and batches of 64 windows, accumulated from four groups of 16. Both families use AdamW with $(\beta_1,\beta_2)=(0.9,0.95)$, $\epsilon=10^{-8}$, weight decay 0.1 except on biases and normalization parameters, and gradient clipping at norm 1. The learning rate warms up over the first 1\% of tokens, then decays by cosine to 10\% of its peak. Loss normalization and the final partial batch count actual prediction targets only.
-
-Hyperparameters are selected using the small model of each family. The initial eight-setting search was expanded equally for both families to six learning rates ($10^{-4},3\!\times\!10^{-4},10^{-3},3\!\times\!10^{-3},10^{-2},3\!\times\!10^{-2}$) and dropout probabilities 0 or 0.1. Each of the resulting 12 trials predicts 50 million tokens with a separate tuning seed, 101. Validation loss selects learning rate 0.001 and no dropout for Transformers, and learning rate 0.03 with dropout 0.1 for LSTMs. These settings transfer unchanged to medium and large models and to the deeper LSTM control. Equal searches avoid extra tuning for favorable larger models, but do not guarantee equally suitable settings at every size.
-
-Validation runs at initialization, at the first update reaching each million-token threshold, and at training end; the best weights are retained, breaking ties in favor of the earlier checkpoint. Main results use the lowest-validation-loss checkpoint, which can precede 250 million tokens. Thus the run budget and selection rule are matched, while selected-checkpoint exposure can differ. Final checkpoints provide a separate comparison at exactly matched exposure (Table~\ref{tab:finalbudget}). Neither test loss nor grammar scores select weights or settings. Preliminary runs and separate batch-size experiments are excluded from the main inference.
-
-Initialization differs between families. LSTM token embeddings use a uniform distribution on $[-0.1,0.1]$, after smaller normally distributed embeddings produced prolonged training stagnation. Transformer matrices and LSTM recurrent/adapter matrices use normal initialization with standard deviation 0.02; LSTM input-side forget-gate biases start at one. The embedding change preceded the final hyperparameter search. The comparison evaluates two documented training procedures rather than an architecture change with every numerical choice fixed.
-
-Training uses university GPUs. Transformer runs use 24-GB RTX 3090 devices and average 0.51, 1.00, and 2.26 hours of parameter-update time for small, medium, and large models, totaling 11.29 GPU-hours across nine runs. Validation and saving weights add overhead. LSTM runs average 0.61, 0.55, and 1.67 hours on an RTX 4090 D; different hardware prevents an architectural speed comparison. Estimated Transformer matrix computation is $1.33\times10^{16}$, $3.06\times10^{16}$, and $8.75\times10^{16}$ floating-point operations per run. These estimates approximate backward computation as twice forward computation and exclude normalization, nonlinearities, and optimizer work. Token exposure is matched; computation is not. The four-layer medium LSTM fails for seed 37 at learning rate 0.03. A separate three-seed test uses learning rate 0.01 and no dropout, without replacing the failed run.
-
-Statistical comparisons use training runs as replication units, paired by seed to share the data-order setting. Equal seed labels do not imply matched initial tensors across architectures. We report sample standard deviations and unadjusted 95\% Student-$t$ intervals for architecture differences, assuming approximately normal seed-level differences. With three pairs, each interval has only two degrees of freedom; resampling evaluation items would estimate a different source of uncertainty. Holm correction is applied within three planned families: six one-sided context/repetition tests, three grammar-equivalence tests, and two one-sided scaling tests. Repetition tests are withheld because examples differ, assigning their slots $p=1$ solely for conservative multiplicity adjustment. Grammar equivalence uses two one-sided tests (TOST) at $\alpha=0.05$ against a fixed $\pm2$-percentage-point margin. The unadjusted test requires its 90\% interval to lie wholly inside that margin; final decisions also apply Holm correction. Nonsignificance in a conventional difference test does not establish equivalence.
-
-\section{Results}
-
-\begin{table}[t]
-\centering
-\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{llrrrrr}
-\toprule
-Model & Size & \shortstack{Test\\perplexity $\downarrow$} & \shortstack{Grammar\\accuracy (\%) $\uparrow$} & \shortstack{Context\\gain $\uparrow$} & \shortstack{Repetition\\gain $\uparrow$} & \shortstack{128-token\\penalty $\uparrow$} \\
-\midrule
-Transformer & Small & $40.31\pm1.09$ & $59.58\pm0.44$ & 0.639 & 1.298 & 0.093 \\
-LSTM & Small & $56.58\pm0.24$ & $62.23\pm2.20$ & 0.400 & 0.068 & 0.014 \\
-Transformer & Medium & $30.75\pm0.13$ & $61.49\pm0.65$ & 0.692 & 1.553 & 0.098 \\
-LSTM & Medium & $44.57\pm0.50$ & $62.97\pm1.37$ & 0.441 & 0.096 & 0.018 \\
-Transformer & Large & $24.70\pm0.18$ & $63.97\pm0.81$ & 0.713 & 1.626 & 0.097 \\
-LSTM & Large & $42.55\pm4.45$ & $62.12\pm0.50$ & 0.436 & 0.090 & 0.018 \\
-\midrule
-KenLM 5-gram & -- & 66.45 & 54.00 & 0.183 & $-0.024$ & 0.000 \\
-\bottomrule
-\end{tabular}
-\caption{Validation-selected results. Perplexity and BLiMP accuracy show mean $\pm$ sample standard deviation across three training seeds; other columns show means, with individual runs in Table~\ref{tab:seeds}. Perplexities are averaged after exponentiating each run's loss. Repetition uses 100-token natural-text sequences, sampled differently across architectures. The 128-token penalty measures loss after removing more distant history. Gains and penalties are nats per target. The 5-gram is a single baseline.}
-\label{tab:main}
-\end{table}
-
-Transformers predict held-out text better at every size (Table~\ref{tab:main}, Figure~\ref{fig:architecture}), reducing mean perplexity relative to LSTMs by approximately 29\%, 31\%, and 42\%. Every Transformer run also outperforms every same-size LSTM run on this measure. Both families beat the 5-gram. LSTM perplexity improves strongly from small to medium, but the large models vary substantially across seeds. The ranking persists at final checkpoints: Transformer perplexities are 40.38, 30.78, and 24.71 versus 56.83, 44.82, and 42.75 for LSTMs (Table~\ref{tab:finalbudget}). This comparison matches token exposure, not computation.
-
-\textbf{Context and copying hypothesis.} Transformer context gain exceeds LSTM context gain by 0.239, 0.251, and 0.277 nats for small, medium, and large models. The 95\% intervals exclude zero, and Holm-adjusted one-sided tests remain significant ($p=0.0130,0.00073,0.0130$). Holding targets fixed provides supporting evidence: retaining only 128 preceding tokens increases Transformer loss by 0.09--0.10 nats versus 0.01--0.02 for LSTMs (Table~\ref{tab:interventions}). Natural-text repetition gains are also larger, at 1.30--1.63 versus 0.07--0.10 nats. Thus the context-gain component is supported; the copying component shows a large descriptive effect but remains unconfirmed because its sampled sequences differ across architectures.
-
-\textbf{Grammar-equivalence hypothesis.} The Transformer minus LSTM accuracy gap changes direction: $-2.65$, $-1.48$, and $+1.85$ percentage points for small, medium, and large models. Better text prediction therefore does not guarantee better grammatical judgments. The small-model mean lies outside the two-point equivalence margin. For medium and large models, means inside the margin are insufficient because training variation must also be considered. No size passes the equivalence test: unadjusted $p=0.705,0.319,0.428$, with corrected $p=0.956$ for all three. The corresponding 90\% intervals are $[-5.64,0.34]$, $[-4.25,1.29]$, and $[-0.34,4.03]$ percentage points. Each extends beyond an equivalence boundary. Grammar equivalence is therefore inconclusive.
-
-\textbf{Scaling hypothesis.} Better absolute scores do not establish that the \emph{architecture gap} grows reliably. We test its large-minus-small change, $(\mathrm{CG}_{T,L}-\mathrm{CG}_{R,L})-(\mathrm{CG}_{T,S}-\mathrm{CG}_{R,S})$, where $T$ and $R$ denote Transformer and recurrent models. The gap increases from 0.239 to 0.277 nats, giving a change of 0.038 (95\% interval $[-0.115,0.191]$, Holm-adjusted $p=0.396$). The repetition-gap change is descriptively 0.306 nats; its seed-only interval $[-0.345,0.956]$ omits uncertainty from the differing evaluation samples. Neither establishes increasing advantage. Benefits from history beyond 128 tokens are nearly flat, and grammar equivalence is unresolved, so the joint scaling prediction remains unsupported rather than disproved.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.96\linewidth]{figures/architecture_comparison.pdf}
-\caption{Prediction, context gain, and grammar accuracy across small, medium, and large models. Small dots represent independent training repetitions; error bars show sample standard deviations rather than confidence intervals. Grammar equivalence is tested on paired differences, not on the absolute accuracies plotted here.}
-\label{fig:architecture}
-\end{figure}
-
-\section{Analysis}
-
-\subsection{Why controlling the predicted tokens changes the interpretation}
-
-The 5-gram baseline has a positive context gain of 0.183 nats despite being unable to use more than four preceding tokens. Its largest losses occur at the beginning of a window, where even that short history is incomplete. A positive early-to-late improvement is therefore insufficient evidence of long-context use. Beyond each repeated sequence's first four positions, its repetition gain is exactly zero. Its predictions also remain exactly unchanged under every context truncation and distant shuffle tested here. These expected properties validate the scoring procedure and explain the baseline's role.
-
-The neural interventions ask a more controlled question: does preceding text help predict a fixed set of tokens? Transformers suffer much larger losses than LSTMs when those tokens lose most of their history. The effect persists with 128 preceding tokens retained; shuffling more distant text also hurts prediction while preserving input length and the local context (Figure~\ref{fig:context}). Together these results indicate that Transformers use information that classic LSTMs preserve less effectively under these training conditions. However, the interventions cover only late positions in complete windows. Their penalties cannot be subtracted from whole-test loss to calculate the fraction of the total architecture gap caused by distant context.
-
-The nearly constant 128-token truncation penalty across Transformer sizes is especially informative. Larger Transformers predict and repeat text better, but their average benefit from the most distant history does not increase steadily. Some improvement may instead reflect better use of nearby or intermediate context, stronger learned representations, or optimization. These experiments do not separate those explanations and cannot establish that distant context is the dominant cause of lower perplexity.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.93\linewidth]{figures/context_intervention.pdf}
-\caption{Increase in prediction loss after shortening or shuffling context, relative to intact history. Each condition predicts the same 69,376 target tokens. The left panel averages three training repetitions; the right adds sample-standard-deviation error bars. Positive penalties indicate useful information in the removed or disrupted history. The 5-gram baseline has zero penalty throughout.}
-\label{fig:context}
-\end{figure}
-
-\subsection{Copying is stronger than a generic second-span effect}
-
-Repeating natural text favors Transformers by more than one nat per token at the main sequence length of 100. This far exceeds the 5-gram baseline's boundary effect. LSTM gains decline as sequences lengthen, consistent with difficulty preserving detailed token information throughout a long passage. Random-token repetition provides a complementary test: it reduces the usefulness of ordinary linguistic patterns and rewards recognizing the relation between first and second occurrences. Success on this task indicates sequence reuse rather than grammatical knowledge.
-
-The contrast persists for 200-token natural-text sequences: repetition gain is 1.379 nats for the large Transformer versus 0.041 for the large LSTM. For 100-token random sequences, gains are 3.40, 6.18, and 6.62 for small, medium, and large Transformers, compared with 0.17, 0.25, and 0.18 for the corresponding LSTMs. These task-specific differences support a separation between repetition ability and grammatical judgments.
-
-The independent-sequence control sometimes yields negative gain: on those samples, the second, unrelated passage has higher loss than the first. That observation does not isolate whether preceding text interferes with prediction, since the target passages also differ. Subtracting this control defines a separate measure and does not replace the primary gain. Excluding the first four positions removes transitions a 5-gram can exploit; its remaining gain is exactly zero. These checks support repetition-sensitive behavior while leaving the cross-architecture sample mismatch unresolved.
-
-\subsection{Grammar scores do not follow the perplexity ranking}
-
-Neural-model BLiMP accuracies cluster around 60--64\%, despite much larger differences in perplexity. This separation is weaker than a demonstration of grammar equivalence: a model may predict ordinary text better while judging particular grammatical contrasts less accurately. For medium models, LSTM subject--verb agreement accuracy is 68.63\% versus Transformer accuracy of 61.66\%, while licensing of negative-polarity expressions such as \emph{ever} is 37.17\% versus 44.29\%. For large models, Transformer determiner--noun agreement reaches 82.62\% versus 77.98\% for LSTM. These descriptive breakdowns show that a small overall difference can conceal opposing grammatical strengths.
-
-A shared tokenizer does not eliminate differences between training and evaluation text. A question-mark token absent from WikiText training appears in eight BLiMP contrasts, sometimes only in the grammatical sentence. KenLM assigns unseen symbols its unknown-word probability; neural models can output every vocabulary token but have not learned this token from positive training targets. Excluding affected contrasts, matching sentence token counts, and averaging scores per token therefore change what is measured and must remain separate analyses. On equal-length pairs, accuracies are 58.69, 60.49, and 63.46\% for small, medium, and large Transformers, versus 62.91, 63.79, and 62.94\% for LSTMs. With scores averaged per token, the respective values are 57.58, 58.85, and 61.19\% versus 60.88, 61.51, and 60.86\%. The large Transformer's advantage shrinks in both analyses, showing that its grammar result depends partly on the scoring choice.
-
-An error from the large Transformer trained with random seed 13 illustrates the problem. It assigns log probabilities $-100.90$ to ``Should the school ever collaborate?'' and $-64.36$ to ``The school should ever collaborate.'' It therefore favors the ungrammatical sentence, although the question licenses \emph{ever}. This example was selected as that model's most strongly preferred incorrect answer, not as a representative sample. Every LSTM run and the 5-gram make the same error: the large LSTM trained with seed 13 assigns $-84.28$ and $-70.21$, and the 5-gram assigns $-88.18$ and $-79.19$. Punctuation coverage and grammatical licensing both matter, so the scores do not isolate either cause.
-
-Equivalence uncertainty is driven by training variation as well as benchmark choice. Thousands of BLiMP pairs do not create additional independently trained models, and generated pairs within a paradigm need not be statistically independent. With three seeds, an unadjusted 90\% paired-$t$ interval has half-width $2.92s_d/\sqrt{3}$, where $s_d$ is the paired-difference standard deviation. Observed values of 1.29--1.77 percentage points imply half-widths of 2.18--2.99 points, exceeding the equivalence margin even before nonzero means or multiplicity adjustment. This is a retrospective precision check, not a prospective power calculation.
-
-\subsection{Depth and optimization constrain the architectural conclusion}
-
-The four-layer medium LSTM does not close the gap. Its two completed runs yield mean test perplexity 54.89, worse than 44.57 for the two-layer medium LSTM; the third run fails early when gradient values become nonfinite. A separate lower-learning-rate experiment completes all three repetitions but gives perplexity 55.04. The available deeper models therefore do not recover the two-layer model's performance. However, holding parameter count fixed requires narrower hidden states, and the deeper model inherits settings chosen for the small two-layer model. This control does not establish that greater recurrent depth is always harmful or that independently optimized deeper models would fail.
-
-A further control would compare models with equally good validation perplexity, separating context behavior from overall prediction quality. The retained weights selected by validation and saved at training end provide no same-size cross-architecture pair within the prespecified 1\% tolerance. Intermediate validation measurements do not recover the corresponding model weights, so that comparison cannot be reconstructed from training curves alone. The results at equal token exposure remain informative, but do not isolate context use at equal overall predictive quality.
-
-\section{Limitations and Responsible Use}
-
-Three independent training repetitions limit conclusions about equivalence and scaling. Resampling test examples cannot replace additional model training, and the failed depth-control run reduces evidence for that control. Separate batch-size and learning-rate experiments answer different questions and are not pooled with the main repetitions.
-
-Matched parameters and tokens do not imply identical optimization or computation. Settings are selected at the smallest size using one tuning seed, and embedding initialization differs between families. The selected LSTM learning rate is the largest searched, leaving open whether a broader search would improve it. Experiments also ran on different machines. Shared preprocessing, tokenization, and population counts agree, but the available LSTM records do not permit independent verification of every historical data file. That verification limit does not demonstrate that the underlying data differ.
-
-Early-to-late context gain combines startup effects, token difficulty, and useful history. Predicting fixed targets after context changes reduces that ambiguity but still alters token positions or distant lexical structure. The 512-token ceiling excludes document-scale memory, and different repetition samples further limit causal attribution. Results concern small Transformers and classic LSTMs whose memory restarts for each text segment, evaluated on English Wikipedia and BLiMP; they do not characterize modern recurrent variants or general human grammatical competence.
-
-The retained train/test duplicate and Wikipedia's editorial biases limit generalization. BLiMP covers selected generated contrasts and includes length/rare-token artifacts. The models are research artifacts, not authoritative grammar judges or factual information sources. No new human-subject data were collected. Releases should preserve attribution, source terms, and documented model limitations.
-
-\section{Conclusion}
-
-Under closely matched parameters and a common training-token budget, Transformers predict WikiText more accurately and show stronger contextual prediction than classic LSTMs. Interventions on identical targets support this interpretation beyond position curves, and the perplexity ranking survives evaluation at final, exposure-matched checkpoints. Repetition gains provide additional descriptive evidence. The study does not establish that distant context explains most of the perplexity gap or that its benefit grows reliably with size.
-
-The grammar comparison requires a different conclusion. Its gap changes direction with size, and similar overall accuracies do not establish equivalence within two percentage points. The evidence therefore supports stronger context use while leaving grammar equivalence and increasing advantage with scale unresolved. The most useful next steps are to evaluate both architectures on identical repeated sequences, train more independent models to improve equivalence-test precision, and retain intermediate model weights for comparisons at matched validation perplexity.
-
-\section*{Team Contributions and Use of AI Tools}
-
-Cao Pham Minh Dang contributed approximately 50\% of the project, developing the shared tokenizer, implementing and training the Transformers, and evaluating their predictions. Hugo Centeno Sanz contributed approximately 50\%, implementing the LSTM and 5-gram models and conducting their experiments and evaluations. Both contributed to the architectural comparison and report. OpenAI Codex assisted report organization, drafting, and inspection of sources and experimental evidence. Reported measurements were checked against recorded training settings and result summaries. Experiments used university computing resources and public datasets.
-
-\section*{Reproducibility Statement}
-
-The accompanying implementation includes data preparation, tokenization, model definitions, training and evaluation procedures, and machine-readable result summaries. Dataset versions, training settings, random seeds, and model identities are recorded. Code and model weights are provided through the \href{https://github.com/dangpmcao/NLP-Project}{project repository} and \href{https://huggingface.co/centenohugo/context-not-grammar}{model-weight repository}. Figures and tables can be regenerated from the saved summaries on a CPU. Full reproduction requires the model weights and a compatible GPU environment; the training times above exclude validation and evaluation overhead. Per-item LSTM and 5-gram scores, including BLiMP pair scores and per-target losses, are retained with the evaluation outputs, so sentence-level comparisons can be reconstructed.
-
-\label{lastmainpage}
-\clearpage
-\bibliographystyle{plain}
-\bibliography{references}
-
-\clearpage
-\appendix
-\section{Additional Results}
-
-The tables below report every main training repetition, the exact parameter counts, and statistical comparisons. Each neural model is selected using validation loss. Random seed is listed separately from model size so that the three independent repetitions remain identifiable. Preliminary runs and additional batch-size or learning-rate experiments are not treated as extra repetitions of the main experiment.
-
-\begin{table}[ht]
-\centering
-\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lllrrrrrr}
-\toprule
-Model & Size & Seed & \shortstack{Test\\perplexity} & \shortstack{Grammar\\accuracy (\%)} & \shortstack{Context\\gain} & \shortstack{Repetition\\gain} & \shortstack{128-token\\penalty} & \shortstack{Shuffle\\penalty} \\
-\midrule
-Transformer & Small & 13 & 41.52 & 59.40 & 0.612 & 1.058 & 0.084 & 0.090 \\
-Transformer & Small & 37 & 40.00 & 60.08 & 0.645 & 1.446 & 0.098 & 0.107 \\
-Transformer & Small & 73 & 39.40 & 59.27 & 0.661 & 1.389 & 0.099 & 0.115 \\
-LSTM & Small & 13 & 56.68 & 61.74 & 0.407 & 0.071 & 0.014 & 0.012 \\
-LSTM & Small & 37 & 56.31 & 64.64 & 0.394 & 0.067 & 0.013 & 0.017 \\
-LSTM & Small & 73 & 56.75 & 60.32 & 0.400 & 0.065 & 0.013 & 0.013 \\
-\midrule
-Transformer & Medium & 13 & 30.86 & 60.89 & 0.702 & 1.539 & 0.096 & 0.124 \\
-Transformer & Medium & 37 & 30.79 & 62.18 & 0.690 & 1.582 & 0.099 & 0.124 \\
-Transformer & Medium & 73 & 30.61 & 61.41 & 0.683 & 1.539 & 0.100 & 0.126 \\
-LSTM & Medium & 13 & 44.16 & 62.36 & 0.453 & 0.095 & 0.019 & 0.022 \\
-LSTM & Medium & 37 & 44.42 & 62.02 & 0.432 & 0.097 & 0.018 & 0.016 \\
-LSTM & Medium & 73 & 45.12 & 64.54 & 0.438 & 0.096 & 0.018 & 0.025 \\
-\midrule
-Transformer & Large & 13 & 24.74 & 64.65 & 0.720 & 1.660 & 0.096 & 0.108 \\
-Transformer & Large & 37 & 24.86 & 64.19 & 0.715 & 1.628 & 0.098 & 0.109 \\
-Transformer & Large & 73 & 24.50 & 63.07 & 0.705 & 1.590 & 0.098 & 0.116 \\
-LSTM & Large & 13 & 45.32 & 61.59 & 0.421 & 0.065 & 0.015 & 0.014 \\
-LSTM & Large & 37 & 44.89 & 62.20 & 0.416 & 0.078 & 0.016 & 0.013 \\
-LSTM & Large & 73 & 37.42 & 62.58 & 0.472 & 0.128 & 0.023 & 0.034 \\
-\midrule
-\bottomrule
-\end{tabular}
-\caption{Results for every main training repetition, with weights selected by validation loss. Grammar accuracy uses BLiMP; repetition gain uses 100-token natural-text sequences. The final columns show loss increases when context is limited to 128 tokens or when more distant tokens are shuffled. All gains and penalties use nats per token.}
-\label{tab:seeds}
 \end{table}
 
 \begin{table}[ht]
@@ -299,16 +306,20 @@ LSTM, medium, four layers & 10,828,992 & 6,291,456 & 17,120,448 & 2/3 \\
 \toprule
 Measure & Model size & \shortstack{Transformer\\minus LSTM} & 95\% interval & Adjusted $p$ \\
 \midrule
-Context gain (nats) & Small & 0.239 & $[0.164,0.313]$ & 0.01299 \\
-Context gain (nats) & Medium & 0.251 & $[0.234,0.268]$ & 0.00073 \\
-Context gain (nats) & Large & 0.277 & $[0.183,0.371]$ & 0.01299 \\
+Context gain (nats) & Small & 0.239 & $[0.164,0.313]$ & 0.00779 \\
+Context gain (nats) & Medium & 0.251 & $[0.234,0.268]$ & 0.00061 \\
+Context gain (nats) & Large & 0.277 & $[0.183,0.371]$ & 0.00779 \\
+Repetition gain (nats) & Small & 1.240 & $[0.719,1.762]$ & 0.00779 \\
+Repetition gain (nats) & Medium & 1.464 & $[1.407,1.520]$ & 0.00024 \\
+Repetition gain (nats) & Large & 1.541 & $[1.383,1.700]$ & 0.00114 \\
 Grammar accuracy (points) & Small & -2.65 & $[-7.06,1.75]$ & 0.956 \\
 Grammar accuracy (points) & Medium & -1.48 & $[-5.56,2.60]$ & 0.956 \\
 Grammar accuracy (points) & Large & 1.85 & $[-1.37,5.06]$ & 0.956 \\
-Change in context-gain gap & Large minus small & 0.038 & $[-0.115,0.191]$ & 0.396 \\
+Change in context-gain gap & Large minus small & 0.038 & $[-0.115,0.191]$ & 0.198 \\
+Change in repetition gap & Large minus small & 0.301 & $[-0.341,0.943]$ & 0.181 \\
 \bottomrule
 \end{tabular}
-\caption{Differences paired by training seed. Context-gain tests ask whether the Transformer advantage is positive and retain all six planned context/repetition comparisons in Holm correction. Grammar $p$-values test equivalence within two percentage points, with correction across sizes; their decisions use the 90\% intervals in the main text, not the descriptive 95\% intervals shown here. Scaling retains both planned comparisons. Withheld repetition tests receive conservative values of 1 only for adjustment. Intervals are not adjusted for multiple comparisons.}
+\caption{Differences paired by training seed. Context-gain and repetition tests ask whether the Transformer advantage is positive, with Holm correction across all six planned comparisons; repetition uses the same 100-token natural-text sequences for every model. Grammar $p$-values test equivalence within two percentage points, with correction across sizes; their decisions use the 90\% intervals in the main text, not the descriptive 95\% intervals shown here. Scaling tests are corrected across both planned comparisons. Intervals are not adjusted for multiple comparisons.}
 \label{tab:inference}
 \end{table}
 
@@ -356,8 +367,48 @@ LSTM & Large & $42.75\pm4.21$ & $62.44\pm0.97$ & $0.439\pm0.038$ \\
 \label{tab:finalbudget}
 \end{table}
 
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+& \multicolumn{3}{c}{Small} & \multicolumn{3}{c}{Medium} & \multicolumn{3}{c}{Large} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Phenomenon group & T & R & T$-$R & T & R & T$-$R & T & R & T$-$R \\
+\midrule
+Anaphor agreement & 59.1 & 56.8 & $+2.3$ & 66.0 & 64.1 & $+1.9$ & 73.9 & 56.3 & $+17.6$ \\
+Argument structure & 66.4 & 67.1 & $-0.7$ & 67.0 & 67.7 & $-0.7$ & 70.0 & 67.3 & $+2.7$ \\
+Binding & 63.7 & 71.2 & $-7.5$ & 66.4 & 72.3 & $-6.0$ & 71.3 & 72.1 & $-0.8$ \\
+Control/raising & 62.0 & 63.3 & $-1.3$ & 63.8 & 64.4 & $-0.6$ & 66.9 & 64.5 & $+2.5$ \\
+Determiner--noun agreement & 73.8 & 76.2 & $-2.5$ & 78.6 & 79.2 & $-0.6$ & 82.6 & 78.0 & $+4.6$ \\
+Ellipsis & 68.4 & 67.8 & $+0.6$ & 69.7 & 65.8 & $+4.0$ & 60.1 & 64.8 & $-4.6$ \\
+Filler--gap dependency & 60.8 & 67.8 & $-7.0$ & 62.1 & 68.4 & $-6.3$ & 63.0 & 68.2 & $-5.2$ \\
+Irregular forms & 60.6 & 59.8 & $+0.8$ & 75.4 & 69.0 & $+6.4$ & 82.8 & 78.7 & $+4.2$ \\
+Island effects & 48.5 & 48.5 & $0.0$ & 47.5 & 50.8 & $-3.2$ & 49.6 & 50.9 & $-1.4$ \\
+NPI licensing & 43.4 & 43.8 & $-0.5$ & 44.3 & 37.2 & $+7.1$ & 42.2 & 32.6 & $+9.6$ \\
+Quantifiers & 49.3 & 50.9 & $-1.6$ & 47.0 & 48.1 & $-1.2$ & 51.0 & 48.7 & $+2.3$ \\
+Subject--verb agreement & 59.6 & 66.4 & $-6.8$ & 61.7 & 68.6 & $-7.0$ & 64.9 & 66.4 & $-1.4$ \\
+\bottomrule
+\end{tabular}
+\caption{BLiMP accuracy (\%) by phenomenon group, primary summed-log-probability scoring, mean over three seeds; T is the Transformer and R the LSTM. Group sizes differ, so overall accuracy is not the mean of these rows.}
+\label{tab:groups}
+\end{table}
+
+\subsection{Compute and equivalence precision}
+\label{sec:compute}
+
+Transformer runs use 24-GB RTX 3090 devices and average 0.51, 1.00, and 2.26 hours of parameter-update time for small, medium, and large models, totaling 11.29 GPU-hours across nine runs. Validation and saving weights add overhead. LSTM runs average 0.61, 0.55, and 1.67 hours on an RTX 4090 D; different hardware prevents an architectural speed comparison. Estimated Transformer matrix computation is $1.33\times10^{16}$, $3.06\times10^{16}$, and $8.75\times10^{16}$ floating-point operations per run. These estimates approximate backward computation as twice forward computation and exclude normalization, nonlinearities, and optimizer work.
+
+Generated BLiMP pairs within a paradigm need not be statistically independent, and equivalence precision depends on training variation. With three seeds, an unadjusted 90\% paired-$t$ interval has half-width $2.92s_d/\sqrt{3}$, where $s_d$ is the paired-difference standard deviation. Observed values of 1.29--1.77 percentage points imply half-widths of 2.18--2.99 points, exceeding the equivalence margin even before nonzero means or multiplicity adjustment. This is a retrospective precision check, not a prospective power calculation.
+
+\subsection{Matched-quality comparison}
+\label{sec:matched}
+
+A further control would compare models with equally good validation perplexity, separating context behavior from overall prediction quality. The retained weights selected by validation and saved at training end provide no same-size cross-architecture pair within the prespecified 1\% tolerance. Intermediate validation measurements do not recover the corresponding model weights, so that comparison cannot be reconstructed from training curves alone. The results at equal token exposure remain informative, but do not isolate context use at equal overall predictive quality.
+
 \paragraph{Available evidence and reproduction limits.}
-Saved summaries support aggregate comparisons, training settings, parameter counts, and checkpoint identities. Per-item LSTM and 5-gram scores, including BLiMP pair scores and per-target losses, are also retained, so cross-model sentence disagreements can be reconstructed. Inference nonetheless treats training runs as replication units; resampling evaluation items would estimate a different source of uncertainty.
+Saved summaries support aggregate comparisons, training settings, parameter counts, and checkpoint identities, and per-token repetition losses are released for every model. Inference nonetheless treats training runs as replication units; resampling evaluation items would estimate a different source of uncertainty.
 
 
 \end{document}
