@@ -143,7 +143,7 @@ def test_small_real_trainer_through_tuning_runner(study, monkeypatch):
     settings["snapshot_sha256"] = sha256_file(root / "protocol.lock.json")
     write_json(root / "study.json", settings)
     hashes = settings["code_sha256"]
-    monkeypatch.setattr(train, "sha256_file", lambda path: hashes.get(f"transformer/{Path(path).name}", "fixture"))
+    monkeypatch.setattr(train, "sha256_file", lambda path: hashes.get(f"transformer/model/{Path(path).name}", "fixture"))
     monkeypatch.setattr(TransformerConfig, "for_size", staticmethod(
         lambda size, dropout: TransformerConfig(vocab_size=16, max_positions=8,
                                                 layers=1, width=16, heads=4, dropout=dropout)))
