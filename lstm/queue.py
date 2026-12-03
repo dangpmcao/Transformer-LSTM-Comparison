@@ -1,6 +1,6 @@
 """Polite job queue for LSTM runs on a shared multi-GPU server.
 
-Runs the shared trainer (python -m transformer.train --architecture lstm) for a
+Runs the shared trainer (python -m transformer.model.train --architecture lstm) for a
 plan of jobs, using at most --max-gpus GPUs at once and only GPUs that look idle
 (low utilization AND little memory in use, sampled several times). Jobs wait in a
 queue; nothing is ever started on a GPU someone else is using. Finished runs
@@ -50,7 +50,7 @@ def plan(command: str, options: argparse.Namespace) -> list[Job]:
     jobs = []
     if command == "pilot":
         for size in options.sizes:
-            # Same pilot settings as the Transformer pilot (transformer/timing_pilot.py): 5M tokens, lr 3e-4.
+            # Same pilot settings as the Transformer pilot (transformer/model/timing_pilot.py): 5M tokens, lr 3e-4.
             run_dir = RUN_ROOT / f"pilot_mb{options.microbatch_windows}_{options.budget_tokens // 1_000_000}M" / size
             jobs.append(Job(f"pilot {size}", run_dir, [*common, *microbatch, "--mode", "exploratory", "--size", size,
                             "--budget-tokens", str(options.budget_tokens), "--learning-rate", "0.0003",
@@ -105,7 +105,7 @@ def launch(job: Job, gpu: int, options: argparse.Namespace) -> None:
     # The trainer refuses a non-empty new run folder, so the log lives next to it.
     job.run_dir.parent.mkdir(parents=True, exist_ok=True)
     resume = ["--resume"] if (job.run_dir / "latest.pt").is_file() else []
-    command = ["nice", "-n", "19", "ionice", "-c3", sys.executable, "-m", "transformer.train",
+    command = ["nice", "-n", "19", "ionice", "-c3", sys.executable, "-m", "transformer.model.train",
                *job.args, "--run-dir", str(job.run_dir), "--token-dir", str(options.token_dir), *resume]
     environment = {**os.environ, "CUDA_VISIBLE_DEVICES": str(gpu), "OMP_NUM_THREADS": "4"}
     log = log_path(job).open("a", encoding="utf-8")

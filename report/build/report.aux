@@ -1,83 +1,101 @@
 \relax 
 \providecommand\hyper@newdestlabel[2]{}
-\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
-\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
-\global\let\oldcontentsline\contentsline
-\gdef\contentsline#1#2#3#4{\oldcontentsline{#1}{#2}{#3}}
-\global\let\oldnewlabel\newlabel
-\gdef\newlabel#1#2{\newlabelxx{#1}#2}
-\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
-\AtEndDocument{\ifx\hyper@anchor\@undefined
-\let\contentsline\oldcontentsline
-\let\newlabel\oldnewlabel
-\fi}
-\fi}
-\global\let\hyper@last\relax 
-\gdef\HyperFirstAtBeginDocument#1{#1}
-\providecommand*\HyPL@Entry[1]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{vaswani2017attention}
+\citation{hochreiter1997lstm}
 \citation{vaswani2017attention}
 \citation{hochreiter1997lstm}
 \citation{kaplan2020scaling}
-\HyPL@Entry{0<</S/D>>}
-\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
 \citation{khandelwal2018context}
 \citation{olsson2022induction}
 \citation{patil2024fict}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
 \citation{merity2017pointer}
 \citation{warstadt2020blimp}
 \citation{ueda2024length}
 \citation{heafield2011kenlm}
 \citation{sennrich2016subword}
+\citation{paszke2019pytorch}
+\citation{hendrycks2016gelu}
 \@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{2}{section.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {3}Data and Task Formulation}{2}{section.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {4}Approach}{2}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Tasks, Data, and Models}{2}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Method or System Design}{2}{section.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Matched language models}{2}{subsection.4.1}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Architectural dimensions and total parameter counts. The final column compares LSTM and Transformer parameters excluding token embeddings, relative to the Transformer count. Shared input/output embeddings are counted once. The four-layer medium LSTM is a separate depth control.}}{3}{table.1}\protected@file@percent }
-\newlabel{tab:parameters}{{1}{3}{Architectural dimensions and total parameter counts. The final column compares LSTM and Transformer parameters excluding token embeddings, relative to the Transformer count. Shared input/output embeddings are counted once. The four-layer medium LSTM is a separate depth control}{table.1}{}}
-\newlabel{eq:loss}{{1}{3}{Matched language models}{equation.4.1}{}}
+\citation{chen1999smoothing}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Method overview. (a) An LSTM reaches earlier tokens only through a recurrent state passed from step to step, whereas a Transformer attends directly to every earlier position in the window; dimensions are those of the trained models. (b) The context intervention predicts the same target from full, shortened, or distantly shuffled history. Only the history changes; shortened inputs also start their positions at zero.}}{3}{figure.1}\protected@file@percent }
+\newlabel{fig:method}{{1}{3}{Method overview. (a) An LSTM reaches earlier tokens only through a recurrent state passed from step to step, whereas a Transformer attends directly to every earlier position in the window; dimensions are those of the trained models. (b) The context intervention predicts the same target from full, shortened, or distantly shuffled history. Only the history changes; shortened inputs also start their positions at zero}{figure.1}{}}
+\newlabel{eq:loss}{{1}{3}{Matched language models}{equation.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Context, copying, and grammar}{3}{subsection.4.2}\protected@file@percent }
-\newlabel{eq:cg}{{2}{3}{Context, copying, and grammar}{equation.4.2}{}}
-\newlabel{eq:intervention}{{3}{3}{Context, copying, and grammar}{equation.4.3}{}}
+\newlabel{eq:cg}{{2}{3}{Context, copying, and grammar}{equation.2}{}}
+\newlabel{eq:intervention}{{3}{3}{Context, copying, and grammar}{equation.3}{}}
+\citation{loshchilov2019adamw}
+\citation{holm1979simple}
+\citation{schuirmann1987tost}
 \@writefile{toc}{\contentsline {section}{\numberline {5}Experimental Setup}{4}{section.5}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Validation-selected results. Perplexity and BLiMP accuracy show mean $\pm $ sample standard deviation across three training seeds; other columns show means, with individual runs in Table\nobreakspace  {}\ref  {tab:seeds}. Perplexities are averaged after exponentiating each run's loss. Repetition uses 100-token natural-text sequences, sampled differently across architectures. The 128-token penalty measures loss after removing more distant history. Gains and penalties are nats per target. The 5-gram is a single baseline.}}{5}{table.2}\protected@file@percent }
-\newlabel{tab:main}{{2}{5}{Validation-selected results. Perplexity and BLiMP accuracy show mean $\pm $ sample standard deviation across three training seeds; other columns show means, with individual runs in Table~\ref {tab:seeds}. Perplexities are averaged after exponentiating each run's loss. Repetition uses 100-token natural-text sequences, sampled differently across architectures. The 128-token penalty measures loss after removing more distant history. Gains and penalties are nats per target. The 5-gram is a single baseline}{table.2}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Results}{5}{section.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {7}Analysis}{5}{section.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Why controlling the predicted tokens changes the interpretation}{5}{subsection.7.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Prediction, context gain, and grammar accuracy across small, medium, and large models. Small dots represent independent training repetitions; error bars show sample standard deviations rather than confidence intervals. Grammar equivalence is tested on paired differences, not on the absolute accuracies plotted here.}}{6}{figure.1}\protected@file@percent }
-\newlabel{fig:architecture}{{1}{6}{Prediction, context gain, and grammar accuracy across small, medium, and large models. Small dots represent independent training repetitions; error bars show sample standard deviations rather than confidence intervals. Grammar equivalence is tested on paired differences, not on the absolute accuracies plotted here}{figure.1}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Increase in prediction loss after shortening or shuffling context, relative to intact history. Each condition predicts the same 69,376 target tokens. The left panel averages three training repetitions; the right adds sample-standard-deviation error bars. Positive penalties indicate useful information in the removed or disrupted history. The 5-gram baseline has zero penalty throughout.}}{6}{figure.2}\protected@file@percent }
-\newlabel{fig:context}{{2}{6}{Increase in prediction loss after shortening or shuffling context, relative to intact history. Each condition predicts the same 69,376 target tokens. The left panel averages three training repetitions; the right adds sample-standard-deviation error bars. Positive penalties indicate useful information in the removed or disrupted history. The 5-gram baseline has zero penalty throughout}{figure.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Results}{4}{section.6}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Validation-selected results. Perplexity and BLiMP accuracy show mean $\pm $ sample standard deviation across three training seeds; other columns show means, with individual runs in Table~\ref {tab:seeds}. Perplexities are averaged after exponentiating each run's loss. Repetition uses the same 1,000 natural-text sequences of 100 tokens for every model. The 128-token penalty measures loss after removing more distant history. Gains and penalties are nats per target. The 5-gram is a single baseline.}}{5}{table.1}\protected@file@percent }
+\newlabel{tab:main}{{1}{5}{Validation-selected results. Perplexity and BLiMP accuracy show mean $\pm $ sample standard deviation across three training seeds; other columns show means, with individual runs in Table~\ref {tab:seeds}. Perplexities are averaged after exponentiating each run's loss. Repetition uses the same 1,000 natural-text sequences of 100 tokens for every model. The 128-token penalty measures loss after removing more distant history. Gains and penalties are nats per target. The 5-gram is a single baseline}{table.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Prediction, context gain, and grammar accuracy across small, medium, and large models. Small dots represent independent training repetitions; error bars show sample standard deviations rather than confidence intervals. Grammar equivalence is tested on paired differences, not on the absolute accuracies plotted here.}}{5}{figure.2}\protected@file@percent }
+\newlabel{fig:architecture}{{2}{5}{Prediction, context gain, and grammar accuracy across small, medium, and large models. Small dots represent independent training repetitions; error bars show sample standard deviations rather than confidence intervals. Grammar equivalence is tested on paired differences, not on the absolute accuracies plotted here}{figure.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Increase in prediction loss after shortening or shuffling context, relative to intact history. Each condition predicts the same 69,376 target tokens. The left panel averages three training repetitions; the right adds sample-standard-deviation error bars. Positive penalties indicate useful information in the removed or disrupted history. The 5-gram baseline has zero penalty throughout.}}{6}{figure.3}\protected@file@percent }
+\newlabel{fig:context}{{3}{6}{Increase in prediction loss after shortening or shuffling context, relative to intact history. Each condition predicts the same 69,376 target tokens. The left panel averages three training repetitions; the right adds sample-standard-deviation error bars. Positive penalties indicate useful information in the removed or disrupted history. The 5-gram baseline has zero penalty throughout}{figure.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Analysis and Failure Cases}{6}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Why holding the predicted tokens fixed matters}{6}{subsection.7.1}\protected@file@percent }
+\newlabel{sec:gap}{{7.1}{6}{Why holding the predicted tokens fixed matters}{subsection.7.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Copying is stronger than a generic second-span effect}{6}{subsection.7.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Grammar scores do not follow the perplexity ranking}{7}{subsection.7.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {7.4}Depth and optimization constrain the architectural conclusion}{7}{subsection.7.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {8}Limitations and Responsible Use}{8}{section.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}Limitations and Responsible Use}{7}{section.8}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {9}Conclusion}{8}{section.9}\protected@file@percent }
-\newlabel{lastmainpage}{{9}{8}{Reproducibility Statement}{section*.2}{}}
+\newlabel{lastmainpage}{{9}{8}{Reproducibility and Resource Statement}{section*.2}{}}
 \bibstyle{plain}
 \bibdata{references}
-\bibcite{heafield2011kenlm}{1}
-\bibcite{hochreiter1997lstm}{2}
-\bibcite{kaplan2020scaling}{3}
-\bibcite{khandelwal2018context}{4}
-\bibcite{merity2017pointer}{5}
-\bibcite{olsson2022induction}{6}
-\bibcite{patil2024fict}{7}
-\bibcite{sennrich2016subword}{8}
-\bibcite{ueda2024length}{9}
-\bibcite{vaswani2017attention}{10}
-\bibcite{warstadt2020blimp}{11}
-\@writefile{toc}{\contentsline {section}{\numberline {A}Additional Results}{10}{appendix.A}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Results for every main training repetition, with weights selected by validation loss. Grammar accuracy uses BLiMP; repetition gain uses 100-token natural-text sequences. The final columns show loss increases when context is limited to 128 tokens or when more distant tokens are shuffled. All gains and penalties use nats per token.}}{10}{table.3}\protected@file@percent }
-\newlabel{tab:seeds}{{3}{10}{Results for every main training repetition, with weights selected by validation loss. Grammar accuracy uses BLiMP; repetition gain uses 100-token natural-text sequences. The final columns show loss increases when context is limited to 128 tokens or when more distant tokens are shuffled. All gains and penalties use nats per token}{table.3}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Exact parameter counts. Parameters other than token embeddings include learned Transformer positions and the LSTM output adapter. Only two of the three four-layer LSTM runs complete at the main learning rate; the separate lower-rate experiment completes all three.}}{10}{table.4}\protected@file@percent }
-\newlabel{tab:exactcounts}{{4}{10}{Exact parameter counts. Parameters other than token embeddings include learned Transformer positions and the LSTM output adapter. Only two of the three four-layer LSTM runs complete at the main learning rate; the separate lower-rate experiment completes all three}{table.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.1}Additional context and checkpoint controls}{10}{subsection.A.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Available evidence and reproduction limits.}{10}{section*.4}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Differences paired by training seed. Context-gain tests ask whether the Transformer advantage is positive and retain all six planned context/repetition comparisons in Holm correction. Grammar $p$-values test equivalence within two percentage points, with correction across sizes; their decisions use the 90\% intervals in the main text, not the descriptive 95\% intervals shown here. Scaling retains both planned comparisons. Withheld repetition tests receive conservative values of 1 only for adjustment. Intervals are not adjusted for multiple comparisons.}}{11}{table.5}\protected@file@percent }
-\newlabel{tab:inference}{{5}{11}{Differences paired by training seed. Context-gain tests ask whether the Transformer advantage is positive and retain all six planned context/repetition comparisons in Holm correction. Grammar $p$-values test equivalence within two percentage points, with correction across sizes; their decisions use the 90\% intervals in the main text, not the descriptive 95\% intervals shown here. Scaling retains both planned comparisons. Withheld repetition tests receive conservative values of 1 only for adjustment. Intervals are not adjusted for multiple comparisons}{table.5}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Loss increases in nats per target, relative to intact history, on 69,376 identical targets. Neural values are mean $\pm $ sample standard deviation over three seeds. $G_k$ retains the nearest $k$ tokens; shuffling preserves the nearest 128 and permutes only earlier tokens. KenLM invariance holds per target, not merely in the aggregate.}}{11}{table.6}\protected@file@percent }
-\newlabel{tab:interventions}{{6}{11}{Loss increases in nats per target, relative to intact history, on 69,376 identical targets. Neural values are mean $\pm $ sample standard deviation over three seeds. $G_k$ retains the nearest $k$ tokens; shuffling preserves the nearest 128 and permutes only earlier tokens. KenLM invariance holds per target, not merely in the aggregate}{table.6}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Final-checkpoint sensitivity: mean $\pm $ sample standard deviation across the original three seeds. Context gain is in nats per target. These checkpoints match training exposure exactly, whereas validation selection can retain earlier weights. Main results and inference continue to use validation-selected models.}}{11}{table.7}\protected@file@percent }
-\newlabel{tab:finalbudget}{{7}{11}{Final-checkpoint sensitivity: mean $\pm $ sample standard deviation across the original three seeds. Context gain is in nats per target. These checkpoints match training exposure exactly, whereas validation selection can retain earlier weights. Main results and inference continue to use validation-selected models}{table.7}{}}
-\gdef \@abspage@last{11}
+\bibcite{chen1999smoothing}{1}
+\bibcite{heafield2011kenlm}{2}
+\bibcite{hendrycks2016gelu}{3}
+\bibcite{hochreiter1997lstm}{4}
+\bibcite{holm1979simple}{5}
+\bibcite{kaplan2020scaling}{6}
+\bibcite{khandelwal2018context}{7}
+\bibcite{loshchilov2019adamw}{8}
+\bibcite{merity2017pointer}{9}
+\bibcite{olsson2022induction}{10}
+\bibcite{paszke2019pytorch}{11}
+\bibcite{patil2024fict}{12}
+\bibcite{schuirmann1987tost}{13}
+\bibcite{sennrich2016subword}{14}
+\bibcite{ueda2024length}{15}
+\bibcite{vaswani2017attention}{16}
+\bibcite{warstadt2020blimp}{17}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Additional Results and Implementation Details}{11}{appendix.A}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.1}Implementation details}{11}{subsection.A.1}\protected@file@percent }
+\newlabel{sec:impl}{{A.1}{11}{Implementation details}{subsection.A.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Results for every main training repetition, with weights selected by validation loss. Grammar accuracy uses BLiMP; repetition gain uses the same 100-token natural-text sequences for every model. The final columns show loss increases when context is limited to 128 tokens or when more distant tokens are shuffled. All gains and penalties use nats per token.}}{11}{table.2}\protected@file@percent }
+\newlabel{tab:seeds}{{2}{11}{Results for every main training repetition, with weights selected by validation loss. Grammar accuracy uses BLiMP; repetition gain uses the same 100-token natural-text sequences for every model. The final columns show loss increases when context is limited to 128 tokens or when more distant tokens are shuffled. All gains and penalties use nats per token}{table.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Architectural dimensions and total parameter counts. The final column compares LSTM and Transformer parameters excluding token embeddings, relative to the Transformer count. Shared input/output embeddings are counted once. The four-layer medium LSTM is a separate depth control.}}{12}{table.3}\protected@file@percent }
+\newlabel{tab:parameters}{{3}{12}{Architectural dimensions and total parameter counts. The final column compares LSTM and Transformer parameters excluding token embeddings, relative to the Transformer count. Shared input/output embeddings are counted once. The four-layer medium LSTM is a separate depth control}{table.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Exact parameter counts. Parameters other than token embeddings include learned Transformer positions and the LSTM output adapter. Only two of the three four-layer LSTM runs complete at the main learning rate; the separate lower-rate experiment completes all three.}}{12}{table.4}\protected@file@percent }
+\newlabel{tab:exactcounts}{{4}{12}{Exact parameter counts. Parameters other than token embeddings include learned Transformer positions and the LSTM output adapter. Only two of the three four-layer LSTM runs complete at the main learning rate; the separate lower-rate experiment completes all three}{table.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.2}Additional context and checkpoint controls}{12}{subsection.A.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Provenance of the follow-up analyses.}{12}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.3}Compute and equivalence precision}{12}{subsection.A.3}\protected@file@percent }
+\newlabel{sec:compute}{{A.3}{12}{Compute and equivalence precision}{subsection.A.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Differences paired by training seed. Context-gain and repetition tests ask whether the Transformer advantage is positive, with Holm correction across all six planned comparisons; repetition uses the same 100-token natural-text sequences for every model. Grammar $p$-values test equivalence within two percentage points, with correction across sizes; their decisions use the 90\% intervals in the main text, not the descriptive 95\% intervals shown here. Scaling tests are corrected across both planned comparisons. Intervals are not adjusted for multiple comparisons.}}{13}{table.5}\protected@file@percent }
+\newlabel{tab:inference}{{5}{13}{Differences paired by training seed. Context-gain and repetition tests ask whether the Transformer advantage is positive, with Holm correction across all six planned comparisons; repetition uses the same 100-token natural-text sequences for every model. Grammar $p$-values test equivalence within two percentage points, with correction across sizes; their decisions use the 90\% intervals in the main text, not the descriptive 95\% intervals shown here. Scaling tests are corrected across both planned comparisons. Intervals are not adjusted for multiple comparisons}{table.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Loss increases in nats per target, relative to intact history, on 69,376 identical targets. Neural values are mean $\pm $ sample standard deviation over three seeds. $G_k$ retains the nearest $k$ tokens; shuffling preserves the nearest 128 and permutes only earlier tokens. KenLM invariance holds per target, not merely in the aggregate.}}{13}{table.6}\protected@file@percent }
+\newlabel{tab:interventions}{{6}{13}{Loss increases in nats per target, relative to intact history, on 69,376 identical targets. Neural values are mean $\pm $ sample standard deviation over three seeds. $G_k$ retains the nearest $k$ tokens; shuffling preserves the nearest 128 and permutes only earlier tokens. KenLM invariance holds per target, not merely in the aggregate}{table.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.4}Matched-quality comparison}{13}{subsection.A.4}\protected@file@percent }
+\newlabel{sec:matched}{{A.4}{13}{Matched-quality comparison}{subsection.A.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{Available evidence and reproduction limits.}{13}{section*.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Architecture gap on identical targets: LSTM minus Transformer loss (nats per target) on the 69,376 targets of Table~\ref {tab:interventions}, paired by seed; mean $\pm $ sample standard deviation over three seed pairs. Full-history losses are 3.588, 3.320, and 3.101 for Transformers and 3.985, 3.746, and 3.701 for LSTMs. Each column equals the full-history gap minus the difference between the two families' penalties.}}{14}{table.7}\protected@file@percent }
+\newlabel{tab:samegap}{{7}{14}{Architecture gap on identical targets: LSTM minus Transformer loss (nats per target) on the 69,376 targets of Table~\ref {tab:interventions}, paired by seed; mean $\pm $ sample standard deviation over three seed pairs. Full-history losses are 3.588, 3.320, and 3.101 for Transformers and 3.985, 3.746, and 3.701 for LSTMs. Each column equals the full-history gap minus the difference between the two families' penalties}{table.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces BLiMP accuracy gap, Transformer minus LSTM (percentage points), with seed-paired 90\% intervals, under the primary summed score. The `?' contrasts are the eight paradigms containing the question-mark token absent from training (seven island paradigms and one negative-polarity paradigm). Only the first column is a planned test; the others are exploratory controls.}}{14}{table.8}\protected@file@percent }
+\newlabel{tab:blimpviews}{{8}{14}{BLiMP accuracy gap, Transformer minus LSTM (percentage points), with seed-paired 90\% intervals, under the primary summed score. The `?' contrasts are the eight paradigms containing the question-mark token absent from training (seven island paradigms and one negative-polarity paradigm). Only the first column is a planned test; the others are exploratory controls}{table.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces BLiMP gap by phenomenon group, Transformer minus LSTM (percentage points, mean over three seed pairs), on all pairs and on pairs with equal token counts. ``Equal pairs'' counts such pairs per group; groups with fewer of them have noisier ``Equal'' values. Excluding the eight `?' contrasts changes NPI licensing by at most 1.6 points; island effects keep only one paradigm without them.}}{14}{table.9}\protected@file@percent }
+\newlabel{tab:groupslen}{{9}{14}{BLiMP gap by phenomenon group, Transformer minus LSTM (percentage points, mean over three seed pairs), on all pairs and on pairs with equal token counts. ``Equal pairs'' counts such pairs per group; groups with fewer of them have noisier ``Equal'' values. Excluding the eight `?' contrasts changes NPI licensing by at most 1.6 points; island effects keep only one paradigm without them}{table.9}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Final-checkpoint sensitivity: mean $\pm $ sample standard deviation across the original three seeds. Context gain is in nats per target. These checkpoints match training exposure exactly, whereas validation selection can retain earlier weights. Main results and inference continue to use validation-selected models.}}{14}{table.10}\protected@file@percent }
+\newlabel{tab:finalbudget}{{10}{14}{Final-checkpoint sensitivity: mean $\pm $ sample standard deviation across the original three seeds. Context gain is in nats per target. These checkpoints match training exposure exactly, whereas validation selection can retain earlier weights. Main results and inference continue to use validation-selected models}{table.10}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces BLiMP accuracy (\%) by phenomenon group, primary summed-log-probability scoring, mean over three seeds; T is the Transformer and R the LSTM. Group sizes differ, so overall accuracy is not the mean of these rows.}}{15}{table.11}\protected@file@percent }
+\newlabel{tab:groups}{{11}{15}{BLiMP accuracy (\%) by phenomenon group, primary summed-log-probability scoring, mean over three seeds; T is the Transformer and R the LSTM. Group sizes differ, so overall accuracy is not the mean of these rows}{table.11}{}}
+\gdef \@abspage@last{15}

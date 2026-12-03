@@ -3,7 +3,15 @@
 All new code, configuration, manifests, temporary files, Slurm logs and results
 live under `transformer/`. The shared data, tokenizer, proposal and comparison
 modules are read-only inputs. Existing training code, checkpoints and locks are
-not changed. Commands run from `/mnt/disk1/backup_user/dang.cpm/NLP/NLP-Project`.
+not changed. Commands run from the repository root.
+
+**Status (2026-12-03): all 42 checkpoint tasks are scored.** Results are summarized
+in the [Transformer guide](../README.md#all-results). Copy was later re-scored on the shared LSTM/5-gram
+manifest; see [Copy on the shared manifest](#copy-on-the-shared-manifest).
+
+Every `*.py` file in this folder is part of the frozen code hash (`common.code_records`).
+Adding, editing or removing one makes `verify` reject the existing `proposal_21`
+outputs ("Evaluation code changed"), so put new tools in a subfolder such as `shared_copy/`.
 
 ## Frozen matrix
 
@@ -60,10 +68,9 @@ training seeds only. The `mb64` reruns are never pooled with `mb16` as six seeds
 ## Prepare and launch
 
 ```bash
-cd /mnt/disk1/backup_user/dang.cpm/NLP/NLP-Project
 export PYTHONDONTWRITEBYTECODE=1
 .venv/bin/python -m transformer.evaluation prepare
-bash transformer/evaluate.sh
+bash transformer/evaluation/evaluate.sh
 ```
 
 Preparation verifies all 21 completed runs, input/code/runtime identities and
@@ -84,7 +91,7 @@ model/data parallel training. A job may wait for the scheduler to allocate GPUs.
 To prepare a different output directory without changing any source artifact:
 
 ```bash
-bash transformer/evaluate.sh "$PWD/transformer/evaluation/runs/proposal_21_repeat01"
+bash transformer/evaluation/evaluate.sh "$PWD/transformer/evaluation/runs/proposal_21_repeat01"
 ```
 
 ## Smoke checks and progress
@@ -94,7 +101,7 @@ bash transformer/evaluate.sh "$PWD/transformer/evaluation/runs/proposal_21_repea
 mkdir -p transformer/evaluation/slurm
 # Two small jobs: S and L, both at the configured inference batch 16.
 env -u CUDA_VISIBLE_DEVICES -u GPU_DEVICE_ORDINAL \
-  sbatch --array=0,12%2 transformer/evaluate.sbatch \
+  sbatch --array=0,12%2 transformer/evaluation/evaluate.sbatch \
   "$PWD/transformer/evaluation/runs/proposal_21/manifest.json" --smoke
 squeue -u "$USER"
 .venv/bin/python -m transformer.evaluation collect
@@ -124,6 +131,15 @@ the checkpoint hash and original training identity/resources.
 figures and `comparison_contract.json`, all within the evaluation directory.
 A complete checkpoint task count means **Transformer scoring is complete**;
 it does not claim the full architecture comparison is complete.
+
+### Copy on the shared manifest
+
+The copy stage above sampled its own spans (`copy_*.npz`). The LSTM and 5-gram used the
+shared manifest of `comparison/copy_task.py`, so the copy gains in `proposal_21` are not
+paired with theirs. The `mb16` checkpoints were therefore re-scored on the shared
+manifest (PR #13, `shared_copy.py`). The verified summaries are stored in
+[`shared_copy/`](shared_copy/); use those for every
+Transformer-versus-LSTM copy comparison. The other `proposal_21` metrics are unchanged.
 
 ## LSTM, deep-LSTM and KenLM results
 

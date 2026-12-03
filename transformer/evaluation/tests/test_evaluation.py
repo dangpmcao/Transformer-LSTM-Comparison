@@ -3,6 +3,8 @@ from copy import deepcopy
 from pathlib import Path
 import json
 import math
+import shutil
+import uuid
 
 import numpy as np
 import pytest
@@ -112,7 +114,23 @@ def test_quality_matching_does_not_fabricate_missing_weights():
         inside(Path('/tmp/forbidden-evaluation-output'))
 
 
-def test_real_cpu_runner_all_metrics_resume_and_artifact_integrity(tmp_path, monkeypatch):
+@pytest.fixture
+def evaluation_tmp():
+    """A temporary directory inside transformer/evaluation/, where `inside` allows writes."""
+    parent = Path(__file__).resolve().parents[1] / '.test_tmp'
+    parent.mkdir(exist_ok=True)
+    path = parent / uuid.uuid4().hex
+    path.mkdir()
+    try:
+        yield path
+    finally:
+        if not path.resolve().is_relative_to(parent.resolve()):
+            raise RuntimeError('Unsafe test cleanup path')
+        shutil.rmtree(path)
+
+
+def test_real_cpu_runner_all_metrics_resume_and_artifact_integrity(evaluation_tmp, monkeypatch):
+    tmp_path = evaluation_tmp
     shared = tmp_path / 'shared'
     targets = np.tile(np.array([4, 5, 6, 7], dtype=np.int64), (1, 128))
     save_arrays(shared / 'test.npz', targets=targets, index=np.array([[0, 0, 512]]),

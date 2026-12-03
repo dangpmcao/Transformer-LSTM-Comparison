@@ -1,10 +1,22 @@
 \begin{thebibliography}{10}
 
+\bibitem{chen1999smoothing}
+Stanley~F. Chen and Joshua Goodman.
+\newblock An empirical study of smoothing techniques for language modeling.
+\newblock {\em Computer Speech \& Language}, 13(4):359--393, 1999.
+\newblock \url{https://doi.org/10.1006/csla.1999.0128}.
+
 \bibitem{heafield2011kenlm}
 Kenneth Heafield.
 \newblock {KenLM}: Faster and smaller language model queries.
-\newblock In {\em Proceedings of the Sixth Workshop on Statistical Machine
-  Translation}, pages 187--197, 2011.
+\newblock In {\em Proceedings of the Sixth Workshop on Statistical Machine Translation}, pages 187--197, 2011.
+\newblock \url{https://aclanthology.org/W11-2123/}.
+
+\bibitem{hendrycks2016gelu}
+Dan Hendrycks and Kevin Gimpel.
+\newblock Gaussian error linear units ({GELUs}).
+\newblock {\em arXiv preprint arXiv:1606.08415}, 2016.
+\newblock \url{https://doi.org/10.48550/arXiv.1606.08415}.
 
 \bibitem{hochreiter1997lstm}
 Sepp Hochreiter and J{\"u}rgen Schmidhuber.
@@ -12,11 +24,16 @@ Sepp Hochreiter and J{\"u}rgen Schmidhuber.
 \newblock {\em Neural Computation}, 9(8):1735--1780, 1997.
 \newblock \url{https://doi.org/10.1162/neco.1997.9.8.1735}.
 
+\bibitem{holm1979simple}
+Sture Holm.
+\newblock A simple sequentially rejective multiple test procedure.
+\newblock {\em Scandinavian Journal of Statistics}, 6(2):65--70, 1979.
+\newblock \url{https://www.jstor.org/stable/4615733}.
+
 \bibitem{kaplan2020scaling}
-Jared Kaplan, Sam McCandlish, Tom Henighan, Tom~B. Brown, Benjamin Chess, Rewon
-  Child, Scott Gray, Alec Radford, Jeffrey Wu, and Dario Amodei.
+Jared Kaplan, Sam McCandlish, Tom Henighan, Tom~B. Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec Radford, Jeffrey Wu, and Dario Amodei.
 \newblock Scaling laws for neural language models.
-\newblock \url{https://arxiv.org/abs/2001.08361}, 2020.
+\newblock {\em arXiv preprint arXiv:2001.08361}, 2020.
 \newblock \url{https://doi.org/10.48550/arXiv.2001.08361}.
 
 \bibitem{khandelwal2018context}
@@ -25,6 +42,12 @@ Urvashi Khandelwal, He~He, Peng Qi, and Dan Jurafsky.
 \newblock In {\em Proceedings of ACL}, pages 284--294, 2018.
 \newblock \url{https://doi.org/10.18653/v1/P18-1027}.
 
+\bibitem{loshchilov2019adamw}
+Ilya Loshchilov and Frank Hutter.
+\newblock Decoupled weight decay regularization.
+\newblock In {\em International Conference on Learning Representations}, 2019.
+\newblock \url{https://doi.org/10.48550/arXiv.1711.05101}.
+
 \bibitem{merity2017pointer}
 Stephen Merity, Caiming Xiong, James Bradbury, and Richard Socher.
 \newblock Pointer sentinel mixture models.
@@ -32,25 +55,28 @@ Stephen Merity, Caiming Xiong, James Bradbury, and Richard Socher.
 \newblock \url{https://doi.org/10.48550/arXiv.1609.07843}.
 
 \bibitem{olsson2022induction}
-Catherine Olsson, Nelson Elhage, Neel Nanda, Nicholas Joseph, Nova DasSarma,
-  Tom Henighan, Ben Mann, Amanda Askell, Yuntao Bai, Anna Chen, Tom Conerly,
-  Dawn Drain, Deep Ganguli, Zac Hatfield-Dodds, Danny Hernandez, Scott
-  Johnston, Andy Jones, Jackson Kernion, Liane Lovitt, Kamal Ndousse, Dario
-  Amodei, Tom Brown, Jack Clark, Jared Kaplan, Sam McCandlish, and Chris Olah.
+Catherine Olsson, Nelson Elhage, Neel Nanda, Nicholas Joseph, Nova DasSarma, Tom Henighan, Ben Mann, Amanda Askell, Yuntao Bai, Anna Chen, Tom Conerly, Dawn Drain, Deep Ganguli, Zac Hatfield-Dodds, Danny Hernandez, Scott Johnston, Andy Jones, Jackson Kernion, Liane Lovitt, Kamal Ndousse, Dario Amodei, Tom Brown, Jack Clark, Jared Kaplan, Sam McCandlish, and Chris Olah.
 \newblock In-context learning and induction heads.
-\newblock
-  \url{https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html},
-  2022.
-\newblock \url{https://doi.org/10.48550/arXiv.2209.11895}.
+\newblock \emph{Transformer Circuits Thread}, 2022.
+\newblock \url{https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html}.
+
+\bibitem{paszke2019pytorch}
+Adam Paszke, Sam Gross, Francisco Massa, Adam Lerer, James Bradbury, Gregory Chanan, Trevor Killeen, Zeming Lin, Natalia Gimelshein, Luca Antiga, Alban Desmaison, Andreas K{\"o}pf, Edward Yang, Zach DeVito, Martin Raison, Alykhan Tejani, Sasank Chilamkurthy, Benoit Steiner, Lu~Fang, Junjie Bai, and Soumith Chintala.
+\newblock {PyTorch}: An imperative style, high-performance deep learning library.
+\newblock In {\em Advances in Neural Information Processing Systems}, volume~32, pages 8024--8035, 2019.
+\newblock \url{https://doi.org/10.48550/arXiv.1912.01703}.
 
 \bibitem{patil2024fict}
-Abhinav Patil, Jaap Jumelet, Yu~Ying Chiu, Andy Lapastora, Peter Shen, Lexie
-  Wang, Clevis Willrich, and Shane Steinert-Threlkeld.
-\newblock Filtered corpus training ({FiCT}) shows that language models can
-  generalize from indirect evidence.
-\newblock {\em Transactions of the Association for Computational Linguistics},
-  12:1597--1615, 2024.
+Abhinav Patil, Jaap Jumelet, Yu~Ying Chiu, Andy Lapastora, Peter Shen, Lexie Wang, Clevis Willrich, and Shane Steinert-Threlkeld.
+\newblock Filtered corpus training ({FiCT}) shows that language models can generalize from indirect evidence.
+\newblock {\em Transactions of the Association for Computational Linguistics}, 12:1597--1615, 2024.
 \newblock \url{https://doi.org/10.1162/tacl_a_00720}.
+
+\bibitem{schuirmann1987tost}
+Donald~J. Schuirmann.
+\newblock A comparison of the two one-sided tests procedure and the power approach for assessing the equivalence of average bioavailability.
+\newblock {\em Journal of Pharmacokinetics and Biopharmaceutics}, 15(6):657--680, 1987.
+\newblock \url{https://doi.org/10.1007/BF01068419}.
 
 \bibitem{sennrich2016subword}
 Rico Sennrich, Barry Haddow, and Alexandra Birch.
@@ -62,21 +88,18 @@ Rico Sennrich, Barry Haddow, and Alexandra Birch.
 Naoya Ueda, Masato Mita, Teruaki Oka, and Mamoru Komachi.
 \newblock Token-length bias in minimal-pair paradigm datasets.
 \newblock In {\em Proceedings of LREC-COLING}, pages 16224--16236, 2024.
+\newblock \url{https://aclanthology.org/2024.lrec-main.1410/}.
 
 \bibitem{vaswani2017attention}
-Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones,
-  Aidan~N. Gomez, {\L}ukasz Kaiser, and Illia Polosukhin.
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan~N. Gomez, {\L}ukasz Kaiser, and Illia Polosukhin.
 \newblock Attention is all you need.
-\newblock In {\em Advances in Neural Information Processing Systems},
-  volume~30, 2017.
+\newblock In {\em Advances in Neural Information Processing Systems}, volume~30, 2017.
 \newblock \url{https://doi.org/10.48550/arXiv.1706.03762}.
 
 \bibitem{warstadt2020blimp}
-Alex Warstadt, Alicia Parrish, Haokun Liu, Anhad Mohananey, Wei Peng, Sheng-Fu
-  Wang, and Samuel~R. Bowman.
-\newblock {BLiMP}: The benchmark of linguistic minimal pairs for english.
-\newblock {\em Transactions of the Association for Computational Linguistics},
-  8:377--392, 2020.
+Alex Warstadt, Alicia Parrish, Haokun Liu, Anhad Mohananey, Wei Peng, Sheng-Fu Wang, and Samuel~R. Bowman.
+\newblock {BLiMP}: The benchmark of linguistic minimal pairs for {E}nglish.
+\newblock {\em Transactions of the Association for Computational Linguistics}, 8:377--392, 2020.
 \newblock \url{https://doi.org/10.1162/tacl_a_00321}.
 
 \end{thebibliography}

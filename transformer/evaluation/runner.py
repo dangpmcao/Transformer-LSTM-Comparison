@@ -114,8 +114,8 @@ def prepare(config_path: Path, output: Path) -> dict:
                         or identity['tokenizer_sha256'] != tokenizer_sha
                         or identity['token_manifest_sha256'] != token_sha
                         or identity['window_manifest_sha256'] != window_sha
-                        or identity['model_code_sha256'] != sha(ROOT / 'model.py')
-                        or identity['train_code_sha256'] != sha(ROOT / 'train.py')):
+                        or identity['model_code_sha256'] != sha(ROOT / 'model/model.py')
+                        or identity['train_code_sha256'] != sha(ROOT / 'model/train.py')):
                     raise ValueError(f'Incompatible or incomplete saved run: {d}')
                 config_model = TransformerConfig(**identity['model'])
                 config_model.validate()

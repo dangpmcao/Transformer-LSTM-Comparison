@@ -61,7 +61,7 @@ def verify_record(item: dict) -> None:
 
 def code_records() -> list[dict]:
     files = sorted((ROOT / 'evaluation').glob('*.py'))
-    files += [ROOT / 'evaluate.sbatch', ROOT / 'model.py', PROJECT / 'comparison/blimp_scorer.py',
+    files += [ROOT / 'evaluation/evaluate.sbatch', ROOT / 'model/model.py', PROJECT / 'comparison/blimp_scorer.py',
               PROJECT / 'dataset/windows.py', PROJECT / 'dataset/encode.py',
               PROJECT / 'tokenizer/core.py', PROJECT / 'dataset/prepare.py']
     return [record(p) for p in files]

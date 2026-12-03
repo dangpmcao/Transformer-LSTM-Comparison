@@ -10,9 +10,16 @@ __pycache__/
 *.pt
 /data/
 /comparison/protocol*.lock.json
-/transformer/.test_tmp/
+/transformer/model/.test_tmp/
 
 # Operating-system files
 .DS_Store
 desktop.ini
 /lstm/.test_tmp/
+
+# Empty fcntl guard files created by the Transformer launchers; *.lock.json snapshots are kept.
+/transformer/runs/**/*.lock
+
+# TA follow-up rescoring: large per-pair scores and a rebuilt test-token cache (regenerable)
+/report/support/ta_followup/test_windows.npz
+/report/support/ta_followup/transformer/*/pairs.jsonl
