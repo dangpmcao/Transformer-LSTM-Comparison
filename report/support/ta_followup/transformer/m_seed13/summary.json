@@ -1,0 +1,1236 @@
+{
+ "test": {
+  "test_nll": 3.429446633634688,
+  "test_targets": 291710,
+  "context_gain": 0.7020816972961056,
+  "same_target_full_nll": 3.322002085706387,
+  "same_target_targets": 69376
+ },
+ "blimp": {
+  "primary": {
+   "overall": {
+    "pairs": 67000,
+    "correct": 40795,
+    "accuracy": 0.6088805970149254
+   },
+   "groups": {
+    "anaphor_agreement": {
+     "pairs": 2000,
+     "correct": 1232,
+     "accuracy": 0.616
+    },
+    "argument_structure": {
+     "pairs": 9000,
+     "correct": 6114,
+     "accuracy": 0.6793333333333333
+    },
+    "binding": {
+     "pairs": 7000,
+     "correct": 4700,
+     "accuracy": 0.6714285714285714
+    },
+    "control_raising": {
+     "pairs": 5000,
+     "correct": 3161,
+     "accuracy": 0.6322
+    },
+    "determiner_noun_agreement": {
+     "pairs": 8000,
+     "correct": 6401,
+     "accuracy": 0.800125
+    },
+    "ellipsis": {
+     "pairs": 2000,
+     "correct": 1384,
+     "accuracy": 0.692
+    },
+    "filler_gap_dependency": {
+     "pairs": 7000,
+     "correct": 4350,
+     "accuracy": 0.6214285714285714
+    },
+    "irregular_forms": {
+     "pairs": 2000,
+     "correct": 1411,
+     "accuracy": 0.7055
+    },
+    "island_effects": {
+     "pairs": 8000,
+     "correct": 3812,
+     "accuracy": 0.4765
+    },
+    "npi_licensing": {
+     "pairs": 7000,
+     "correct": 2510,
+     "accuracy": 0.3585714285714286
+    },
+    "quantifiers": {
+     "pairs": 4000,
+     "correct": 2005,
+     "accuracy": 0.50125
+    },
+    "subject_verb_agreement": {
+     "pairs": 6000,
+     "correct": 3715,
+     "accuracy": 0.6191666666666666
+    }
+   },
+   "paradigms": {
+    "adjunct_island": {
+     "pairs": 1000,
+     "correct": 315,
+     "accuracy": 0.315
+    },
+    "anaphor_gender_agreement": {
+     "pairs": 1000,
+     "correct": 457,
+     "accuracy": 0.457
+    },
+    "anaphor_number_agreement": {
+     "pairs": 1000,
+     "correct": 775,
+     "accuracy": 0.775
+    },
+    "animate_subject_passive": {
+     "pairs": 1000,
+     "correct": 749,
+     "accuracy": 0.749
+    },
+    "animate_subject_trans": {
+     "pairs": 1000,
+     "correct": 750,
+     "accuracy": 0.75
+    },
+    "causative": {
+     "pairs": 1000,
+     "correct": 544,
+     "accuracy": 0.544
+    },
+    "complex_NP_island": {
+     "pairs": 1000,
+     "correct": 398,
+     "accuracy": 0.398
+    },
+    "coordinate_structure_constraint_complex_left_branch": {
+     "pairs": 1000,
+     "correct": 278,
+     "accuracy": 0.278
+    },
+    "coordinate_structure_constraint_object_extraction": {
+     "pairs": 1000,
+     "correct": 520,
+     "accuracy": 0.52
+    },
+    "determiner_noun_agreement_1": {
+     "pairs": 1000,
+     "correct": 910,
+     "accuracy": 0.91
+    },
+    "determiner_noun_agreement_2": {
+     "pairs": 1000,
+     "correct": 889,
+     "accuracy": 0.889
+    },
+    "determiner_noun_agreement_irregular_1": {
+     "pairs": 1000,
+     "correct": 738,
+     "accuracy": 0.738
+    },
+    "determiner_noun_agreement_irregular_2": {
+     "pairs": 1000,
+     "correct": 868,
+     "accuracy": 0.868
+    },
+    "determiner_noun_agreement_with_adj_2": {
+     "pairs": 1000,
+     "correct": 787,
+     "accuracy": 0.787
+    },
+    "determiner_noun_agreement_with_adj_irregular_1": {
+     "pairs": 1000,
+     "correct": 645,
+     "accuracy": 0.645
+    },
+    "determiner_noun_agreement_with_adj_irregular_2": {
+     "pairs": 1000,
+     "correct": 758,
+     "accuracy": 0.758
+    },
+    "determiner_noun_agreement_with_adjective_1": {
+     "pairs": 1000,
+     "correct": 806,
+     "accuracy": 0.806
+    },
+    "distractor_agreement_relational_noun": {
+     "pairs": 1000,
+     "correct": 511,
+     "accuracy": 0.511
+    },
+    "distractor_agreement_relative_clause": {
+     "pairs": 1000,
+     "correct": 345,
+     "accuracy": 0.345
+    },
+    "drop_argument": {
+     "pairs": 1000,
+     "correct": 704,
+     "accuracy": 0.704
+    },
+    "ellipsis_n_bar_1": {
+     "pairs": 1000,
+     "correct": 599,
+     "accuracy": 0.599
+    },
+    "ellipsis_n_bar_2": {
+     "pairs": 1000,
+     "correct": 785,
+     "accuracy": 0.785
+    },
+    "existential_there_object_raising": {
+     "pairs": 1000,
+     "correct": 720,
+     "accuracy": 0.72
+    },
+    "existential_there_quantifiers_1": {
+     "pairs": 1000,
+     "correct": 758,
+     "accuracy": 0.758
+    },
+    "existential_there_quantifiers_2": {
+     "pairs": 1000,
+     "correct": 316,
+     "accuracy": 0.316
+    },
+    "existential_there_subject_raising": {
+     "pairs": 1000,
+     "correct": 724,
+     "accuracy": 0.724
+    },
+    "expletive_it_object_raising": {
+     "pairs": 1000,
+     "correct": 663,
+     "accuracy": 0.663
+    },
+    "inchoative": {
+     "pairs": 1000,
+     "correct": 442,
+     "accuracy": 0.442
+    },
+    "intransitive": {
+     "pairs": 1000,
+     "correct": 565,
+     "accuracy": 0.565
+    },
+    "irregular_past_participle_adjectives": {
+     "pairs": 1000,
+     "correct": 563,
+     "accuracy": 0.563
+    },
+    "irregular_past_participle_verbs": {
+     "pairs": 1000,
+     "correct": 848,
+     "accuracy": 0.848
+    },
+    "irregular_plural_subject_verb_agreement_1": {
+     "pairs": 1000,
+     "correct": 638,
+     "accuracy": 0.638
+    },
+    "irregular_plural_subject_verb_agreement_2": {
+     "pairs": 1000,
+     "correct": 754,
+     "accuracy": 0.754
+    },
+    "left_branch_island_echo_question": {
+     "pairs": 1000,
+     "correct": 887,
+     "accuracy": 0.887
+    },
+    "left_branch_island_simple_question": {
+     "pairs": 1000,
+     "correct": 375,
+     "accuracy": 0.375
+    },
+    "matrix_question_npi_licensor_present": {
+     "pairs": 1000,
+     "correct": 6,
+     "accuracy": 0.006
+    },
+    "npi_present_1": {
+     "pairs": 1000,
+     "correct": 433,
+     "accuracy": 0.433
+    },
+    "npi_present_2": {
+     "pairs": 1000,
+     "correct": 497,
+     "accuracy": 0.497
+    },
+    "only_npi_licensor_present": {
+     "pairs": 1000,
+     "correct": 326,
+     "accuracy": 0.326
+    },
+    "only_npi_scope": {
+     "pairs": 1000,
+     "correct": 108,
+     "accuracy": 0.108
+    },
+    "passive_1": {
+     "pairs": 1000,
+     "correct": 793,
+     "accuracy": 0.793
+    },
+    "passive_2": {
+     "pairs": 1000,
+     "correct": 818,
+     "accuracy": 0.818
+    },
+    "principle_A_c_command": {
+     "pairs": 1000,
+     "correct": 558,
+     "accuracy": 0.558
+    },
+    "principle_A_case_1": {
+     "pairs": 1000,
+     "correct": 1000,
+     "accuracy": 1.0
+    },
+    "principle_A_case_2": {
+     "pairs": 1000,
+     "correct": 857,
+     "accuracy": 0.857
+    },
+    "principle_A_domain_1": {
+     "pairs": 1000,
+     "correct": 741,
+     "accuracy": 0.741
+    },
+    "principle_A_domain_2": {
+     "pairs": 1000,
+     "correct": 742,
+     "accuracy": 0.742
+    },
+    "principle_A_domain_3": {
+     "pairs": 1000,
+     "correct": 508,
+     "accuracy": 0.508
+    },
+    "principle_A_reconstruction": {
+     "pairs": 1000,
+     "correct": 294,
+     "accuracy": 0.294
+    },
+    "regular_plural_subject_verb_agreement_1": {
+     "pairs": 1000,
+     "correct": 778,
+     "accuracy": 0.778
+    },
+    "regular_plural_subject_verb_agreement_2": {
+     "pairs": 1000,
+     "correct": 689,
+     "accuracy": 0.689
+    },
+    "sentential_negation_npi_licensor_present": {
+     "pairs": 1000,
+     "correct": 1000,
+     "accuracy": 1.0
+    },
+    "sentential_negation_npi_scope": {
+     "pairs": 1000,
+     "correct": 140,
+     "accuracy": 0.14
+    },
+    "sentential_subject_island": {
+     "pairs": 1000,
+     "correct": 435,
+     "accuracy": 0.435
+    },
+    "superlative_quantifiers_1": {
+     "pairs": 1000,
+     "correct": 690,
+     "accuracy": 0.69
+    },
+    "superlative_quantifiers_2": {
+     "pairs": 1000,
+     "correct": 241,
+     "accuracy": 0.241
+    },
+    "tough_vs_raising_1": {
+     "pairs": 1000,
+     "correct": 277,
+     "accuracy": 0.277
+    },
+    "tough_vs_raising_2": {
+     "pairs": 1000,
+     "correct": 777,
+     "accuracy": 0.777
+    },
+    "transitive": {
+     "pairs": 1000,
+     "correct": 749,
+     "accuracy": 0.749
+    },
+    "wh_island": {
+     "pairs": 1000,
+     "correct": 604,
+     "accuracy": 0.604
+    },
+    "wh_questions_object_gap": {
+     "pairs": 1000,
+     "correct": 566,
+     "accuracy": 0.566
+    },
+    "wh_questions_subject_gap": {
+     "pairs": 1000,
+     "correct": 835,
+     "accuracy": 0.835
+    },
+    "wh_questions_subject_gap_long_distance": {
+     "pairs": 1000,
+     "correct": 858,
+     "accuracy": 0.858
+    },
+    "wh_vs_that_no_gap": {
+     "pairs": 1000,
+     "correct": 961,
+     "accuracy": 0.961
+    },
+    "wh_vs_that_no_gap_long_distance": {
+     "pairs": 1000,
+     "correct": 959,
+     "accuracy": 0.959
+    },
+    "wh_vs_that_with_gap": {
+     "pairs": 1000,
+     "correct": 112,
+     "accuracy": 0.112
+    },
+    "wh_vs_that_with_gap_long_distance": {
+     "pairs": 1000,
+     "correct": 59,
+     "accuracy": 0.059
+    }
+   }
+  },
+  "sensitivities": {
+   "equal_bpe_length_pairs": {
+    "overall": {
+     "pairs": 50019,
+     "correct": 30353,
+     "accuracy": 0.6068294048261661
+    },
+    "groups": {
+     "anaphor_agreement": {
+      "pairs": 2000,
+      "correct": 1232,
+      "accuracy": 0.616
+     },
+     "argument_structure": {
+      "pairs": 3278,
+      "correct": 2197,
+      "accuracy": 0.6702257474069555
+     },
+     "binding": {
+      "pairs": 5974,
+      "correct": 4086,
+      "accuracy": 0.6839638433210579
+     },
+     "control_raising": {
+      "pairs": 2347,
+      "correct": 1464,
+      "accuracy": 0.6237750319556881
+     },
+     "determiner_noun_agreement": {
+      "pairs": 6531,
+      "correct": 5240,
+      "accuracy": 0.8023273618128923
+     },
+     "ellipsis": {
+      "pairs": 1403,
+      "correct": 949,
+      "accuracy": 0.6764076977904491
+     },
+     "filler_gap_dependency": {
+      "pairs": 7000,
+      "correct": 4350,
+      "accuracy": 0.6214285714285714
+     },
+     "irregular_forms": {
+      "pairs": 1492,
+      "correct": 1073,
+      "accuracy": 0.7191689008042895
+     },
+     "island_effects": {
+      "pairs": 7428,
+      "correct": 3302,
+      "accuracy": 0.44453419493807217
+     },
+     "npi_licensing": {
+      "pairs": 4476,
+      "correct": 1779,
+      "accuracy": 0.39745308310991956
+     },
+     "quantifiers": {
+      "pairs": 3744,
+      "correct": 1887,
+      "accuracy": 0.5040064102564102
+     },
+     "subject_verb_agreement": {
+      "pairs": 4346,
+      "correct": 2794,
+      "accuracy": 0.6428900138057985
+     }
+    },
+    "paradigms": {
+     "adjunct_island": {
+      "pairs": 1000,
+      "correct": 315,
+      "accuracy": 0.315
+     },
+     "anaphor_gender_agreement": {
+      "pairs": 1000,
+      "correct": 457,
+      "accuracy": 0.457
+     },
+     "anaphor_number_agreement": {
+      "pairs": 1000,
+      "correct": 775,
+      "accuracy": 0.775
+     },
+     "animate_subject_passive": {
+      "pairs": 421,
+      "correct": 302,
+      "accuracy": 0.7173396674584323
+     },
+     "animate_subject_trans": {
+      "pairs": 350,
+      "correct": 244,
+      "accuracy": 0.6971428571428572
+     },
+     "causative": {
+      "pairs": 350,
+      "correct": 227,
+      "accuracy": 0.6485714285714286
+     },
+     "complex_NP_island": {
+      "pairs": 1000,
+      "correct": 398,
+      "accuracy": 0.398
+     },
+     "coordinate_structure_constraint_complex_left_branch": {
+      "pairs": 1000,
+      "correct": 278,
+      "accuracy": 0.278
+     },
+     "coordinate_structure_constraint_object_extraction": {
+      "pairs": 1000,
+      "correct": 520,
+      "accuracy": 0.52
+     },
+     "determiner_noun_agreement_1": {
+      "pairs": 710,
+      "correct": 644,
+      "accuracy": 0.9070422535211268
+     },
+     "determiner_noun_agreement_2": {
+      "pairs": 1000,
+      "correct": 889,
+      "accuracy": 0.889
+     },
+     "determiner_noun_agreement_irregular_1": {
+      "pairs": 453,
+      "correct": 326,
+      "accuracy": 0.7196467991169978
+     },
+     "determiner_noun_agreement_irregular_2": {
+      "pairs": 1000,
+      "correct": 868,
+      "accuracy": 0.868
+     },
+     "determiner_noun_agreement_with_adj_2": {
+      "pairs": 1000,
+      "correct": 787,
+      "accuracy": 0.787
+     },
+     "determiner_noun_agreement_with_adj_irregular_1": {
+      "pairs": 643,
+      "correct": 402,
+      "accuracy": 0.6251944012441679
+     },
+     "determiner_noun_agreement_with_adj_irregular_2": {
+      "pairs": 1000,
+      "correct": 758,
+      "accuracy": 0.758
+     },
+     "determiner_noun_agreement_with_adjective_1": {
+      "pairs": 725,
+      "correct": 566,
+      "accuracy": 0.7806896551724138
+     },
+     "distractor_agreement_relational_noun": {
+      "pairs": 784,
+      "correct": 402,
+      "accuracy": 0.5127551020408163
+     },
+     "distractor_agreement_relative_clause": {
+      "pairs": 754,
+      "correct": 256,
+      "accuracy": 0.3395225464190981
+     },
+     "drop_argument": {
+      "pairs": 334,
+      "correct": 211,
+      "accuracy": 0.6317365269461078
+     },
+     "ellipsis_n_bar_1": {
+      "pairs": 1000,
+      "correct": 599,
+      "accuracy": 0.599
+     },
+     "ellipsis_n_bar_2": {
+      "pairs": 403,
+      "correct": 350,
+      "accuracy": 0.8684863523573201
+     },
+     "existential_there_object_raising": {
+      "pairs": 475,
+      "correct": 315,
+      "accuracy": 0.6631578947368421
+     },
+     "existential_there_quantifiers_1": {
+      "pairs": 1000,
+      "correct": 758,
+      "accuracy": 0.758
+     },
+     "existential_there_quantifiers_2": {
+      "pairs": 1000,
+      "correct": 316,
+      "accuracy": 0.316
+     },
+     "existential_there_subject_raising": {
+      "pairs": 641,
+      "correct": 452,
+      "accuracy": 0.7051482059282371
+     },
+     "expletive_it_object_raising": {
+      "pairs": 228,
+      "correct": 167,
+      "accuracy": 0.7324561403508771
+     },
+     "inchoative": {
+      "pairs": 362,
+      "correct": 202,
+      "accuracy": 0.5580110497237569
+     },
+     "intransitive": {
+      "pairs": 439,
+      "correct": 239,
+      "accuracy": 0.5444191343963554
+     },
+     "irregular_past_participle_adjectives": {
+      "pairs": 808,
+      "correct": 458,
+      "accuracy": 0.5668316831683168
+     },
+     "irregular_past_participle_verbs": {
+      "pairs": 684,
+      "correct": 615,
+      "accuracy": 0.8991228070175439
+     },
+     "irregular_plural_subject_verb_agreement_1": {
+      "pairs": 650,
+      "correct": 438,
+      "accuracy": 0.6738461538461539
+     },
+     "irregular_plural_subject_verb_agreement_2": {
+      "pairs": 784,
+      "correct": 613,
+      "accuracy": 0.7818877551020408
+     },
+     "left_branch_island_echo_question": {
+      "pairs": 428,
+      "correct": 377,
+      "accuracy": 0.8808411214953271
+     },
+     "left_branch_island_simple_question": {
+      "pairs": 1000,
+      "correct": 375,
+      "accuracy": 0.375
+     },
+     "matrix_question_npi_licensor_present": {
+      "pairs": 551,
+      "correct": 2,
+      "accuracy": 0.003629764065335753
+     },
+     "npi_present_1": {
+      "pairs": 1000,
+      "correct": 433,
+      "accuracy": 0.433
+     },
+     "npi_present_2": {
+      "pairs": 1000,
+      "correct": 497,
+      "accuracy": 0.497
+     },
+     "only_npi_licensor_present": {
+      "pairs": 0,
+      "correct": 0,
+      "accuracy": null
+     },
+     "only_npi_scope": {
+      "pairs": 269,
+      "correct": 51,
+      "accuracy": 0.1895910780669145
+     },
+     "passive_1": {
+      "pairs": 337,
+      "correct": 250,
+      "accuracy": 0.7418397626112759
+     },
+     "passive_2": {
+      "pairs": 337,
+      "correct": 265,
+      "accuracy": 0.7863501483679525
+     },
+     "principle_A_c_command": {
+      "pairs": 1000,
+      "correct": 558,
+      "accuracy": 0.558
+     },
+     "principle_A_case_1": {
+      "pairs": 1000,
+      "correct": 1000,
+      "accuracy": 1.0
+     },
+     "principle_A_case_2": {
+      "pairs": 632,
+      "correct": 572,
+      "accuracy": 0.9050632911392406
+     },
+     "principle_A_domain_1": {
+      "pairs": 1000,
+      "correct": 741,
+      "accuracy": 0.741
+     },
+     "principle_A_domain_2": {
+      "pairs": 1000,
+      "correct": 742,
+      "accuracy": 0.742
+     },
+     "principle_A_domain_3": {
+      "pairs": 342,
+      "correct": 179,
+      "accuracy": 0.5233918128654971
+     },
+     "principle_A_reconstruction": {
+      "pairs": 1000,
+      "correct": 294,
+      "accuracy": 0.294
+     },
+     "regular_plural_subject_verb_agreement_1": {
+      "pairs": 682,
+      "correct": 585,
+      "accuracy": 0.8577712609970675
+     },
+     "regular_plural_subject_verb_agreement_2": {
+      "pairs": 692,
+      "correct": 500,
+      "accuracy": 0.7225433526011561
+     },
+     "sentential_negation_npi_licensor_present": {
+      "pairs": 656,
+      "correct": 656,
+      "accuracy": 1.0
+     },
+     "sentential_negation_npi_scope": {
+      "pairs": 1000,
+      "correct": 140,
+      "accuracy": 0.14
+     },
+     "sentential_subject_island": {
+      "pairs": 1000,
+      "correct": 435,
+      "accuracy": 0.435
+     },
+     "superlative_quantifiers_1": {
+      "pairs": 1000,
+      "correct": 690,
+      "accuracy": 0.69
+     },
+     "superlative_quantifiers_2": {
+      "pairs": 744,
+      "correct": 123,
+      "accuracy": 0.16532258064516128
+     },
+     "tough_vs_raising_1": {
+      "pairs": 525,
+      "correct": 214,
+      "accuracy": 0.4076190476190476
+     },
+     "tough_vs_raising_2": {
+      "pairs": 478,
+      "correct": 316,
+      "accuracy": 0.6610878661087866
+     },
+     "transitive": {
+      "pairs": 348,
+      "correct": 257,
+      "accuracy": 0.7385057471264368
+     },
+     "wh_island": {
+      "pairs": 1000,
+      "correct": 604,
+      "accuracy": 0.604
+     },
+     "wh_questions_object_gap": {
+      "pairs": 1000,
+      "correct": 566,
+      "accuracy": 0.566
+     },
+     "wh_questions_subject_gap": {
+      "pairs": 1000,
+      "correct": 835,
+      "accuracy": 0.835
+     },
+     "wh_questions_subject_gap_long_distance": {
+      "pairs": 1000,
+      "correct": 858,
+      "accuracy": 0.858
+     },
+     "wh_vs_that_no_gap": {
+      "pairs": 1000,
+      "correct": 961,
+      "accuracy": 0.961
+     },
+     "wh_vs_that_no_gap_long_distance": {
+      "pairs": 1000,
+      "correct": 959,
+      "accuracy": 0.959
+     },
+     "wh_vs_that_with_gap": {
+      "pairs": 1000,
+      "correct": 112,
+      "accuracy": 0.112
+     },
+     "wh_vs_that_with_gap_long_distance": {
+      "pairs": 1000,
+      "correct": 59,
+      "accuracy": 0.059
+     }
+    }
+   },
+   "length_normalized_log_probability": {
+    "overall": {
+     "pairs": 67000,
+     "correct": 39391,
+     "accuracy": 0.5879253731343284
+    },
+    "groups": {
+     "anaphor_agreement": {
+      "pairs": 2000,
+      "correct": 1232,
+      "accuracy": 0.616
+     },
+     "argument_structure": {
+      "pairs": 9000,
+      "correct": 4825,
+      "accuracy": 0.5361111111111111
+     },
+     "binding": {
+      "pairs": 7000,
+      "correct": 4663,
+      "accuracy": 0.6661428571428571
+     },
+     "control_raising": {
+      "pairs": 5000,
+      "correct": 2821,
+      "accuracy": 0.5642
+     },
+     "determiner_noun_agreement": {
+      "pairs": 8000,
+      "correct": 6000,
+      "accuracy": 0.75
+     },
+     "ellipsis": {
+      "pairs": 2000,
+      "correct": 1473,
+      "accuracy": 0.7365
+     },
+     "filler_gap_dependency": {
+      "pairs": 7000,
+      "correct": 4350,
+      "accuracy": 0.6214285714285714
+     },
+     "irregular_forms": {
+      "pairs": 2000,
+      "correct": 1293,
+      "accuracy": 0.6465
+     },
+     "island_effects": {
+      "pairs": 8000,
+      "correct": 3583,
+      "accuracy": 0.447875
+     },
+     "npi_licensing": {
+      "pairs": 7000,
+      "correct": 3451,
+      "accuracy": 0.493
+     },
+     "quantifiers": {
+      "pairs": 4000,
+      "correct": 2036,
+      "accuracy": 0.509
+     },
+     "subject_verb_agreement": {
+      "pairs": 6000,
+      "correct": 3664,
+      "accuracy": 0.6106666666666667
+     }
+    },
+    "paradigms": {
+     "adjunct_island": {
+      "pairs": 1000,
+      "correct": 315,
+      "accuracy": 0.315
+     },
+     "anaphor_gender_agreement": {
+      "pairs": 1000,
+      "correct": 457,
+      "accuracy": 0.457
+     },
+     "anaphor_number_agreement": {
+      "pairs": 1000,
+      "correct": 775,
+      "accuracy": 0.775
+     },
+     "animate_subject_passive": {
+      "pairs": 1000,
+      "correct": 517,
+      "accuracy": 0.517
+     },
+     "animate_subject_trans": {
+      "pairs": 1000,
+      "correct": 558,
+      "accuracy": 0.558
+     },
+     "causative": {
+      "pairs": 1000,
+      "correct": 663,
+      "accuracy": 0.663
+     },
+     "complex_NP_island": {
+      "pairs": 1000,
+      "correct": 398,
+      "accuracy": 0.398
+     },
+     "coordinate_structure_constraint_complex_left_branch": {
+      "pairs": 1000,
+      "correct": 278,
+      "accuracy": 0.278
+     },
+     "coordinate_structure_constraint_object_extraction": {
+      "pairs": 1000,
+      "correct": 520,
+      "accuracy": 0.52
+     },
+     "determiner_noun_agreement_1": {
+      "pairs": 1000,
+      "correct": 774,
+      "accuracy": 0.774
+     },
+     "determiner_noun_agreement_2": {
+      "pairs": 1000,
+      "correct": 889,
+      "accuracy": 0.889
+     },
+     "determiner_noun_agreement_irregular_1": {
+      "pairs": 1000,
+      "correct": 637,
+      "accuracy": 0.637
+     },
+     "determiner_noun_agreement_irregular_2": {
+      "pairs": 1000,
+      "correct": 868,
+      "accuracy": 0.868
+     },
+     "determiner_noun_agreement_with_adj_2": {
+      "pairs": 1000,
+      "correct": 787,
+      "accuracy": 0.787
+     },
+     "determiner_noun_agreement_with_adj_irregular_1": {
+      "pairs": 1000,
+      "correct": 587,
+      "accuracy": 0.587
+     },
+     "determiner_noun_agreement_with_adj_irregular_2": {
+      "pairs": 1000,
+      "correct": 758,
+      "accuracy": 0.758
+     },
+     "determiner_noun_agreement_with_adjective_1": {
+      "pairs": 1000,
+      "correct": 700,
+      "accuracy": 0.7
+     },
+     "distractor_agreement_relational_noun": {
+      "pairs": 1000,
+      "correct": 520,
+      "accuracy": 0.52
+     },
+     "distractor_agreement_relative_clause": {
+      "pairs": 1000,
+      "correct": 382,
+      "accuracy": 0.382
+     },
+     "drop_argument": {
+      "pairs": 1000,
+      "correct": 371,
+      "accuracy": 0.371
+     },
+     "ellipsis_n_bar_1": {
+      "pairs": 1000,
+      "correct": 599,
+      "accuracy": 0.599
+     },
+     "ellipsis_n_bar_2": {
+      "pairs": 1000,
+      "correct": 874,
+      "accuracy": 0.874
+     },
+     "existential_there_object_raising": {
+      "pairs": 1000,
+      "correct": 563,
+      "accuracy": 0.563
+     },
+     "existential_there_quantifiers_1": {
+      "pairs": 1000,
+      "correct": 758,
+      "accuracy": 0.758
+     },
+     "existential_there_quantifiers_2": {
+      "pairs": 1000,
+      "correct": 316,
+      "accuracy": 0.316
+     },
+     "existential_there_subject_raising": {
+      "pairs": 1000,
+      "correct": 641,
+      "accuracy": 0.641
+     },
+     "expletive_it_object_raising": {
+      "pairs": 1000,
+      "correct": 624,
+      "accuracy": 0.624
+     },
+     "inchoative": {
+      "pairs": 1000,
+      "correct": 646,
+      "accuracy": 0.646
+     },
+     "intransitive": {
+      "pairs": 1000,
+      "correct": 509,
+      "accuracy": 0.509
+     },
+     "irregular_past_participle_adjectives": {
+      "pairs": 1000,
+      "correct": 458,
+      "accuracy": 0.458
+     },
+     "irregular_past_participle_verbs": {
+      "pairs": 1000,
+      "correct": 835,
+      "accuracy": 0.835
+     },
+     "irregular_plural_subject_verb_agreement_1": {
+      "pairs": 1000,
+      "correct": 621,
+      "accuracy": 0.621
+     },
+     "irregular_plural_subject_verb_agreement_2": {
+      "pairs": 1000,
+      "correct": 728,
+      "accuracy": 0.728
+     },
+     "left_branch_island_echo_question": {
+      "pairs": 1000,
+      "correct": 658,
+      "accuracy": 0.658
+     },
+     "left_branch_island_simple_question": {
+      "pairs": 1000,
+      "correct": 375,
+      "accuracy": 0.375
+     },
+     "matrix_question_npi_licensor_present": {
+      "pairs": 1000,
+      "correct": 3,
+      "accuracy": 0.003
+     },
+     "npi_present_1": {
+      "pairs": 1000,
+      "correct": 433,
+      "accuracy": 0.433
+     },
+     "npi_present_2": {
+      "pairs": 1000,
+      "correct": 497,
+      "accuracy": 0.497
+     },
+     "only_npi_licensor_present": {
+      "pairs": 1000,
+      "correct": 1000,
+      "accuracy": 1.0
+     },
+     "only_npi_scope": {
+      "pairs": 1000,
+      "correct": 534,
+      "accuracy": 0.534
+     },
+     "passive_1": {
+      "pairs": 1000,
+      "correct": 497,
+      "accuracy": 0.497
+     },
+     "passive_2": {
+      "pairs": 1000,
+      "correct": 488,
+      "accuracy": 0.488
+     },
+     "principle_A_c_command": {
+      "pairs": 1000,
+      "correct": 558,
+      "accuracy": 0.558
+     },
+     "principle_A_case_1": {
+      "pairs": 1000,
+      "correct": 1000,
+      "accuracy": 1.0
+     },
+     "principle_A_case_2": {
+      "pairs": 1000,
+      "correct": 866,
+      "accuracy": 0.866
+     },
+     "principle_A_domain_1": {
+      "pairs": 1000,
+      "correct": 741,
+      "accuracy": 0.741
+     },
+     "principle_A_domain_2": {
+      "pairs": 1000,
+      "correct": 742,
+      "accuracy": 0.742
+     },
+     "principle_A_domain_3": {
+      "pairs": 1000,
+      "correct": 462,
+      "accuracy": 0.462
+     },
+     "principle_A_reconstruction": {
+      "pairs": 1000,
+      "correct": 294,
+      "accuracy": 0.294
+     },
+     "regular_plural_subject_verb_agreement_1": {
+      "pairs": 1000,
+      "correct": 721,
+      "accuracy": 0.721
+     },
+     "regular_plural_subject_verb_agreement_2": {
+      "pairs": 1000,
+      "correct": 692,
+      "accuracy": 0.692
+     },
+     "sentential_negation_npi_licensor_present": {
+      "pairs": 1000,
+      "correct": 844,
+      "accuracy": 0.844
+     },
+     "sentential_negation_npi_scope": {
+      "pairs": 1000,
+      "correct": 140,
+      "accuracy": 0.14
+     },
+     "sentential_subject_island": {
+      "pairs": 1000,
+      "correct": 435,
+      "accuracy": 0.435
+     },
+     "superlative_quantifiers_1": {
+      "pairs": 1000,
+      "correct": 690,
+      "accuracy": 0.69
+     },
+     "superlative_quantifiers_2": {
+      "pairs": 1000,
+      "correct": 272,
+      "accuracy": 0.272
+     },
+     "tough_vs_raising_1": {
+      "pairs": 1000,
+      "correct": 557,
+      "accuracy": 0.557
+     },
+     "tough_vs_raising_2": {
+      "pairs": 1000,
+      "correct": 436,
+      "accuracy": 0.436
+     },
+     "transitive": {
+      "pairs": 1000,
+      "correct": 576,
+      "accuracy": 0.576
+     },
+     "wh_island": {
+      "pairs": 1000,
+      "correct": 604,
+      "accuracy": 0.604
+     },
+     "wh_questions_object_gap": {
+      "pairs": 1000,
+      "correct": 566,
+      "accuracy": 0.566
+     },
+     "wh_questions_subject_gap": {
+      "pairs": 1000,
+      "correct": 835,
+      "accuracy": 0.835
+     },
+     "wh_questions_subject_gap_long_distance": {
+      "pairs": 1000,
+      "correct": 858,
+      "accuracy": 0.858
+     },
+     "wh_vs_that_no_gap": {
+      "pairs": 1000,
+      "correct": 961,
+      "accuracy": 0.961
+     },
+     "wh_vs_that_no_gap_long_distance": {
+      "pairs": 1000,
+      "correct": 959,
+      "accuracy": 0.959
+     },
+     "wh_vs_that_with_gap": {
+      "pairs": 1000,
+      "correct": 112,
+      "accuracy": 0.112
+     },
+     "wh_vs_that_with_gap_long_distance": {
+      "pairs": 1000,
+      "correct": 59,
+      "accuracy": 0.059
+     }
+    }
+   }
+  },
+  "counts": {
+   "tied_pairs": 7,
+   "identical_candidate_pairs": 7,
+   "overlength_sentences": 0
+  }
+ }
+}
