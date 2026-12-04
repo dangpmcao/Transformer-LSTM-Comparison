@@ -26,6 +26,11 @@ Where Transformers Beat LSTMs in Small-Scale Language Modeling}
 
 \begin{abstract}
 Transformers predict text better than long short-term memory (LSTM) networks, but perplexity alone does not say why. We ask whether the advantage comes from stronger use of earlier text (context) or from better grammatical judgment. We train both architectures from scratch on WikiText-103 at three matched sizes (7.5, 17.1, and 50.2 million parameters), with a shared tokenizer, 250 million training tokens per run, and three seeds per configuration, alongside a 5-gram baseline. Transformers reach test perplexities of 40.3, 30.8, and 24.7, against 56.6, 44.6, and 42.6 for LSTMs. Three tests separate the skills. Predicting the same 69,376 tokens from shortened or shuffled history shows that Transformers rely far more on context: keeping only the last 128 tokens raises their loss by 0.09--0.10 nats, against 0.01--0.02 for LSTMs, while the 5-gram is exactly unchanged. On identical repeated passages, Transformers gain 1.31--1.63 nats per token and LSTMs 0.07--0.10. On the same targets, history beyond 32 tokens explains a constant 0.23 nats of the architecture gap at every size, so the gap widens with size because larger Transformers use the nearest tokens better. Grammar behaves differently: on 67,000 minimal pairs from the BLiMP benchmark, the Transformer-minus-LSTM accuracy gap changes sign ($-2.65$, $-1.48$, $+1.85$ points), no size is shown equivalent within two points, and length-matched pairs favor LSTMs further at small and medium sizes. Under these controlled conditions, the Transformer advantage is mainly contextual, not grammatical.
+
+\smallskip
+\noindent\textbf{Video:} \url{https://drive.google.com/file/d/1n5sCYUcRfC0ksXBJ39LqdHEdMlta2YaL/view?usp=sharing} \\
+\textbf{Code:} \url{https://github.com/dangpmcao/Transformer-LSTM-Comparison} \\
+\textbf{Weights:} \url{https://huggingface.co/centenohugo/context-not-grammar}
 \end{abstract}
 
 \section{Introduction}

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.4.23)  3 DEC 2026 21:11
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.4.23)  4 DEC 2026 19:55
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -467,33 +467,7 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <9> on input line 28.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <5> on input line 28.
- [1
-
-{c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}{c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}{c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}]
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 60.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 60.
- [2]
-<figures/method_overview.pdf, id=147, 505.89pt x 184.28851pt>
-File: figures/method_overview.pdf Graphic file (type pdf)
-<use figures/method_overview.pdf>
-Package pdftex.def Info: figures/method_overview.pdf  used on input line 82.
-(pdftex.def)             Requested size: 510.22603pt x 185.87122pt.
- [3{c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc} <./figures/method_overview.pdf>]
-<figures/architecture_comparison.pdf, id=199, 599.84097pt x 169.8345pt>
-File: figures/architecture_comparison.pdf Graphic file (type pdf)
-<use figures/architecture_comparison.pdf>
-Package pdftex.def Info: figures/architecture_comparison.pdf  used on input line 142.
-(pdftex.def)             Requested size: 489.8204pt x 138.68988pt.
- [4] [5 <./figures/architecture_comparison.pdf>]
-<figures/context_intervention.pdf, id=255, 599.84097pt x 166.22101pt>
-File: figures/context_intervention.pdf Graphic file (type pdf)
-<use figures/context_intervention.pdf>
-Package pdftex.def Info: figures/context_intervention.pdf  used on input line 169.
-(pdftex.def)             Requested size: 474.50645pt x 131.49321pt.
- [6 <./figures/context_intervention.pdf>] [7]
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 215.
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 31.
  (c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
@@ -501,7 +475,32 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [8] (build/report.bbl [9
+ [1
+
+{c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}{c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}{c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}]
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10> on input line 65.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 65.
+ [2]
+<figures/method_overview.pdf, id=151, 505.89pt x 184.28851pt>
+File: figures/method_overview.pdf Graphic file (type pdf)
+<use figures/method_overview.pdf>
+Package pdftex.def Info: figures/method_overview.pdf  used on input line 87.
+(pdftex.def)             Requested size: 510.22603pt x 185.87122pt.
+ [3{c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc} <./figures/method_overview.pdf>]
+<figures/architecture_comparison.pdf, id=203, 599.84097pt x 169.8345pt>
+File: figures/architecture_comparison.pdf Graphic file (type pdf)
+<use figures/architecture_comparison.pdf>
+Package pdftex.def Info: figures/architecture_comparison.pdf  used on input line 147.
+(pdftex.def)             Requested size: 489.8204pt x 138.68988pt.
+ [4] [5 <./figures/architecture_comparison.pdf>]
+<figures/context_intervention.pdf, id=259, 599.84097pt x 166.22101pt>
+File: figures/context_intervention.pdf Graphic file (type pdf)
+<use figures/context_intervention.pdf>
+Package pdftex.def Info: figures/context_intervention.pdf  used on input line 174.
+(pdftex.def)             Requested size: 474.50645pt x 131.49321pt.
+ [6 <./figures/context_intervention.pdf>] [7] [8] (build/report.bbl [9
 
 ]) [10] [11
 
@@ -514,18 +513,18 @@ Package rerunfilecheck Info: File `report.out' has not changed.
 (rerunfilecheck)             Checksum: 138DD4F9187EA9CE76334BEE71106C64;4155.
  ) 
 Here is how much of TeX's memory you used:
- 13467 strings out of 469339
- 211844 string characters out of 5464867
- 706002 words of memory out of 5000000
- 41791 multiletter control sequences out of 15000+600000
- 708044 words of font info for 210 fonts, out of 8000000 for 9000
+ 13470 strings out of 469339
+ 211887 string characters out of 5464867
+ 706004 words of memory out of 5000000
+ 41793 multiletter control sequences out of 15000+600000
+ 708363 words of font info for 211 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  75i,13n,79p,1666b,584s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx10.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx12.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx9.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmex10.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi10.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi7.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi9.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr10.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr12.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr17.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr6.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr7.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr9.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmri10.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy10.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy7.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy9.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtt10.pfb>
-Output written on build/report.pdf (15 pages, 509374 bytes).
+<c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx10.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx12.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx9.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmex10.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi10.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi7.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi9.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr10.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr12.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr17.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr6.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr7.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr9.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmri10.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy10.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy7.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy9.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtt10.pfb><c:/Users/HELLO/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtt9.pfb>
+Output written on build/report.pdf (15 pages, 538261 bytes).
 PDF statistics:
- 474 PDF objects out of 1000 (max. 8388607)
- 356 compressed objects within 4 object streams
+ 482 PDF objects out of 1000 (max. 8388607)
+ 362 compressed objects within 4 object streams
  78 named destinations out of 1000 (max. 500000)
- 41648 words of extra memory for PDF output out of 42996 (max. 10000000)
+ 42160 words of extra memory for PDF output out of 42996 (max. 10000000)
 
